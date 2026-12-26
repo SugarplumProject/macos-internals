@@ -28,7 +28,7 @@ Build: Big Sur `20G1443`, Intel `x86_64`.
 - Darling's dyld cannot load chained fixups. Build overlays so they use `LC_DYLD_INFO_ONLY`. **[run]**
 - Finder, Dock and SystemUIServer have a protected Intel `__TEXT` (segment flag `SG_PROTECTED_VERSION_1`). Calculator, TextEdit and ControlCenter do not. **[binary]**
 - XNU decrypts those pages in the pager, through a hook that the Don't Steal Mac OS X kext registers. Without it the first initializer runs ciphertext and faults with `SIGILL`. **[binary]** **[run]**
-- Protection covers 4 KiB pages from slice offset `0x3000` up. Our loader patch is [`0002`](../../patches/darling/0002-mldr-decrypt-dsmos-protected-segments.patch); the key is never committed. **[run]**
+- Protection covers 4 KiB pages from slice offset `0x3000` up. Our loader patch is [`0002`](https://github.com/SugarplumProject/sugarplum/blob/main/patches/darling/0002-mldr-decrypt-dsmos-protected-segments.patch); the key is never committed. **[run]**
 
 ## Framework resources
 

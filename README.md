@@ -1,6 +1,8 @@
 # macOS internals notes
 
-What agents have learned about how macOS works, kept for later development: IPC protocols, private symbol ABIs, startup order, undocumented behavior.
+What we have learned about how macOS works while building [Sugarplum](https://github.com/SugarplumProject/sugarplum), which runs Mac apps on Linux: IPC protocols, private symbol ABIs, startup order, undocumented behavior. Most of it is about Big Sur 11.7.11 (`20G1443`, Intel).
+
+## Writing a note
 
 Add one file per topic, named after the topic (`iosurface.md`), and list it under [Notes](#notes). Extend or correct an existing note instead of starting a second one.
 
@@ -14,7 +16,7 @@ In each note:
   - **[inferred]** our conclusion, not yet checked.
 - Summarize in your own words. No Apple code, disassembly or decompiler listings, raw logs or credentials.
 
-Plans belong in [`ROADMAP.md`](../../ROADMAP.md) and current state in [`HANDOFF.md`](../../HANDOFF.md).
+Plans belong in [`ROADMAP.md`](https://github.com/SugarplumProject/sugarplum/blob/main/ROADMAP.md) and current state in [`HANDOFF.md`](https://github.com/SugarplumProject/sugarplum/blob/main/HANDOFF.md).
 
 ## Notes
 
@@ -29,9 +31,23 @@ Plans belong in [`ROADMAP.md`](../../ROADMAP.md) and current state in [`HANDOFF.
 | [Finder and Dock](finder-and-dock.md) | Behavior specific to the two shell apps |
 | [IOSurface and IOKit](iosurface-and-iokit.md) | Surface, GPU and HID user clients |
 | [WindowServer](windowserver.md) | What Apple's server needs, from the spike |
-| [WindowServer's Mach protocol](windowserver-mig.md) | Message table, connecting, and what Apple's SkyLight asks the server |
+| [WindowServer's Mach protocol](https://github.com/SugarplumProject/skylight-protocol/blob/main/notes.md) | Message table, connecting, and what Apple's SkyLight asks the server |
 | [Mach messages](mach-messages.md) | Which out-of-line regions `mach_msg_destroy` leaves mapped |
 | [Unix sockets](unix-sockets.md) | `shutdown` that does not wake a `read`, and miscounts in `/dev/fd`, both seen on the host Mac |
 | [Darling gaps](darling-gaps.md) | What Apple's binaries expect and Darling lacks |
 
-The message layouts of WindowServer's Mach protocol, routine by routine, are in the [protocol reference](../reference/windowserver-mig.md).
+The message layouts of WindowServer's Mach protocol, routine by routine, are in the [protocol reference](https://github.com/SugarplumProject/skylight-protocol/blob/main/windowserver-mig.md).
+
+## Issues
+
+Issues are kept in one place, the [Sugarplum repository](https://github.com/SugarplumProject/sugarplum/issues). This repository has none of its own. In a commit message, name an issue in full: `SugarplumProject/sugarplum#128`.
+
+## Checks
+
+`just check` checks the links between the files. The dev shell (`nix develop`, or direnv) has what it needs.
+
+## License
+
+[Mozilla Public License 2.0](LICENSE).
+
+_Not affiliated with, authorized, sponsored or endorsed by Apple Inc. macOS is Apple's. This repository has no Apple software, code or disassembly. See [Legal](https://github.com/SugarplumProject/sugarplum/blob/main/docs/LEGAL.md)._

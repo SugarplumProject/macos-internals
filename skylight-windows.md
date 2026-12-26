@@ -8,8 +8,8 @@ Build: Big Sur `20G1443`, Intel `x86_64`. Our own SkyLight, which apps ran on un
 - Our own SkyLight linked a Rust static archive with Clang. Using `objc2-app-kit` for `NSApplication` and `NSWindow` methods and `objc2-quartz-core` for `CALayer` and `CATransaction` left no AppKit or QuartzCore dependency in the final Mach-O. Class lookup still happens at runtime. Check such a library with `otool -L`, since Cargo test binaries link separately. **[binary]**
 - Generated `NSEvent` constructors and menu methods also left it free of an AppKit load command. The observer imports `CFRunLoopGetMain`, `CFRunLoopObserverCreateWithHandler` and `CFRunLoopAddObserver` from the existing CoreFoundation dependency. **[binary]**
 - Adding `-framework CoreGraphics` supplied the bitmap, drawing and color space imports, including `kCGColorSpaceSRGB`. The private `CGSGetRegionBounds` still uses runtime lookup. **[binary]**
-- With all three binding crates, the DRM [paired run](../archive/checkpoints.md#generated-framework-bindings) rendered both apps, resized TextEdit and returned focus to Calculator for `2 + 3 = 5`. **[run]**
-- Dock installed the generated run-loop observer in the [SystemUIServer control](../archive/checkpoints.md#appkit-events-and-run-loop-observers). Both status menus opened and dismissed with the generated popup method. **[run]**
+- With all three binding crates, the DRM [paired run](https://github.com/SugarplumProject/sugarplum/blob/main/docs/archive/checkpoints.md#generated-framework-bindings) rendered both apps, resized TextEdit and returned focus to Calculator for `2 + 3 = 5`. **[run]**
+- Dock installed the generated run-loop observer in the [SystemUIServer control](https://github.com/SugarplumProject/sugarplum/blob/main/docs/archive/checkpoints.md#appkit-events-and-run-loop-observers). Both status menus opened and dismissed with the generated popup method. **[run]**
 
 ## Shape of the API
 
@@ -46,7 +46,7 @@ Build: Big Sur `20G1443`, Intel `x86_64`. Our own SkyLight, which apps ran on un
 - It also probes that function with cid `0x21cef90` and NULL pointers. Real SkyLight answers with the cid, which selects the remote render server. Returning an error keeps rendering in the app. **[binary]** **[run]**
 - A surface is added to a window, given window-relative top-left bounds (a `CGRect` passed on the stack), bound to a context ID (kind 4; kind 1 names a window) and ordered. **[binary]**
 - `SLSOrderSurface` place: 1 above, -1 below, 0 out. **[binary]**
-- The [readback library](../../crates/layer-readback/src/bitmap.rs) draws a surface's layers with their origin at the window's and cuts them off at the surface's bounds, as our own SkyLight did. This has only been seen with surfaces that cover the whole window, as all of Dock's do **[run]**, where it makes no difference whose origin it is. What Big Sur does with a smaller surface is not known: check it before relying on one.
+- The [readback library](https://github.com/SugarplumProject/sugarplum/blob/main/crates/layer-readback/src/bitmap.rs) draws a surface's layers with their origin at the window's and cuts them off at the surface's bounds, as our own SkyLight did. This has only been seen with surfaces that cover the whole window, as all of Dock's do **[run]**, where it makes no difference whose origin it is. What Big Sur does with a smaller surface is not known: check it before relying on one.
 - `SLSAddSurface` writes 0 to its out-pointer and returns nonzero on failure. `SLSSetSurfaceBounds` sends `CGRectIntegral` of the bounds. `SLSBindSurface(cid, wid, sid, int kind, int flags, uint32_t id)` returns 1000 for a window the client does not know. **[binary]**
 - `SLSGetWindowResolution` asks WindowServer the first time and then answers from the client's record of the window. **[binary]**
 
@@ -63,7 +63,7 @@ Software readback with `-[CALayer renderInContext:]` on `20G1443` under Darling.
 
 ## Menus drawn in software
 
-What `renderInContext:` does to a light Big Sur menu, and why the readback library fills a color in afterwards ([`underlay`](../../crates/sys/src/quartzcore.rs)).
+What `renderInContext:` does to a light Big Sur menu, and why the readback library fills a color in afterwards ([`underlay`](https://github.com/SugarplumProject/sugarplum/blob/main/crates/sys/src/quartzcore.rs)).
 
 - With no render server, the menu's material is an ordinary opaque layer the size of the window, 0.9176 grey. Its root layer clips to a corner radius of 6 points. **[run]**
 - The enabled items' labels are in one layer over it whose `compositingFilter` is the string `plusD` (plus darker). Disabled items and key equivalents are in a second layer without a filter. **[run]** **[mac]**
@@ -103,7 +103,7 @@ What `renderInContext:` does to a light Big Sur menu, and why the readback libra
 
 ## Which SkyLight functions apps call at launch
 
-Big Sur `20G1443`, software rendering (`GPU=off`), from the [SkyLight tracer](../../harness/macos-probe/README.md) on December 20, 2026.
+Big Sur `20G1443`, software rendering (`GPU=off`), from the [SkyLight tracer](https://github.com/SugarplumProject/sugarplum/blob/main/harness/macos-probe/README.md) on December 20, 2026.
 
 - SkyLight exports 1502 functions; no two share an address, so interposing one name never catches another **[binary]**. The `CGS*` names apps such as Dock import are not SkyLight's: CoreGraphics exports them and calls the `SLS*` function **[binary]**.
 - `DYLD_INSERT_LIBRARIES` interposing reaches calls made from AppKit, HIToolbox and CoreGraphics inside the shared cache, and from launchd agents when the variable is set with `launchctl setenv` in the GUI domain before the job restarts **[mac]**.
