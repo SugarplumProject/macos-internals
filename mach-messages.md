@@ -11,7 +11,7 @@ A received out-of-line region belongs to the receiver, but `mach_msg_destroy` le
 - **Volatile regions** (descriptor type 3): it skips them, whatever the byte says **[binary]**, **[host]**.
 - **Arrays of ports:** it releases the rights, and the memory if the byte is set **[binary]**. The byte was set for either copy option **[host]**.
 
-`Buffer::destroy` in [`message.rs`](https://github.com/SugarplumProject/sugarplum/blob/main/crates/sys/src/mach/message.rs) therefore sets the byte, and turns a volatile descriptor into an ordinary one, before it calls `mach_msg_destroy`.
+`Buffer::destroy` in [`message.rs`](https://github.com/SugarplumProject/rust/blob/main/crates/sys/src/mach/message.rs) therefore sets the byte, and turns a volatile descriptor into an ordinary one, before it calls `mach_msg_destroy`.
 
 ## Tags of received regions
 
