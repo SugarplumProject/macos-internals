@@ -64,10 +64,18 @@ Space = { forms = ["Spaces"], capital = true }
 "Front process" = { forms = ["front processes", "front app"] }
 "Key focus" = {}
 "Status item" = { forms = ["status items"] }
+"Sandbox check" = { forms = ["sandbox checks"] }
+"Launch event" = { forms = ["launch events"] }
+"Saved state" = {}
+"Key repeat delay" = {}
+"Accent color" = {}
 Recording = { forms = ["recordings"] }
 
 # Also everyday words, or on every page.
 Client = { auto = false }
+Preferences = { auto = false }
+# Mostly the core of the operating system in this book.
+Kernel = { auto = false }
 Layer = { auto = false }
 Server = { auto = false }
 Port = { auto = false }

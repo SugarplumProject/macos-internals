@@ -1,6 +1,6 @@
 # Exam
 
-Sixteen questions about the whole guide. The quizzes in the chapters were about the story itself. These put you in new situations, where you need what the story taught.
+Twenty questions about the whole guide. The quizzes in the chapters were about the story itself. These put you in new situations, where you need what the story taught.
 
 You have one try for each question. Your first answer counts, and then you see the right one and why. If you open the answer first, the question counts as wrong. At the end you get your score, and the chapters that are worth another look. Nothing is stored or sent, and you can start again at any time by loading the page again.
 
@@ -302,4 +302,76 @@ why = "There is one universal owner in a session."
 [[choice]]
 text = "It lets both have it."
 why = "Only one connection can have it at a time."
+```
+
+```exam
+chapter = "every-keyboard-is-american.md"
+question = "Under Darling, you are tired of refused settings, so you answer yes to every sandbox question an app asks. What can go wrong?"
+
+[[choice]]
+text = "Nothing. More is allowed than before."
+why = "One of the refusals was useful."
+
+[[choice]]
+text = "CoreFoundation may stop reading the settings from their files."
+correct = true
+why = "It reads them directly only because the way to `cfprefsd` is refused."
+
+[[choice]]
+text = "HIToolbox falls back to the US layout, because it was refused."
+why = "With a yes to everything, nobody refuses it."
+```
+
+```exam
+chapter = "the-window-that-never-came-back.md"
+question = "An app shows its menu bar and no window, and your log has no request for one. You started it the same way yesterday, in a new home folder, and the window came. Where do you look first?"
+
+[[choice]]
+text = "In the code of your server that makes windows."
+why = "Nobody asked it for a window."
+
+[[choice]]
+text = "At the launch event."
+why = "You started the app the same way both times, so that is not the difference."
+
+[[choice]]
+text = "At what yesterday's run left in the home folder."
+correct = true
+why = "That is what changed. AppKit turns to the old windows before it opens a new document."
+```
+
+```exam
+chapter = "only-the-last-letter-counts.md"
+question = "The key repeat delay is a quarter of a second. In an open panel, you type two letters 0.4 seconds apart. What does the panel do?"
+
+[[choice]]
+text = "It searches for both letters together."
+correct = true
+why = "The limit is twice the delay, so half a second, and you were faster."
+
+[[choice]]
+text = "It starts a new search with the second letter."
+why = "It would if the limit were the delay itself. It is twice as long."
+
+[[choice]]
+text = "It ignores the second letter."
+why = "Even a letter that comes too late is not lost. It starts a new search."
+```
+
+```exam
+chapter = "the-white-button.md"
+question = "A default button has no color while its app is in front. When the app is behind another, the button is a normal grey. Where do you look first?"
+
+[[choice]]
+text = "In how your server puts the window on the screen."
+why = "It shows the grey button in the same way."
+
+[[choice]]
+text = "In what computes the color inside the app."
+correct = true
+why = "The grey button is a finished picture. The active one needs a kernel, and something that compiles and runs it."
+
+[[choice]]
+text = "In whether the app knows that it is in front."
+why = "It does. That is when the button loses its color."
 ```
