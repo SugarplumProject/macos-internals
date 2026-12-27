@@ -4,7 +4,7 @@
 
 {{routine GetPortStreamOutofline}}
 
-> **Our server:** answered. From the connection's own queue: mouse, entered, exited, key, flags-changed and activation events, and the notifications of [status items](../formats/events.md#status-item-events) and [broadcasts](choosing.md#postbroadcastnotification). At most 16 KiB per reply, with another wakeup for the rest. The queue holds 256 records or 64 KiB. [#120](https://github.com/SugarplumProject/sugarplum/issues/120).
+> **Our server:** answered. From the connection's own queue: mouse, scroll, entered, exited, key, flags-changed and activation events, and the notifications of [status items](../formats/events.md#status-item-events) and [broadcasts](choosing.md#postbroadcastnotification). At most 16 KiB per reply, with another wakeup for the rest. The queue holds 256 records or 64 KiB; a full one first joins moves, and scrolls of the same phase, for the same window. Scroll events have no field 109, the device's own event, and no momentum phase, and a touchpad's phases follow Apple's documentation, not a recording. [#120](https://github.com/SugarplumProject/sugarplum/issues/120).
 
 ## GetEventShmem
 
