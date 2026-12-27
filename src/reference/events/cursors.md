@@ -1,0 +1,43 @@
+# Cursors
+
+## IsCursorRegistered
+
+{{routine IsCursorRegistered}}
+
+> **Our server:** answered. `com.apple.coregraphics.Arrow` and `com.apple.coregraphics.IBeam` are known, and what was [registered](#registercursorimages).
+
+## SetRegisteredCursor
+
+{{routine SetRegisteredCursor}}
+
+> **Our server:** stored. The cursor on screen does not change.
+
+## RegisterCursorImages
+
+{{routine RegisterCursorImages}}
+
+> **Our server:** stored. It keeps the name, not the pixels: the compositor draws the cursor, so the one on screen does not change. It keeps at most 256 names for the session and 256 for each connection, and answers 1000 for more. The seed counts the cursors that were taken as they were registered. The scoreboard stays zeroed, so an app always finds that its cursor was replaced.
+
+## GetCursorScale
+
+{{routine GetCursorScale}}
+
+> **Our server:** answered. The compositor draws the cursor at one size, so it is 1.0.
+
+## ForceWaitCursorActive
+
+{{routine ForceWaitCursorActive}}
+
+> **Our server:** provisional. Not acted on: the compositor has no wait cursor.
+
+## ShowCursor
+
+{{routine ShowCursor}}
+
+> **Our server:** provisional. Not acted on: no connection can hide the cursor with `HideCursor`, and [ObscureCursor](#obscurecursor) is not one of the hides counted.
+
+## ObscureCursor
+
+{{routine ObscureCursor}}
+
+> **Our server:** answered. Only the front app may hide the cursor; others get 0 and nothing happens. The cursor is back once the pointer is at another place. The DRM backend stops drawing it, the nested one hides the host's cursor over its window, and screenshots with a cursor go without.
