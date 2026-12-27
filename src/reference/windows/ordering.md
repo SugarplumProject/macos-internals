@@ -82,7 +82,7 @@ The operands of 0x3a (`SLSTransactionSystemStatusBarRegisterSortedWindow`), in o
 | packed `f32` | preferred position: points from the right end of the bar, or the largest `f32` for none | [mac] |
 | packed | appearance, 0 in every sample | [mac] |
 
-What the server does with them is in [Status items and menu extras](https://github.com/SugarplumProject/macos-internals/blob/main/events-and-menus.md#status-items-and-menu-extras).
+What the server does with them is in [Status items](../../desktop/status-items.md).
 
 > **Our server:** 0x3a and 0x3c are applied, and the app is told of its item's place by [events](../formats/events.md#status-item-events). The display of an item is not looked at, because there is one. 0x3d changes nothing: it says which part of an item is highlighted while its menu is open, and this server draws no highlight there.
 

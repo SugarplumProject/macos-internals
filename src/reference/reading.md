@@ -1,10 +1,10 @@
 # Marks and conventions
 
-How to read the reference. The words it uses are in [Terms](../terms.md).
+How to read the reference and the pages about the desktop. The words it uses are in [Terms](../terms.md).
 
 ## Marks
 
-Every fact has a mark that says how we know it. The first four are also in the [internals notes](https://github.com/SugarplumProject/macos-internals/blob/main/README.md), which write them as words.
+Every fact has a mark that says how we know it. They are the same in [The desktop](../desktop/overview.md) and in the reference.
 
 | Mark | Meaning |
 | --- | --- |

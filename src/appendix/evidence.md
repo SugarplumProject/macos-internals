@@ -34,7 +34,7 @@ A program without AppKit that calls `SLSMainConnectionID`.
 - With an empty display state it asked for the state 16 times. With the recorded one it took one full reply and 45 unchanged ones. **[run]**
 - `AppShowHideOp` and `SetSymbolicHotKeyWithOption` got `MIG_BAD_ID` and the app went on. **[run]** Big Sur's Calculator makes both calls too. **[mac]**
 - Allocating zero bytes fails under Darling, though not on macOS, so a relay cannot make an empty out-of-line region that way. **[run]**
-- The relay can pass a memory entry to the client, and both see the same pages. But the pages cannot also be a host file that a Linux process maps ([Darling gaps](https://github.com/SugarplumProject/macos-internals/blob/main/darling-gaps.md#kernel)). **[run]**
+- The relay can pass a memory entry to the client, and both see the same pages. But the pages cannot also be a host file that a Linux process maps ([What Darling lacks](darling.md#kernel)). **[run]**
 
 ## Layer contexts without a render server
 
@@ -61,7 +61,7 @@ How Big Sur's WindowServer fills fields 76 to 82 of a key down or key up, from i
   | 82 | the string the key types, up to 20 UTF-16 units; its count is the length |
 
   76, 77 and 78 are 16-bit values. 78 is sign-extended when it is sent, so an arrow key's 0xf700 becomes 0xfffff700, and 77 is not.
-- **77 and 78** are translated without dead keys, so a dead key gives its own character. The string in 82 is translated with them, and the pending dead key is kept for the session, not per app. Releasing the dead key ends its wait, so 82 holds a composed character only if the next key goes down first; otherwise the release carries the accent. Apps do not depend on it: they [translate again themselves](https://github.com/SugarplumProject/macos-internals/blob/main/events-and-menus.md#event-fields-on-delivery).
+- **77 and 78** are translated without dead keys, so a dead key gives its own character. The string in 82 is translated with them, and the pending dead key is kept for the session, not per app. Releasing the dead key ends its wait, so 82 holds a composed character only if the next key goes down first; otherwise the release carries the accent. Apps do not depend on it: they [translate again themselves](../desktop/events.md#event-fields-on-delivery).
 - **Special keys** get fixed values in 77 and 78 whatever the table says: backspace 127, and the function, arrow and navigation keys AppKit's 0xf700 to 0xf746. All but backspace also get the Fn flag (0x800000) in field 59. Backspace is why 77 and 82 can differ: the recorded events have 127 and 8. **[mac]**
 - **Fixups, in 77 only.** Shift-Tab gives 25. With Control held, a letter or one of space, `-`, `[`, `\`, `]`, `_`, `{`, `|`, `}` keeps only its low five bits. Separately, with Command held Caps Lock is ignored in all three.
 - **Keys that type several characters** leave 76, 77 and 78 at 0, and 80 is 8 alone.
