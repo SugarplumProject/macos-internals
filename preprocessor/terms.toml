@@ -1,0 +1,92 @@
+# How the terms of src/terms.md are found in the pages. Every term there needs an entry here, with the same name.
+#
+# forms    other ways to write it, such as the plural; the name itself is always one
+# auto     false: the pages do not link it by themselves
+# capital  true: only with its capital letter, and not at the start of a sentence, where every word has one
+
+# Phrases with a word that is not the term there.
+not-terms = ["backing type", "file descriptor", "file descriptors", "kind of backing", "layer backing", "recording a", "send right to a semaphore"]
+
+[terms]
+WindowServer = {}
+SkyLight = {}
+AppKit = {}
+Relay = {}
+Darling = {}
+"Receive right" = { forms = ["receive rights"] }
+"Send right" = { forms = ["send rights"] }
+"Bootstrap name" = { forms = ["bootstrap names"] }
+"Message header" = { forms = ["message headers"] }
+"Message id" = { forms = ["message ids"] }
+"Reply port" = { forms = ["reply ports"] }
+"One-way request" = { forms = ["one-way requests", "one-way"] }
+Descriptor = { forms = ["descriptors", "port descriptor", "port descriptors", "out-of-line descriptor", "out-of-line descriptors"] }
+"Out-of-line memory" = { forms = ["out-of-line", "out of line"] }
+Disposition = { forms = ["dispositions"] }
+Semaphore = { forms = ["semaphores"] }
+"No-senders notification" = { forms = ["no-senders notifications", "no-senders"] }
+Trailer = { forms = ["trailers"] }
+Voucher = { forms = ["vouchers"] }
+"Audit token" = { forms = ["audit tokens"] }
+MIG = {}
+Stub = { forms = ["stubs"] }
+Subsystem = { forms = ["subsystems"] }
+"NDR record" = { forms = ["NDR"] }
+"Service port" = { forms = ["service ports"] }
+"Session port" = { forms = ["session ports"] }
+"Connection port" = { forms = ["connection ports"] }
+"Connection id" = { forms = ["connection ids"] }
+"Event port" = { forms = ["event ports"] }
+Wakeup = { forms = ["wakeups"] }
+"Event stream" = { forms = ["event streams"] }
+"Shared page" = { forms = ["shared pages"] }
+Scoreboard = {}
+Seed = { forms = ["seeds"] }
+Backing = { forms = ["backings", "backing memory"] }
+"Image window" = { forms = ["image windows"] }
+"Key code" = { forms = ["key codes"] }
+"Keyboard layout" = { forms = ["keyboard layouts"] }
+"Dead key" = { forms = ["dead keys"] }
+HIToolbox = {}
+LaunchServices = {}
+"Universal owner" = {}
+"Structural region" = { forms = ["structural regions", "tracking region", "tracking regions"] }
+Surface = { forms = ["surfaces"] }
+"Layer context" = { forms = ["layer contexts"] }
+"Render server" = { forms = ["render servers"] }
+"Window id" = { forms = ["window ids"] }
+"Window coordinates" = {}
+"Desktop coordinates" = {}
+"Ordering in" = { forms = ["ordered in"] }
+Transaction = { forms = ["transactions"] }
+"Holding back updates" = { forms = ["hold back updates", "holds back updates", "held back"] }
+Space = { forms = ["Spaces"], capital = true }
+"Front process" = { forms = ["front processes", "front app"] }
+"Key focus" = {}
+"Status item" = { forms = ["status items"] }
+Recording = { forms = ["recordings"] }
+
+# Also everyday words, or on every page.
+Client = { auto = false }
+Layer = { auto = false }
+Server = { auto = false }
+Port = { auto = false }
+Routine = { auto = false }
+Status = { auto = false }
+Connection = { auto = false }
+Event = { auto = false }
+Activation = { auto = false }
+Notification = { auto = false }
+Shape = { auto = false }
+Level = { auto = false }
+Tags = { auto = false }
+Sample = { auto = false }
+Run = { auto = false }
+Typed = { auto = false }
+
+# Often short for a structural region.
+Region = { auto = false }
+
+# Always in code, where nothing is linked.
+launchservicesd = { auto = false }
+MIG_BAD_ID = { auto = false }

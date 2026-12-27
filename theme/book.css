@@ -1,0 +1,14 @@
+/* The "Our server" notes, which say what Sugarplum does and not what macOS does. */
+.content blockquote {
+    margin: 1.2em 0;
+    padding: 0.1em 1em;
+    border: none;
+    border-inline-start: 4px solid var(--links);
+    border-radius: 4px;
+    font-size: 0.95em;
+}
+
+/* The layout tables are wide. */
+.content table {
+    font-size: 0.95em;
+}

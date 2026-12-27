@@ -1,0 +1,3 @@
+[submodule "skylight-protocol"]
+	path = skylight-protocol
+	url = https://github.com/SugarplumProject/skylight-protocol.git
