@@ -4,7 +4,7 @@ What we have learned about how macOS works while building [Sugarplum](https://gi
 
 ## The book
 
-The book is about how Mac apps talk to WindowServer. It is built with [mdBook](https://rust-lang.github.io/mdBook/) from `src/`, and `just serve` opens it.
+**[Read it online](https://sugarplumproject.github.io/macos-internals/).** The book is about how Mac apps talk to WindowServer. It is built with [mdBook](https://rust-lang.github.io/mdBook/) from `src/`, and every push to `main` publishes it. `just serve` opens a local copy.
 
 | Part | Holds |
 | --- | --- |
