@@ -1,6 +1,6 @@
 {
  "format": 2,
- "commit": "fdf06a8c29e21780ff43011943401b80ab269f38",
+ "commit": "718df44d4f2000f84f03b93bd344fcb4144cee30",
  "messages": {
   "AppShowHideOp": {
    "request": {
@@ -1009,7 +1009,7 @@
    "request": {
     "struct": "AddWindowsToSpaces",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "requests",
+    "module": "requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -1126,7 +1126,7 @@
    "request": {
     "struct": "CopyManagedDisplayForWindow",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "placement/requests",
+    "module": "placement/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -1141,7 +1141,7 @@
    "reply": {
     "struct": "CopyManagedDisplayForWindowReply",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "placement/replies",
+    "module": "placement/replies/generated",
     "kind": "struct",
     "fields": [
      {
@@ -1158,7 +1158,7 @@
    "request": {
     "struct": "CopyManagedDisplaySpaces",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "requests",
+    "module": "requests/generated",
     "kind": "struct",
     "fields": []
    },
@@ -1183,7 +1183,7 @@
    "request": {
     "struct": "CopySpaces",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "requests",
+    "module": "requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -1216,7 +1216,7 @@
    "request": {
     "struct": "CopySpacesForWindows",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "requests",
+    "module": "requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -1407,7 +1407,7 @@
    "request": {
     "struct": "EnsureSpaceSwitchToActiveProcess",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "requests",
+    "module": "requests/generated",
     "kind": "struct",
     "fields": []
    }
@@ -1701,14 +1701,14 @@
    "request": {
     "struct": "GetSpaceManagementMode",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "requests",
+    "module": "requests/generated",
     "kind": "struct",
     "fields": []
    },
    "reply": {
     "struct": "GetSpaceManagementModeReply",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "replies",
+    "module": "replies/generated",
     "kind": "struct",
     "fields": [
      {
@@ -1764,7 +1764,7 @@
    "request": {
     "struct": "ManagedDisplayCurrentSpaceAllowsWindow",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "requests",
+    "module": "requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -1800,7 +1800,7 @@
    "request": {
     "struct": "ManagedDisplayGetCurrentSpace",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "requests",
+    "module": "requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -1815,7 +1815,7 @@
    "reply": {
     "struct": "ManagedDisplayGetCurrentSpaceReply",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "replies",
+    "module": "replies/generated",
     "kind": "struct",
     "fields": [
      {
@@ -1832,7 +1832,7 @@
    "request": {
     "struct": "ManagedDisplaySetRoleWindow",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "requests",
+    "module": "requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -1889,7 +1889,7 @@
    "request": {
     "struct": "ReassociateWindowsSpacesByGeometry",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "requests",
+    "module": "requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -2105,7 +2105,7 @@
    "request": {
     "struct": "SetNotificationConnectionForWorkspaces",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "requests",
+    "module": "requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -2126,7 +2126,7 @@
    "request": {
     "struct": "SetPreferencesForWorkspaces",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "requests",
+    "module": "requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -2148,7 +2148,7 @@
    "request": {
     "struct": "ShowSpaces",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "requests",
+    "module": "requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -2166,7 +2166,7 @@
    "request": {
     "struct": "SpaceCopyManagedShape",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "requests",
+    "module": "requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -2199,7 +2199,7 @@
    "request": {
     "struct": "SpaceCopyName",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "requests",
+    "module": "requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -2233,7 +2233,7 @@
    "request": {
     "struct": "SpaceCreate",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "requests",
+    "module": "requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -2256,7 +2256,7 @@
    "reply": {
     "struct": "SpaceCreateReply",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "replies",
+    "module": "replies/generated",
     "kind": "struct",
     "fields": [
      {
@@ -2273,7 +2273,7 @@
    "request": {
     "struct": "SpaceDestroy",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "requests",
+    "module": "requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -2290,7 +2290,7 @@
    "request": {
     "struct": "SpaceGetType",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "requests",
+    "module": "requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -2305,7 +2305,7 @@
    "reply": {
     "struct": "SpaceGetTypeReply",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "replies",
+    "module": "replies/generated",
     "kind": "struct",
     "fields": [
      {
@@ -2512,7 +2512,7 @@
    "request": {
     "struct": "FindWindow",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "events/requests",
+    "module": "events/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -3336,7 +3336,7 @@
    "request": {
     "struct": "SetMouseFocusWindow",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "events/requests",
+    "module": "events/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -3460,7 +3460,7 @@
    "request": {
     "struct": "SetWindowEventMask",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "events/requests",
+    "module": "events/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -3634,7 +3634,7 @@
    "request": {
     "struct": "WindowRoutingRecordsForScreenLocation",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "events/requests",
+    "module": "events/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -3700,7 +3700,7 @@
    "request": {
     "struct": "AddWindowToWindowMovementGroup",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "placement/requests",
+    "module": "placement/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -3724,7 +3724,7 @@
    "request": {
     "struct": "AddWindowToWindowOrderingGroup",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "ordering/requests",
+    "module": "ordering/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -3768,7 +3768,7 @@
    "request": {
     "struct": "BlockWindowOrdering",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "ordering/requests",
+    "module": "ordering/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -3800,7 +3800,7 @@
    "request": {
     "struct": "ClearWindowMovementGroup",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "placement/requests",
+    "module": "placement/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -3817,7 +3817,7 @@
    "request": {
     "struct": "CopyWindowsWithOptionsAndTags",
     "crate": "sugarplum_skylight_protocol_spaces",
-    "module": "requests",
+    "module": "requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -3923,7 +3923,7 @@
    "reply": {
     "struct": "CreateWindowReply",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "lifetime/replies",
+    "module": "lifetime/replies/generated",
     "kind": "struct",
     "fields": [
      {
@@ -3975,7 +3975,7 @@
    "request": {
     "struct": "DeleteWindowProperty",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "properties/requests",
+    "module": "properties/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4001,7 +4001,7 @@
    "request": {
     "struct": "DeleteWindowRegion",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "shape/requests",
+    "module": "shape/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4027,7 +4027,7 @@
    "request": {
     "struct": "DoDeferredOrdering",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "ordering/requests",
+    "module": "ordering/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4111,7 +4111,7 @@
    "request": {
     "struct": "GetOnScreenWindowCount",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "lists/requests",
+    "module": "lists/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4228,7 +4228,7 @@
    "request": {
     "struct": "GetWindowColorProfile",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "appearance/requests",
+    "module": "appearance/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4243,7 +4243,7 @@
    "reply": {
     "struct": "GetWindowColorProfileReply",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "appearance/replies",
+    "module": "appearance/replies/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4260,7 +4260,7 @@
    "request": {
     "struct": "GetWindowDepth",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "appearance/requests",
+    "module": "appearance/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4292,7 +4292,7 @@
    "request": {
     "struct": "GetWindowHasAlpha",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "appearance/requests",
+    "module": "appearance/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4321,7 +4321,7 @@
    "request": {
     "struct": "GetWindowLevel",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "ordering/requests",
+    "module": "ordering/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4336,7 +4336,7 @@
    "reply": {
     "struct": "GetWindowLevelReply",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "ordering/replies",
+    "module": "ordering/replies/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4353,7 +4353,7 @@
    "request": {
     "struct": "GetWindowListWithTags",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "lists/requests",
+    "module": "lists/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4417,7 +4417,7 @@
    "request": {
     "struct": "GetWindowMovementGroup",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "placement/requests",
+    "module": "placement/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4450,7 +4450,7 @@
    "request": {
     "struct": "GetWindowOrderingGroup",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "ordering/requests",
+    "module": "ordering/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4483,7 +4483,7 @@
    "request": {
     "struct": "GetWindowOwner",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "ownership/requests",
+    "module": "ownership/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4498,7 +4498,7 @@
    "reply": {
     "struct": "GetWindowOwnerReply",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "ownership/replies",
+    "module": "ownership/replies/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4529,7 +4529,7 @@
    "request": {
     "struct": "GetWindowResolution",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "appearance/requests",
+    "module": "appearance/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4561,7 +4561,7 @@
    "request": {
     "struct": "GetWindowRightHolder",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "ownership/requests",
+    "module": "ownership/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4583,7 +4583,7 @@
    "reply": {
     "struct": "GetWindowRightHolderReply",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "ownership/replies",
+    "module": "ownership/replies/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4600,7 +4600,7 @@
    "request": {
     "struct": "GetWindowShapeBounds",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "shape/requests",
+    "module": "shape/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4635,7 +4635,7 @@
    "request": {
     "struct": "GetWindowSnappingRects2",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "placement/requests",
+    "module": "placement/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4673,7 +4673,7 @@
    "request": {
     "struct": "GetWindowTags",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "properties/requests",
+    "module": "properties/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4688,7 +4688,7 @@
    "reply": {
     "struct": "GetWindowTagsReply",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "properties/replies",
+    "module": "properties/replies/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4705,7 +4705,7 @@
    "request": {
     "struct": "GetWindowTransform",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "placement/requests",
+    "module": "placement/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4736,7 +4736,7 @@
    "request": {
     "struct": "MoveWindowOnMatchingDisplayChangedSeed",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "placement/requests",
+    "module": "placement/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4768,7 +4768,7 @@
    "request": {
     "struct": "OrderFrontConditionally",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "ordering/requests",
+    "module": "ordering/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4837,7 +4837,7 @@
    "request": {
     "struct": "OrderWindow",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "ordering/requests",
+    "module": "ordering/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4872,7 +4872,7 @@
    "request": {
     "struct": "PackagesEnableWindowOcclusionNotifications",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "events/requests",
+    "module": "events/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4908,7 +4908,7 @@
    "request": {
     "struct": "PackagesSetWindowConstraints",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "placement/requests",
+    "module": "placement/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -4998,7 +4998,7 @@
    "request": {
     "struct": "RemoveWindowFromWindowMovementGroup",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "placement/requests",
+    "module": "placement/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -5022,7 +5022,7 @@
    "request": {
     "struct": "RemoveWindowFromWindowOrderingGroup",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "ordering/requests",
+    "module": "ordering/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -5039,7 +5039,7 @@
    "request": {
     "struct": "ReorderWindows",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "ordering/requests",
+    "module": "ordering/requests/generated",
     "kind": "struct",
     "fields": []
    }
@@ -5110,7 +5110,7 @@
    "request": {
     "struct": "SetWindowColorProfile",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "appearance/requests",
+    "module": "appearance/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -5169,7 +5169,7 @@
    "request": {
     "struct": "SetWindowEventShape",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "shape/requests",
+    "module": "shape/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -5194,7 +5194,7 @@
    "request": {
     "struct": "SetWindowHasAlpha",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "appearance/requests",
+    "module": "appearance/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -5218,7 +5218,7 @@
    "request": {
     "struct": "SetWindowHasKeyAppearance",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "appearance/requests",
+    "module": "appearance/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -5242,7 +5242,7 @@
    "request": {
     "struct": "SetWindowHasMainAppearance",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "appearance/requests",
+    "module": "appearance/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -5266,7 +5266,7 @@
    "request": {
     "struct": "SetWindowIsOneShot",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "lifetime/requests",
+    "module": "lifetime/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -5290,7 +5290,7 @@
    "request": {
     "struct": "SetWindowLevel",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "ordering/requests",
+    "module": "ordering/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -5314,7 +5314,7 @@
    "request": {
     "struct": "SetWindowListAlpha",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "appearance/requests",
+    "module": "appearance/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -5345,7 +5345,7 @@
    "request": {
     "struct": "SetWindowListTags",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "properties/requests",
+    "module": "properties/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -5377,7 +5377,7 @@
    "request": {
     "struct": "SetWindowOpaqueShape",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "shape/requests",
+    "module": "shape/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -5402,7 +5402,7 @@
    "request": {
     "struct": "SetWindowOriginRelativeToWindow",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "placement/requests",
+    "module": "placement/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -5441,7 +5441,7 @@
    "request": {
     "struct": "SetWindowProperty",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "properties/requests",
+    "module": "properties/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -5475,7 +5475,7 @@
    "request": {
     "struct": "SetWindowRegionInline",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "shape/requests",
+    "module": "shape/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -5509,7 +5509,7 @@
    "request": {
     "struct": "SetWindowResolution",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "appearance/requests",
+    "module": "appearance/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -5533,7 +5533,7 @@
    "request": {
     "struct": "SetWindowShadowParametersWithStretch",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "appearance/requests",
+    "module": "appearance/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -5623,7 +5623,7 @@
    "request": {
     "struct": "SetWindowTransform",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "placement/requests",
+    "module": "placement/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -5771,7 +5771,7 @@
    "request": {
     "struct": "TerminateWindow",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "lifetime/requests",
+    "module": "lifetime/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -5810,7 +5810,7 @@
    "request": {
     "struct": "WindowIsOrderedIn",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "ordering/requests",
+    "module": "ordering/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -5839,7 +5839,7 @@
    "request": {
     "struct": "WindowSetActiveShadowLegacy",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "appearance/requests",
+    "module": "appearance/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -5863,7 +5863,7 @@
    "request": {
     "struct": "WindowSetShadowProperties",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "appearance/requests",
+    "module": "appearance/requests/generated",
     "kind": "struct",
     "fields": [
      {
@@ -5888,7 +5888,7 @@
    "request": {
     "struct": "WindowSetTrustedForObscuring",
     "crate": "sugarplum_skylight_protocol_window",
-    "module": "events/requests",
+    "module": "events/requests/generated",
     "kind": "struct",
     "fields": [
      {
