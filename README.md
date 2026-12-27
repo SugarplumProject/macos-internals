@@ -18,7 +18,9 @@ The [notes](#notes) are not in the book yet ([SugarplumProject/sugarplum#161](ht
 
 ## Writing a note
 
-Add one file per topic, named after the topic (`iosurface.md`), and list it under [Notes](#notes). Extend or correct an existing note instead of starting a second one.
+**A new finding goes into the queue, [`notes/`](notes/README.md)**, and later from there into the book. The rules below are for the notes listed here, which stay until the book has them.
+
+Correct a note here when something in it turns out to be wrong. Don't start new ones.
 
 In each note:
 
