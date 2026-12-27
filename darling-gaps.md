@@ -30,7 +30,10 @@ Gaps in Darling that stopped a Big Sur `20G1443` binary. Each also records somet
 - `libdirhelper` and `confstr`: no user cache directory for some processes.
 - `iokitd`: `IOSurfaceRoot` rejects the limits method (`0xd`) that Big Sur's framework calls.
 - No `sharedfilelistd` or `tccd`, and no `runningboardd` that serves Apple's clients.
-- File replacement through Foundation can fail with `ENOSYS`.
+- `accessx_np` (system call 284) is missing, and `setattrlist` refuses every call that sets a creation date. Either one makes [replacing a file](save-and-open-panels.md#saving) through Foundation fail. **[run]**
+- There is no HID event driver: `NXOpenEventStatus` gives 0, and the key repeat and double click times are 0. **[run]**
+- `filecoordinationd` and `diskarbitrationd` do not understand Big Sur's clients: their messages have the format of a newer macOS. **[run]**
+- OpenCL's compiler daemon `CVMServer` needs shared memory over XPC, which is missing. Apple's client can [compile in the process](skylight-windows.md#accent-colored-controls) instead. **[run]**
 - `launchd` ignores a job plist that is group-writable.
 - `libsystem_containermanager` and rootless calls are missing: `container_*`, `rootless_mkdir_datavault`, `rootless_convert_to_datavault`, `sandbox_container_path_for_audit_token`, `__user_local_dirname`. Trial, AppSandbox, AppContainer and ConfigurationProfiles import them.
 - Darling's MonitorPanel, ClassroomKit, AccessibilitySupport, CoreML, EventKit, ConfigurationProfiles, KerberosHelper and `libScreenReader` lack classes, data or functions that Big Sur's ControlCenter stack binds. Use Apple's copies from the cache.

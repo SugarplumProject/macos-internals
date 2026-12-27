@@ -71,6 +71,13 @@ What `renderInContext:` does to a light Big Sur menu, and why the readback libra
 - Measured there and no help: filling the bitmap before drawing, `multiplyBlendMode` or `darkenBlendMode` instead of `plusD`. Without a filter the whole panel is lost. The label layer alone, over a filled bitmap, draws correctly, and so does a small tree made by hand. Which step of QuartzCore's drawing goes wrong is not known. **[mac]**
 - Filling the panel's color in behind the finished drawing closes the holes. The labels are then blended normally, a little lighter than plus darker makes them. **[run]**
 
+## Accent-colored controls
+
+- CoreUI colors the active form of a control, such as the blue default button, with CoreImage filters. When CoreImage has no device to render on, the fill is missing and the button looks white. **[run]**
+- Without a GPU, CoreImage renders on OpenCL's CPU engine. Its kernels are compiled at run time with Apple's own copy of LLVM 3.2 (`libLLVMContainer.dylib`). **[binary]** **[run]**
+- Normally the daemon `CVMServer` compiles them. In the macOS installer, where the daemon does not run, the client library loads `libCoreVMClient.mono.dylib` and compiles in the process. It chooses by the environment variables `__OSINSTALL_ENVIRONMENT` and `__FORCE_BASESYSTEM_MONO`. Many other frameworks read the first one, so it must not be set for the whole process. **[binary]** **[run]**
+- Every process that finds the OpenCL device tries to use it. `iconservicesagent` then needs the same compiler, or its document icons are blank. **[run]**
+
 ## Which windows AppKit flushes
 
 - AppKit calls `SLSFlushWindowContentRegion` and `SLSFlushWindow` for the menu bar window, but not for the browser windows of Finder, which host layers: the trace shows no flush call for those after a view change. **[run]**

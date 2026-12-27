@@ -28,7 +28,7 @@ Plans belong in [`ROADMAP.md`](https://github.com/SugarplumProject/sugarplum/blo
 | [RunningBoard](runningboard.md) | XPC messages for launching and watching apps |
 | [SkyLight windows](skylight-windows.md) | Windows, surfaces, layer contexts, display, Spaces |
 | [Events and menus](events-and-menus.md) | Input, activation, menu bar, status items |
-| [Save and open panels](save-and-open-panels.md) | Where the panels run, and what they need from the system |
+| [Save and open panels](save-and-open-panels.md) | Where the panels run, what they need from the system, and how a document is saved |
 | [Finder and Dock](finder-and-dock.md) | Behavior specific to the two shell apps |
 | [IOSurface and IOKit](iosurface-and-iokit.md) | Surface, GPU and HID user clients |
 | [WindowServer](windowserver.md) | What Apple's server needs, from the spike |
