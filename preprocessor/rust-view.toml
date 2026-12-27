@@ -116,6 +116,10 @@ literal = "/* the relay's handle */"
 note = "read from the low byte"
 literal = { 0 = "false", other = "true" }
 
+[types.WideBool]
+note = "read from the whole word"
+literal = { 0 = "WideBool(false)", other = "WideBool(true)" }
+
 [types.String]
 literal = "\"{}\".into()"
 
@@ -166,6 +170,9 @@ literal = "KeyEquivalent { character: {character}, key_code: VirtualKeycode({key
 [types."Size2D<f32, Desktop>"]
 words = 2
 literal = "size2({width}, {height})"
+
+[types."Size2D<f64, Desktop>"]
+literal = "size2({0}, {1})"
 
 [types."Point2D<f32, Desktop>"]
 words = 2

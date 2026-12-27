@@ -341,6 +341,7 @@ class Renderer:
             if kind.startswith("["):
                 return f"[{', '.join(shown.values())}]"
             template = known.get("literal", kind + " { " + ", ".join(f"{name}: {{{name}}}" for name in shown) + " }")
+            shown |= {str(place): each for place, each in enumerate(shown.values())}  # or by place, for any names
             return re.sub(r"\{(\w+)\}", lambda match: shown.get(match[1], match[0]), template)
         text, template = protospec.show(value, in_hex), known.get("literal", "{}")
         if isinstance(template, dict):

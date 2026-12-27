@@ -435,7 +435,7 @@ class RustView(unittest.TestCase):
     SOURCE = """\
 wire!(newtype Field: WindowId, ColorSpaceId);
 impl Words for WindowTags {
-    const WORDS: usize = u64::WORDS;
+    const RUNS: &'static [Run] = u64::RUNS;
 }
 request! {
     /// Text.
@@ -468,6 +468,21 @@ reply! {
         self.assertEqual([field["wire"] for field in message["request"]["fields"]], [["windows", "window_count"], ["tags"], ["clear"]])
         self.assertNotIn("reply", message)
         self.assertEqual(self.view(self.SOURCE).message("GetWindowColorProfile")["reply"]["fields"][0]["wire"], ["color_space"])
+
+    def test_a_type_takes_the_words_of_its_runs(self):
+        for runs, words in (
+            ("u64::RUNS", 2),
+            ("i32::RUNS", 1),
+            ("<[T; 4]>::RUNS", 4),
+            ("&[Run::one(Number::F64)]", 2),
+            ("&[\n    Run::one(Number::U16),\n    Run::one(VirtualKeycode::NUMBER),\n]", 2),
+            ("&[Run {\n    number: Number::U8,\n    times: 16,\n}]", 4),
+            ("&[Run {\n    number: Number::F64,\n    times: 2,\n}]", 4),
+        ):
+            self.assertEqual(rust_view.words_of_runs("Type", f"const RUNS: &'static [Run] = {runs};\n"), words, runs)
+        for text in ("const WORDS: usize = 2;", "const RUNS: &'static [Run] = &[];", "const RUNS: &'static [Run] = &[Run::one(Number::U16), other()];"):
+            with self.assertRaisesRegex(rust_view.RustError, "`Type`"):
+                rust_view.words_of_runs("Type", text)
 
     def test_an_item_has_its_page_in_the_documentation(self):
         window = "sugarplum_skylight_protocol_window"

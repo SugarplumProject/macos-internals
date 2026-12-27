@@ -110,10 +110,30 @@ def words_of_types(source):
     for _, _, match in source.find(r"^impl Field for (\w+)"):
         words[match[1]] = 1
     for _, text, match in source.find(r"^impl(?:<[^>]*>)? Words for (\w+)(?:<[^>]*>)? "):
-        count = re.search(r"const WORDS: usize = (?:(\d+)|(u64::WORDS))", block(text, match.start()))
-        if count:
-            words[match[1]] = int(count[1] or 2)
+        if match[1] != "T":  # every `Field`, which is one word
+            words[match[1]] = words_of_runs(match[1], block(text, match.start()))
     return words, wrappers
+
+
+def words_of_runs(name, text):
+    """How many words the `RUNS` of a type are. A number of less than a word fills one, unless there are several of it."""
+    runs = re.search(r"const RUNS: &'static \[Run\] = ([^;]+(?:; \d+[^;]*)?);", text)
+    if not runs:
+        raise RustError(f"`{name}` has no `RUNS`")
+    value = " ".join(runs[1].split())
+    if array := re.fullmatch(r"<\[(?:T|u32|i32|f32); (\d+)\]>::RUNS", value):
+        return int(array[1])
+    if same := re.fullmatch(r"([ui]32|u64)::RUNS", value):
+        return 2 if same[1] == "u64" else 1
+    sizes = {"8": 1, "16": 2, "32": 4, "64": 8}
+    count, rest = 0, value.removeprefix("&[").removesuffix("]")
+    run = r"Run::one\((?:Number::[A-Z](\d+)|\w+::NUMBER)\)|Run \{ number: Number::[A-Z](\d+), times: (\d+),? \}"
+    for one, several, times in re.findall(run, rest):
+        size = sizes[several] * int(times) if several else sizes[one or "32"]
+        count += (size + 3) // 4
+    if not count or re.sub(run, "", rest).strip(", "):
+        raise RustError(f"how many words are the `RUNS` of `{name}`, {value}?")
+    return count
 
 
 class View:
