@@ -5,7 +5,7 @@
 ## IOSurface client behavior
 
 - `_iosConnectInitalize` looks up `IOSurfaceRoot` and, if it gets nothing, retries with `sleep(1)` up to 241 times. A missing service looks like an app that never draws. [binary] [run]
-- `IOSurfaceRoot` is its own user client: opening it returns the service's port. Darling's `iokitd` dropped its only send right that way, fixed in [our fork](https://github.com/SugarplumProject/darling-iokitd/blob/sugarplum/src/IOService.mm). [run]
+- `IOSurfaceRoot` is its own user client: opening it returns the service's port. Darling's `iokitd` dropped its only send right that way until upstream fixed it in December 2026. [run]
 
 ## IOSurfaceRoot user client
 
