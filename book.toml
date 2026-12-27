@@ -1,0 +1,55 @@
+[book]
+title = "Inside the macOS Desktop"
+description = "How Mac apps talk to WindowServer in macOS Big Sur"
+authors = ["The Sugarplum project"]
+language = "en"
+
+[build]
+create-missing = false
+extra-watch-dirs = ["skylight-protocol/definitions", "preprocessor"]
+
+[preprocessor.mermaid]
+command = "mdbook-mermaid"
+
+# Turns {{routine Name}}, {{format Name}} and {{types}} into HTML, from the definitions. The paths start at this file's folder.
+[preprocessor.definitions]
+command = "python3 -B preprocessor/definitions.py"
+# From the submodule with the protocol's definitions.
+definitions = "skylight-protocol/definitions"
+table = "skylight-protocol/20G1443.tsv"
+rust-view = "preprocessor/rust-view.json"
+# The page with the terms, in src/, and how they are found in the other pages.
+terms = "terms.md"
+term-forms = "preprocessor/terms.toml"
+
+# The definitions link to a subject, and this says where it is explained: a page of the book, or a whole address. A shared
+# format with a definition is not here, because the book finds it.
+[preprocessor.definitions.topics]
+"flow:drawing" = "reference/formats/sequences.md#window-backing"
+"flow:status-items" = "reference/windows/ordering.md#status-items"
+"format:operations" = "reference/windows/ordering.md#the-list-of-operations"
+"format:display-state" = "reference/displays-and-spaces/displays.md#display-state"
+"format:shared-pages" = "reference/formats/shared-pages.md#shared-pages"
+"note:activation" = "https://github.com/SugarplumProject/macos-internals/blob/main/launch-services.md#becoming-frontmost"
+"note:background-events" = "https://github.com/SugarplumProject/macos-internals/blob/main/events-and-menus.md#background-event-mask-and-shape"
+"note:hit-testing" = "https://github.com/SugarplumProject/macos-internals/blob/main/events-and-menus.md#which-window-is-at-a-point"
+"note:key-characters" = "appendix/evidence.md#key-characters"
+"note:levels" = "https://github.com/SugarplumProject/macos-internals/blob/main/events-and-menus.md#window-levels-and-ordering-through-transactions"
+"note:menu-bar" = "https://github.com/SugarplumProject/macos-internals/blob/main/events-and-menus.md#menu-bar"
+"note:ordering" = "https://github.com/SugarplumProject/macos-internals/blob/main/events-and-menus.md#ordering-on-real-macos"
+"note:status-items" = "https://github.com/SugarplumProject/macos-internals/blob/main/events-and-menus.md#status-items-and-menu-extras"
+"note:windows" = "https://github.com/SugarplumProject/macos-internals/blob/main/skylight-windows.md"
+"page:marks" = "reference/reading.md#marks"
+"page:not-typed" = "appendix/not-typed.md#recorded-but-not-typed"
+
+[output.html]
+site-url = "/macos-internals/"
+git-repository-url = "https://github.com/SugarplumProject/macos-internals"
+edit-url-template = "https://github.com/SugarplumProject/macos-internals/edit/main/{path}"
+additional-css = ["theme/book.css", "theme/protocol.css", "theme/terms.css"]
+# `just build` writes these two; Git ignores them.
+additional-js = ["mermaid.min.js", "mermaid-init.js", "theme/protocol.js", "theme/terms.js", "theme/quiz.js", "theme/routines.js"]
+
+[output.html.fold]
+enable = true
+level = 1

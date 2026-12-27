@@ -1,0 +1,61 @@
+# Connection state
+
+## GetConnectionProperty
+
+{{routine GetConnectionProperty}}
+
+> **Our server:** answered. The stored value, or empty. A connection id other than the sender's gets 1000.
+
+## SetConnectionProperty
+
+{{routine SetConnectionProperty}}
+
+> **Our server:** stored. Read only by [GetConnectionProperty](#getconnectionproperty). At most 64 properties per connection, 4096 bytes each.
+
+## SetConnectionNotifyInterests
+
+{{routine SetConnectionNotifyInterests}}
+
+> **Our server:** stored. They decide who is woken for a [broadcast](../events/choosing.md#postbroadcastnotification) or for a notification about a [status item](../formats/events.md#status-item-events). The server sends no other notification yet.
+
+## PackagesEnableConnectionWindowModificationNotifications
+
+{{routine PackagesEnableConnectionWindowModificationNotifications}}
+
+> **Our server:** stored. Any byte but 0 turns them on. Replies 1; no notification is sent yet.
+
+## PackagesEnableConnectionOcclusionNotifications
+
+{{routine PackagesEnableConnectionOcclusionNotifications}}
+
+> **Our server:** stored. Any byte but 0 turns them on. Replies 0; no notification is sent yet.
+
+## SetUniversalOwner
+
+{{routine SetUniversalOwner}}
+
+> **Our server:** stored. The first connection to ask is the universal owner until it closes. The entitlement is not checked. It may change the windows of all connections of its own process, not every window: Dock changes no others.
+
+## SetAuxConn
+
+{{routine SetAuxConn}}
+
+> **Our server:** stored, with the statuses above. The connection then belongs to the application.
+
+## ConnectionSetSpinning
+
+{{routine ConnectionSetSpinning}}
+
+> **Our server:** stored. Nothing uses it: the compositor has no wait cursor.
+
+## DisableUpdateForConnection
+
+{{routine DisableUpdateForConnection}}
+
+> **Our server:** stored. Only counted; drawing is not held back.
+
+## ReenableUpdateForConnectionSync
+
+{{routine ReenableUpdateForConnectionSync}}
+
+> **Our server:** stored. Lowers the count of [DisableUpdateForConnection](#disableupdateforconnection) and has the relay signal the semaphore at once, because drawing is not held back. The first port and the seed are not used.

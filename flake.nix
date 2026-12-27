@@ -1,6 +1,6 @@
-# Development shell with the link checker.
+# Development shell with mdBook, the link checker and Python for the page generator.
 {
-  description = "Notes on how macOS works";
+  description = "How the macOS desktop works, as a book";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -21,6 +21,9 @@
             git
             just
             lychee
+            mdbook
+            mdbook-mermaid
+            python3
           ];
         };
       });

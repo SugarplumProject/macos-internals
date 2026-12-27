@@ -1,0 +1,495 @@
+/* The entries that preprocessor/render.py makes: message panels, types, marks and the switch between the views.
+   The colors come from mdBook's theme, except for the kinds of field, which are the same in every theme. */
+:root {
+    --kind-num: #7fb4e6;
+    --kind-mem: #c79be0;
+    --kind-port: #e0b060;
+    --kind-unk: #a3a7b8;
+    --kind-fix: color-mix(in srgb, var(--fg) 16%, var(--bg));
+    --entry-line: color-mix(in srgb, var(--fg) 20%, var(--bg));
+    --entry-head: color-mix(in srgb, var(--fg) 7%, var(--bg));
+    --entry-dim: color-mix(in srgb, var(--fg) 78%, var(--bg));
+    --rust-word: #8a3fb0;
+    --rust-type: #1f7a45;
+}
+.coal, .navy, .ayu {
+    --rust-word: #c79be0;
+    --rust-type: #7fc79a;
+}
+/* Without JavaScript, mdBook picks its dark theme like this. */
+@media (prefers-color-scheme: dark) {
+    html:not(.js) {
+        --rust-word: #c79be0;
+        --rust-type: #7fc79a;
+    }
+}
+
+/* --- An entry --- */
+.entry {
+    margin-block: 0 1em;
+}
+.entry p, .entry ul, .entry dl {
+    margin: 0;
+    padding: 0;
+}
+.entry > p {
+    margin-block: 0.7em 1em;
+}
+.entry ul {
+    list-style: none;
+}
+.entry samp {
+    font-family: var(--mono-font);
+    font-size: 0.8125em;
+}
+.entry a, .our-server a {
+    text-decoration: none;
+}
+.entry a:hover, .our-server a:hover {
+    text-decoration: underline;
+}
+.ev {
+    font-size: 0.875em;
+    font-style: normal;
+    cursor: help;
+}
+.entry .label {
+    font-weight: 600;
+    margin-block-end: 0.3em;
+}
+.entry .note, .entry small, .legend {
+    font-size: 0.8125em;
+    line-height: 1.5;
+    color: var(--entry-dim);
+}
+.legend > span { white-space: nowrap; }
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    align-items: center;
+}
+.chips .samples {
+    font-size: 0.8125em;
+    color: var(--entry-dim);
+}
+.chips .samples [title] {
+    cursor: help;
+}
+.pill {
+    font-size: 0.8125em;
+    line-height: 1.6;
+    white-space: nowrap;
+    padding: 0.05em 0.75em;
+    border: 1px solid var(--entry-line);
+    border-radius: 99px;
+}
+.pill.service { border-color: var(--kind-port); }
+.pill.session { border-color: #7fc79a; }
+.pill.connection { border-color: var(--kind-num); }
+
+/* --- A panel --- */
+.msg {
+    margin-block: 0.9em;
+    border: 1px solid var(--entry-line);
+    border-radius: 8px;
+    overflow: hidden;
+}
+.msg .head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.5em;
+    padding: 0.35em 14px;
+    font-weight: 600;
+    background: var(--entry-head);
+}
+.msg .size {
+    margin-inline-start: auto;
+    font-weight: 400;
+    font-size: 0.875em;
+    color: var(--entry-dim);
+}
+.dir { color: var(--links); }
+.reply .dir { color: var(--rust-type); }
+.strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 12px 14px 4px;
+}
+.b {
+    /* As wide as its label at least, so that no label is cut off. */
+    min-width: max-content;
+    padding: 3px 6px 5px;
+    border-radius: 3px;
+    font-size: 11px;
+    line-height: 1.35;
+    color: #10131b;
+}
+.b i {
+    display: block;
+    font-style: normal;
+    font-size: 10px;
+}
+.b.num { background: var(--kind-num); }
+.b.mem { background: var(--kind-mem); }
+.b.port { background: var(--kind-port); }
+.b.unk { background: var(--kind-unk); }
+.b.fix { background: var(--kind-fix); color: var(--fg); }
+.b.pad {
+    background: repeating-linear-gradient(45deg, var(--kind-fix) 0 3px, transparent 3px 6px);
+    color: transparent;
+}
+.b.gap {
+    background: repeating-linear-gradient(45deg, var(--kind-fix) 0 3px, transparent 3px 6px);
+    color: var(--fg);
+}
+.b.gap i, .b.gap span { width: max-content; padding-inline: 3px; background: var(--bg); }
+.b.gap span { display: block; }
+.b strong { display: block; }
+
+/* The fields: offset, name with type, meaning, mark. */
+ul.wire {
+    display: grid;
+    grid-template-columns: max-content fit-content(15em) 1fr max-content;
+    gap: 6px 14px;
+    padding: 8px 14px 12px;
+}
+.wire > li {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    align-items: baseline;
+    padding: 1px 0 1px 10px;
+    border-inline-start: 4px solid var(--kind-fix);
+}
+.wire > li.num, .ln.f.num { border-color: var(--kind-num); }
+.wire > li.mem, .ln.f.mem { border-color: var(--kind-mem); }
+.wire > li.port, .ln.f.port { border-color: var(--kind-port); }
+.wire > li.unk, .ln.f.unk { border-color: var(--kind-unk); }
+.off {
+    font-family: var(--mono-font);
+    font-size: 0.8125em;
+    color: var(--entry-dim);
+}
+.what b, .what samp { display: block; }
+.what samp { color: var(--entry-dim); overflow-wrap: anywhere; }
+.what .nameless { font-weight: 400; font-style: italic; }
+.means { font-size: 0.9375em; line-height: 1.5; }
+.seen { font-size: 0.8667em; line-height: 1.5; color: var(--entry-dim); }
+.seen summary { width: max-content; cursor: pointer; }
+.entry .seen small { display: block; font-size: 1em; }
+p.wire.note { padding: 0 14px 10px; }
+
+/* --- The Rust view --- */
+.rust-view { display: none; padding: 6px 14px 10px; }
+.code { display: block; overflow-x: auto; line-height: 1.75; }
+.ln { display: block; white-space: pre; }
+.ln.f {
+    display: flex;
+    gap: 12px;
+    box-sizing: border-box;
+    width: max-content;
+    min-width: 100%;
+    margin-block: 2px;
+    padding-inline-start: 10px;
+    border-inline-start: 4px solid var(--kind-fix);
+}
+.ln .off { min-width: 3ch; font-size: 1em; }
+.varies .off { min-width: 7ch; }
+.ln.in { padding-inline-start: 2em; }
+.code em { color: var(--rust-word); font-style: normal; }
+.code u { color: var(--rust-type); text-decoration: none; }
+.entry .code a { color: inherit; }
+.code s { color: var(--entry-dim); text-decoration: none; }
+body:has(.view-rust:checked) .rust-view { display: block; }
+/* A message that our code writes by hand has only a link there, so its fields stay. */
+body:has(.view-rust:checked) .msg:has(> .rust-view > .code) > .wire { display: none; }
+
+/* --- Examples --- */
+.ex {
+    margin: 0;
+    padding: 0 14px;
+    border-block-start: 1px solid var(--entry-line);
+}
+.ex[open] { padding-block-end: 14px; }
+.ex summary, .fold summary { cursor: pointer; padding-block: 0.35em; }
+.ex summary { font-size: 0.8125em; color: var(--entry-dim); }
+.ex .note { margin-block: 0.3em 0.7em; }
+.ex .dump + .note, .ex .rust-view + .note { margin-block-start: 1.2em; }
+.ex .rust-view { padding: 0; }
+.dump { display: flex; flex-wrap: wrap; gap: 6px; }
+.x {
+    max-width: 100%;
+    padding: 4px 8px;
+    border-block-start: 3px solid var(--kind-fix);
+    border-radius: 4px;
+    background: var(--entry-head);
+    line-height: 1.4;
+}
+.x samp { display: block; overflow-wrap: anywhere; }
+.x small { font-size: 12px; }
+.x.num { border-color: var(--kind-num); }
+.x.mem { border-color: var(--kind-mem); }
+.x.port { border-color: var(--kind-port); }
+.x.unk { border-color: var(--kind-unk); }
+.x.fix samp, .x.pad samp { color: var(--entry-dim); }
+.x.wide { flex-basis: 100%; }
+
+/* --- Errors, requirements and what is folded --- */
+.errors, .rules, .fold, .life { margin-block: 0.9em; font-size: 0.9375em; }
+.entry .errors li { display: flex; gap: 12px; align-items: baseline; margin-block: 0.35em; }
+.errors small { display: block; }
+.entry .rules li, .entry .fold li {
+    margin-block: 0.4em;
+    padding-inline-start: 14px;
+    border-inline-start: 3px solid var(--entry-line);
+}
+.entry .rules li { border-color: var(--links); }
+.rules li:target { background: var(--entry-head); }
+.anchor { opacity: 0.6; }
+.fold { margin-block: 0.25em; }
+.fold summary { color: var(--entry-dim); }
+/* A list in a list has the line of the outer one. */
+.entry .fold li li { margin-block: 0.15em; padding: 0; border: 0; }
+.unknowns { margin-block: 0.6em; }
+.notes .label { margin-block: 1em 0.3em; font-weight: 600; }
+.notes ul { margin-block: 0; }
+.fold .count {
+    padding: 0.1em 0.55em;
+    border-radius: 99px;
+    font-size: 0.8em;
+    background: var(--entry-head);
+}
+.life { display: grid; grid-template-columns: max-content 1fr; gap: 0.2em 1em; }
+.life dt { margin: 0; font-weight: 600; line-height: inherit; }
+.life dd { margin: 0; line-height: inherit; }
+
+/* --- Shared formats --- */
+.group > .head { cursor: pointer; list-style: none; }
+.group > .head::before { content: "▸"; color: var(--entry-dim); }
+.group[open] > .head::before { content: "▾"; }
+.group > .head::-webkit-details-marker { display: none; }
+.msg > .ex:only-child { border: 0; }
+.strip:last-child { padding-block-end: 12px; }
+.chips + .life { margin-block-start: 0.9em; }
+.means small { display: block; }
+.cases li { display: flex; gap: 10px; align-items: baseline; margin-block: 0.15em; }
+.region { display: block; width: 100%; max-width: 380px; padding: 4px 14px 10px; box-sizing: border-box; }
+.region rect { fill: color-mix(in srgb, var(--kind-num) 18%, transparent); stroke: var(--entry-line); }
+.region text { font-size: 12px; fill: var(--fg); }
+/* What a request hands out: its name, and the pages. */
+.handout > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4px 20px;
+    padding-block: 0.6em;
+    border-block-end: 1px solid var(--entry-line);
+}
+.handout > li > span { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; align-content: start; overflow-wrap: anywhere; }
+.handout ul { border-inline-start: 4px solid var(--kind-port); padding-inline-start: 12px; }
+.handout small { margin-inline-end: 0.8em; }
+/* Numbered steps on a line, which goes on through the parts. */
+.steps { margin: 1em 0; counter-reset: step; }
+.steps:has(.loop) { padding-inline-start: 18px; }
+.steps ol { position: relative; margin: 0; padding: 0; list-style: none; }
+.steps li, .stage > .label { position: relative; margin: 0; padding: 0 0 1.1em 40px; }
+.stage + .stage > .label { padding-block-start: 0.3em; }
+.steps li { counter-increment: step; }
+.steps li::before {
+    content: counter(step);
+    position: absolute;
+    inset: 0 auto auto 0;
+    z-index: 1;
+    box-sizing: border-box;
+    width: 26px;
+    line-height: 24px;
+    border: 1px solid var(--entry-line);
+    border-radius: 99px;
+    text-align: center;
+    font-size: 0.8125em;
+    font-weight: 600;
+    background: var(--entry-head);
+}
+/* The client does this by itself: no message is sent. */
+.steps .silent::before { border-style: dashed; border-color: var(--entry-dim); background: var(--bg); font-weight: 400; }
+.steps li::after, .stage + .stage > .label::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 12px;
+    border-inline-start: 2px solid var(--entry-line);
+}
+.steps .stage:last-child:not(.loop) li:last-child::after { display: none; }
+/* A part that is done again: from below its last step, the line goes back to its first. */
+.loop ol::before {
+    content: "";
+    position: absolute;
+    inset: 12px auto 0 -16px;
+    width: 30px;
+    box-sizing: border-box;
+    border: 2px solid var(--entry-line);
+    border-inline-end: 0;
+    border-start-start-radius: 10px;
+    border-end-start-radius: 10px;
+}
+.loop ol::after {
+    content: "";
+    position: absolute;
+    inset: 8px auto auto -7px;
+    border: 5px solid transparent;
+    border-inline-start: 6px solid var(--entry-dim);
+    border-inline-end: 0;
+}
+.step { display: flex; gap: 2px 12px; align-items: baseline; justify-content: space-between; }
+.step > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.step samp { margin-inline-end: 0.8em; font-size: 1em; font-weight: 600; }
+.step small { display: inline-block; }
+.steps li p { font-size: 0.9375em; line-height: 1.5; }
+
+/* --- What Sugarplum does --- */
+.our-server { margin-block: 0.9em 3.5em; font-size: 0.9375em; }
+.our-server p { margin: 0; }
+.pill.server {
+    margin-inline-end: 0.4em;
+    border-color: transparent;
+    background: color-mix(in srgb, var(--kind-port) 28%, var(--bg));
+}
+
+/* --- A quiz ---
+   The choices are buttons when quiz.js runs, and a list without it. */
+.quiz p, .quiz ul { margin: 0; }
+.quiz > .question, .quiz > pre, .quiz ul, .quiz .result, .quiz > .chapter, .quiz details { margin: 0.7em 14px; }
+.quiz ul:has(button) { padding: 0; list-style: none; }
+.quiz li { margin-block: 0.4em; }
+.quiz button {
+    display: flex;
+    gap: 0.8em;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.45em 12px;
+    border: 1px solid var(--entry-line);
+    border-radius: 6px;
+    font: inherit;
+    text-align: start;
+    color: inherit;
+    background: var(--bg);
+    cursor: pointer;
+}
+.quiz button:not([aria-disabled]):hover { background: var(--entry-head); }
+.quiz button:focus-visible { outline: 2px solid var(--links); outline-offset: 2px; }
+.quiz button[aria-disabled] { cursor: default; }
+.quiz button.is-right { border-color: #4fa870; box-shadow: inset 4px 0 #4fa870; }
+.quiz button.is-wrong { border-color: #d9706f; box-shadow: inset 4px 0 #d9706f; }
+.quiz .result:empty { display: none; }
+/* On a phone, all of it is in view. */
+.quiz pre code { white-space: pre-wrap; }
+.quiz .chapter { font-size: 0.8125em; }
+.score p, .score ul { margin: 0.7em 14px; }
+.score .head { margin: 0; }
+.quiz summary { width: max-content; font-size: 0.8125em; color: var(--entry-dim); cursor: pointer; }
+
+/* --- The switch ---
+   It is pinned to the corner of the window, since the views are far apart on a long page. */
+.view {
+    position: fixed;
+    inset-block-end: 16px;
+    inset-inline-end: 16px;
+    /* Above the page's arrows, which are as high as the window, and below the menu bar and the sidebar. */
+    z-index: 11;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--entry-line);
+    border-radius: 99px;
+    background: var(--bg);
+    box-shadow: 0 1px 6px rgb(0 0 0 / 30%);
+}
+/* The print page has the switch of every page. One is enough. */
+.view ~ .view { display: none; }
+/* Room below the last line and mdBook's arrows, so that the switch hides nothing at the end of the page. */
+.page:has(.view) { padding-block-end: 64px; }
+.view legend, .view input, .finder legend, .finder [type=radio] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+.view span, .finder label span {
+    display: block;
+    padding: 0.3em 1em;
+    font-size: 0.8125em;
+    font-weight: 600;
+    cursor: pointer;
+}
+/* Not `input:checked`: of the switches on the print page only the last is checked, and it is hidden. */
+body:not(:has(.view-rust:checked)) .view-bytes + span,
+body:has(.view-rust:checked) .view-rust + span { background: var(--links); color: var(--bg); }
+.finder input:checked + span { background: var(--links); color: var(--bg); }
+.view input:focus-visible + span, .finder input:focus-visible + span { outline: 2px solid var(--fg); outline-offset: -3px; }
+
+/* --- The list of all routines --- */
+.finder {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6em 1em;
+    align-items: center;
+    margin-block: 1.5em;
+}
+.finder[hidden], .routines[hidden], .routines li[hidden] { display: none; }
+.finder [type=search] {
+    flex: 1 1 14em;
+    min-width: 0;
+    padding: 0.4em 0.8em;
+    font: inherit;
+    color: var(--fg);
+    background: var(--entry-head);
+    border: 1px solid var(--entry-line);
+    border-radius: 6px;
+}
+.finder ::placeholder { color: var(--entry-dim); opacity: 1; }
+.finder fieldset {
+    position: relative;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--entry-line);
+    border-radius: 99px;
+}
+.finder output { font-size: 0.8125em; color: var(--entry-dim); }
+.routines ul { margin-block: 0.8em; padding: 0; list-style: none; }
+.routines li {
+    display: grid;
+    grid-template-columns: 3.4em 4.4em 1fr;
+    padding-block: 0.25em;
+    border-block-start: 1px solid var(--entry-line);
+    scroll-margin-block-start: 60px;
+    overflow-wrap: anywhere;
+}
+.routines li:target { background: var(--entry-head); }
+.routines small { margin-inline-start: 0.4em; font-size: 0.8125em; color: var(--entry-dim); }
+.routines .number { font-variant-numeric: tabular-nums; }
+.routines span.name { color: var(--entry-dim); }
+
+@media (max-width: 620px) {
+    .routines li { grid-template: auto 1fr / 3.6em 1fr; }
+    .routines small { display: block; margin: 0; }
+    /* Three words of bytes fit on a line. */
+    .quiz pre code { font-size: 0.75em; }
+    .routines .how { grid-column: 1; grid-row: 2; }
+    .routines .number + .how + span { grid-row: 1 / 3; grid-column: 2; }
+    ul.wire { grid-template-columns: max-content 1fr max-content; }
+    .wire > li .means { grid-column: 2 / -1; grid-row: 2; }
+    .wire > li > .ev { grid-column: 3; grid-row: 1; }
+    .handout > li { grid-template-columns: 1fr; }
+    .step { flex-direction: column; margin-block-end: 0.3em; }
+}
+
+@media print {
+    .view, .finder { display: none; }
+    .page:has(.view) { padding-block-end: 0; }
+    /* What is folded is printed. protocol.js does it for browsers that do not know this. */
+    .fold::details-content, .seen::details-content, .group::details-content { content-visibility: visible; block-size: auto; }
+    .msg, .errors, .rules li { break-inside: avoid; }
+    .b, .x, .pill, .wire > li { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
