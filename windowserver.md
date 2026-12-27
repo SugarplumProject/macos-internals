@@ -1,6 +1,6 @@
 # Apple's WindowServer
 
-Build: Big Sur `20G1443`, Intel `x86_64`. From the spike ([#41](https://github.com/SugarplumProject/sugarplum/issues/41)), which is unmerged on [`spike/apple-windowserver`](https://github.com/SugarplumProject/sugarplum/tree/spike/apple-windowserver). The [decision](https://github.com/SugarplumProject/sugarplum/blob/main/ROADMAP.md#apple-windowserver-spike) was to stop. All runs used fake services, so treat what follows as a lower bound on what the server needs.
+Build: Big Sur `20G1443`, Intel `x86_64`. From the spike ([#41](https://github.com/SugarplumProject/sugarplum/issues/41)), which is unmerged on [`spike/apple-windowserver`](https://github.com/SugarplumProject/sugarplum/tree/spike/apple-windowserver). The [decision](https://github.com/SugarplumProject/sugarplum/issues/41) was to stop. All runs used fake services, so treat what follows as a lower bound on what the server needs.
 
 ## Structure
 
@@ -40,7 +40,7 @@ Build: Big Sur `20G1443`, Intel `x86_64`. From the spike ([#41](https://github.c
 
 - The CoreAnimation render server that WindowServer registers as `com.apple.CARenderServer` is QuartzCore code. Big Sur `20G1443` QuartzCore has its message handlers as local symbols (`_XRegisterClient`, `_XRenderDisplayLayerShmem`, `_XRenderDisplayContextListShmem`, `_XCreateImageSlot` and others). **[binary]**
 - Entry points to host and drive it: `CARenderServerStart`, `CARenderServerShutdown` and `CARenderServerRenderLayer` are in QuartzCore's export trie; `CARenderServerRegister`, `CARenderServerIsRunning` and `CARenderServerGetServerPort` are external symbols in its symbol table. **[binary]**
-- Whether it starts without a Metal device or a display is unknown; that is the first step of [goal 28](https://github.com/SugarplumProject/sugarplum/blob/main/docs/roadmap-backlog.md#28-apples-render-server-behind-windowserver).
+- Whether it starts without a Metal device or a display is unknown; that is the first step of [goal 28](https://github.com/SugarplumProject/sugarplum/issues/102).
 
 ## To restart from
 
