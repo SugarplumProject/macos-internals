@@ -79,6 +79,7 @@ For launches flagged `rbExitNotification`, the daemon learns of exits from [Runn
 - Runs as UID 0 for the system job. The store is a `CSStore` file under the `com.apple.LaunchServices.dv` directory named by `__user_local_dirname`, normally a protected vault. **[binary]** **[run]**
 - It saves by replacing the file through `NSFileManager`. **[run]**
 - `FSNode` checks sandbox read access to a bundle when registering (failure `-10659`) and metadata access when resolving a stored binding (`-43`). **[run]**
+- The standard file types (such as `public.plain-text`) and their file extensions are declared in the `Info.plist` of `/System/Library/CoreServices/CoreTypes.bundle`, which `lsd` registers like an app. If that fails (`Error -10817 registering path …/CoreTypes.bundle`), it saves a database without them and carries on. Every type then has no extensions, and the [open panel](save-and-open-panels.md#file-types-of-the-open-panel) does not appear. With the bundle registered, the store of a prefix grew from 811,008 to 1,617,920 bytes (December 27, 2026). **[run]**
 
 ## Icons
 
@@ -86,5 +87,6 @@ For launches flagged `rbExitNotification`, the daemon learns of exits from [Runn
 - The root variant of the agent rejects peers with a UID above 500, so desktop apps need the per-user agent. **[binary]** **[run]**
 - Both processes must agree on the user cache directory (`confstr` `0x10002`). **[run]**
 - Dock looks an app's icon up in the store itself (`com.apple.iconservices/store.index` in that directory), once per run. On a miss it asks the agent, which generates the icon and adds it to the store, so a new prefix gets its first hits on the second run. **[run]**
+- A document icon is made from the page and a scaled picture on it. The agent scales with CoreImage, which needs its compiler, `/usr/lib/libFosl_dynamic.dylib`. Without that library the agent crashes, launchd starts it again, and the app waits for a synchronous reply that never comes. Finder hung this way when it switched to list view. **[run]**
 - The services announce themselves, and log each step of the store, only at debug level. **[run]**
 - `CoreTypes`, `IconFoundation` and `IconServices` resources must be present, or AppKit asserts on a nil image. **[run]**
