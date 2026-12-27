@@ -1,6 +1,20 @@
-# macOS internals notes
+# Inside the macOS Desktop
 
-What we have learned about how macOS works while building [Sugarplum](https://github.com/SugarplumProject/sugarplum), which runs Mac apps on Linux: IPC protocols, private symbol ABIs, startup order, undocumented behavior. Most of it is about Big Sur 11.7.11 (`20G1443`, Intel).
+What we have learned about how macOS works while building [Sugarplum](https://github.com/SugarplumProject/sugarplum), which runs the macOS UI on Linux using [Darling](https://www.darlinghq.org/): IPC protocols, private symbol ABIs, startup order, undocumented behavior. Most of it is about Big Sur 11.7.11 (`20G1443`, Intel).
+
+## The book
+
+The book is about how Mac apps talk to WindowServer. It is built with [mdBook](https://rust-lang.github.io/mdBook/) from `src/`, and `just serve` opens it.
+
+| Part | Holds |
+| --- | --- |
+| [Guide](src/introduction.md) | How the protocol works, told as the story of writing a server. Read it in order. |
+| [Reference](src/reference/overview.md) | The wire rules, the shared formats, and every routine we understand |
+| [Appendices](src/appendix/evidence.md) | The evidence, what is not known yet, and [how to keep the book current](src/appendix/contributing.md) |
+
+The facts about each routine are data in [`skylight-protocol`](https://github.com/SugarplumProject/skylight-protocol), a submodule here. The [page generator](preprocessor/definitions.py) makes the reference from them, so clone with `--recurse-submodules`, or run `git submodule update --init`.
+
+The [notes](#notes) are not in the book yet ([SugarplumProject/sugarplum#161](https://github.com/SugarplumProject/sugarplum/issues/161)).
 
 ## Writing a note
 
@@ -32,12 +46,12 @@ Plans belong in [`ROADMAP.md`](https://github.com/SugarplumProject/sugarplum/blo
 | [Finder and Dock](finder-and-dock.md) | Behavior specific to the two shell apps |
 | [IOSurface and IOKit](iosurface-and-iokit.md) | Surface, GPU and HID user clients |
 | [WindowServer](windowserver.md) | What Apple's server needs, from the spike |
-| [WindowServer's Mach protocol](https://github.com/SugarplumProject/skylight-protocol/blob/main/notes.md) | Message table, connecting, and what Apple's SkyLight asks the server |
+| [WindowServer's Mach protocol](src/appendix/evidence.md) | Message table, connecting, and what Apple's SkyLight asks the server |
 | [Mach messages](mach-messages.md) | Which out-of-line regions `mach_msg_destroy` leaves mapped |
 | [Unix sockets](unix-sockets.md) | `shutdown` that does not wake a `read`, and miscounts in `/dev/fd`, both seen on the host Mac |
 | [Darling gaps](darling-gaps.md) | What Apple's binaries expect and Darling lacks |
 
-The message layouts of WindowServer's Mach protocol, routine by routine, are in the [protocol reference](https://github.com/SugarplumProject/skylight-protocol/blob/main/windowserver-mig.md).
+The message layouts of WindowServer's Mach protocol, routine by routine, are in the book's [reference](src/reference/overview.md).
 
 ## Issues
 
@@ -45,7 +59,7 @@ Issues are kept in one place, the [Sugarplum repository](https://github.com/Suga
 
 ## Checks
 
-`just check` checks the links between the files. The dev shell (`nix develop`, or direnv) has what it needs.
+`just check` tests the page generator, builds the book, and checks the links in the files and in the book. The dev shell (`nix develop`, or direnv) has what it needs.
 
 ## License
 

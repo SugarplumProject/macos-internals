@@ -1,0 +1,21 @@
+# Checks the book and the notes on every push and pull request.
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - uses: cachix/install-nix-action@v32
+      - run: nix develop -c just check
