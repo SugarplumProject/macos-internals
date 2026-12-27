@@ -59,7 +59,7 @@ You run the Dock under Darling next to Finder. The Dock draws itself along the b
 
 **The Dock is not only a client. It helps to run the desktop: it wants to know which Spaces there are, and one of its connections may change windows that belong to others.**
 
-You have a desktop with a Dock now. Time to look at what you built, and at what is behind it.
+You have a desktop with a Dock now. Things still go wrong on it, but from here on the server is not the cause.
 
 ## Checkpoint
 

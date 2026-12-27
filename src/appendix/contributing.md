@@ -5,12 +5,14 @@ Change the entry in the same task as the code or the note that made it out of da
 | When | Change |
 | --- | --- |
 | A new recording | In `skylight-protocol`: add it to `definitions/recordings.toml`, then run `just count` with its folder, which writes the sample counts to `definitions/counts/`. Run `just verify` with the folders of all recordings and correct what it reports. By hand: any "in every sample" that no longer holds, and the recordings named under [Marks and conventions](../reference/reading.md#samples-and-words) |
-| A finding in the binary | The row's meaning and its mark. Put how you found it in the [internals note](evidence.md) |
+| A finding in the binary | The row's meaning and its mark. Put how you found it in [Evidence](evidence.md) |
 | A routine is typed | Add its definition and its heading on the page for its subject, and remove it from [Recorded but not typed](not-typed.md#recorded-but-not-typed). [Routines by id](../reference/routines-by-id.md) changes by itself |
 | A handler changes | The "Our server" line. It starts with one of [five words](../reference/reading.md#samples-and-words). If the server now answers as Big Sur does, or no longer does, also the list of differences under [Known unknowns](unknowns.md#where-our-server-differs-from-big-sur) |
 | A routine is typed, or its "Our server" status changes | Its row and the counts in the pinned issue [#132](https://github.com/SugarplumProject/sugarplum/issues/132), which lists every call |
 | An issue closes | The "Our server" line, and the constants in the entry that we now understand |
 | We understand something that was unknown | Its `unknown` in the definition, or its line at the end of [Known unknowns](unknowns.md#not-understood-yet) |
+
+A finding that is not about one message goes to [The desktop](../desktop/overview.md), on the page where a reader would look for it. If there is no time for that, put it into the [queue](https://github.com/SugarplumProject/macos-internals/blob/main/notes/README.md). Write a fact once, and link to it from elsewhere. What only Darling lacks goes to [What Darling lacks](darling.md).
 
 The build makes the other lists of [Known unknowns](unknowns.md): the recorded and the provisional replies from the "Our server" lines, and what is not understood from the definitions.
 

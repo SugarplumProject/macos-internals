@@ -1,6 +1,6 @@
 # Surfaces
 
-A surface is a layer of a window that shows something of its own, such as what CoreAnimation draws in a context. Dock draws all of its windows with one. [mac] The [internals note](https://github.com/SugarplumProject/macos-internals/blob/main/skylight-windows.md) has the client's side.
+A surface is a layer of a window that shows something of its own, such as what CoreAnimation draws in a context. Dock draws all of its windows with one. [mac] [Layers and drawing](../../desktop/layers.md#layer-contexts-and-surfaces) has the client's side.
 
 ## AddSurface
 

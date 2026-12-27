@@ -1,6 +1,6 @@
-# Unix sockets
+# Seen on newer macOS
 
-Seen on the Mac we develop on (macOS 27.2.1, `26B131`, arm64), not on Big Sur and not on Darling, so nothing here has one of the usual tags. It is not known whether Big Sur `20G1443` does the same.
+Seen on the Mac we develop on (macOS 27.2.1, `26B131`, arm64), not on Big Sur and not on Darling, so nothing here has a mark. It is not known whether Big Sur does the same.
 
 ## `shutdown` does not always end another thread's `read`
 

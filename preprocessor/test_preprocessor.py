@@ -3,6 +3,7 @@ import re
 import tomllib
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import definitions as preprocessor
 import render
@@ -121,8 +122,9 @@ class Pages(unittest.TestCase):
             marks("Nobody")
 
     def test_a_subject_can_be_a_page_elsewhere(self):
-        page = self.convert()[0]
-        self.assertIn(f'<a href="{OPTIONS["topics"]["note:menu-bar"]}">draws the bar</a>', page)
+        with mock.patch.dict(OPTIONS["topics"], {"note:menu-bar": "https://example.org/bar#here"}):
+            page = self.convert()[0]
+        self.assertIn('<a href="https://example.org/bar#here">draws the bar</a>', page)
 
     def test_our_server_keeps_its_words(self):
         page = self.convert()[0]

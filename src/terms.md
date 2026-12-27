@@ -230,6 +230,29 @@ Key focus
 Status item
 : A small item at the right of the menu bar, such as the clock.
 
+## Around WindowServer
+
+Preferences
+: The stored settings of an app or a framework, one file for each domain, such as `com.apple.HIToolbox`. See [Preferences and the sandbox](desktop/preferences.md).
+
+Sandbox check
+: A question to the system whether a process may do something, such as read a setting. See [Every keyboard is American](guide/every-keyboard-is-american.md).
+
+Launch event
+: The first Apple event that an app gets, `aevt/oapp`. See [Launch events](desktop/starting-an-app.md#launch-events).
+
+Saved state
+: What AppKit writes down about an app's windows, to open them again at the next start. See [The window that never came back](guide/the-window-that-never-came-back.md).
+
+Key repeat delay
+: How long a key is held before it repeats. Open panels also use it to decide which typed letters belong together. See [Only the last letter counts](guide/only-the-last-letter-counts.md).
+
+Accent color
+: The highlight color of active controls, such as the default button. See [Accent-colored controls](desktop/layers.md#accent-colored-controls).
+
+Kernel
+: Here, a small program that computes pixels, not the core of the operating system. See [The white button](guide/the-white-button.md).
+
 ## Our evidence
 
 Recording

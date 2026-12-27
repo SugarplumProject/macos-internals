@@ -1,0 +1,9 @@
+# Preferences and the sandbox
+
+Apps and frameworks keep their settings in preferences, one file for each domain, such as `com.apple.HIToolbox`. Before a process reads them, somebody asks the sandbox whether it may. The guide tells what happens when the answer is no: [Every keyboard is American](../guide/every-keyboard-is-american.md).
+
+- When `cfprefsd` access is refused, CoreFoundation switches the process to reading preference files directly. It asks `sandbox_check` first. [run]
+- HIToolbox takes the app's keyboard layout from the `com.apple.HIToolbox` preferences. Before it reads them it asks `sandbox_check` for `user-preference-read` on that domain. If that is refused, it goes through an XPC service instead. [binary] When CoreFoundation then reads the file in the process, it asks the same question again with `sandbox_check_by_audit_token`. Darling refuses both, and every app then has the US layout, whatever the file says. With only the first one allowed that did not change; with both, TextEdit used the German layout of the file. [run]
+- Darling refuses `user-preference-read` for the other domains that TextEdit asks about too (`com.apple.TextEdit`, its own, and `kCFPreferencesAnyApplication`). What apps miss because of that has not been checked. [run]
+- The layout is the only enabled input source, or else the first of `AppleInputSourceHistory`. An entry for a keyboard layout must have exactly three keys: `InputSourceKind`, `KeyboardLayout ID` (a number) and `KeyboardLayout Name`. [binary] The numbers and names are in the index of `AppleKeyboardLayouts-L.dat`: 178 records of 64 bytes from offset 0x20, each with the offset of the name at 4 and the number at 8. German is 3, U.S. is 0. [binary]
+- Clients check `sandbox_check(getpid(), "mach-lookup", …, "com.apple.runningboard")` before connecting, and give up without logging much if it fails. [run]

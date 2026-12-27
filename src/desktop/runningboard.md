@@ -1,8 +1,8 @@
 # RunningBoard
 
-Build: Big Sur `20G1443`, Intel `x86_64`. Service: `com.apple.runningboard`.
+RunningBoard launches apps, watches them and tells others when they end. Its service is `com.apple.runningboard`, and it is spoken to in XPC messages.
 
-Everything here was learned by writing [a replacement](https://github.com/SugarplumProject/compat/blob/main/shims/sugarplum-runningboardd.m) that Apple's Dock and `launchservicesd` accept. It shows what clients accept, not all that Apple's daemon sends. **[run]**
+Everything here was learned by writing [a replacement](https://github.com/SugarplumProject/compat/blob/main/shims/sugarplum-runningboardd.m) that Apple's Dock and `launchservicesd` accept. It shows what clients accept, not all that Apple's daemon sends. [run]
 
 ## Encoding
 

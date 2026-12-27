@@ -1,6 +1,6 @@
-# What you have built
+# What you know now
 
-You built a server by answering what was asked. That gives you something that works, and it does not give you the whole protocol.
+You followed a server as it grew, one answer at a time. That shows how an app and WindowServer work together. It does not show the whole protocol.
 
 ## The map again
 
@@ -18,17 +18,18 @@ flowchart LR
     App <-.->|"Shared memory, no message"| Server
 ```
 
-## Five things the failures taught
+## Six things the failures taught
 
 - Silence is worse than a refusal: an app that waits for a reply can hang for good, and an error is often enough to let it go on ([chapter 3](say-no-but-say-something.md)).
 - An empty answer can mean something: "what you have is still right", which is only true for an app that has something ([chapter 4](asked-sixteen-times.md)).
 - A refusal can be the end of an app ([chapter 5](a-request-that-should-not-have-come.md)), or cost a picture that nobody reports ([chapter 9](the-bar-that-wasnt-there.md)).
 - "No reply" does not mean that nobody waits: a one-way request can carry a right to a semaphore, and the app sleeps until you signal it or a second has passed ([chapter 8](the-missing-second.md)).
 - Not everything is a message: apps read live state straight out of shared pages, leaving nothing in your request log ([chapter 12](the-menu-that-closed-itself.md)).
+- Not every failure is the server's: a window can be wrong because of a setting the app may not read ([chapter 14](every-keyboard-is-american.md)), a folder from its last run ([chapter 15](the-window-that-never-came-back.md)), a missing driver ([chapter 16](only-the-last-letter-counts.md)) or a missing compiler ([chapter 17](the-white-button.md)).
 
 ## What is not there
 
-Working from what fails brings up a real desktop, and it also leaves large parts of the protocol untouched.
+Working from what fails puts a handful of Apple's own programs on the screen, and it leaves large parts of the protocol untouched.
 
 - Apple's tables have 660 routines. This book describes 190 of them; most of the rest never came up in the recordings.
 - Some replies are still copied from a Mac without understanding every value. The list is in [Known unknowns](../appendix/unknowns.md).
