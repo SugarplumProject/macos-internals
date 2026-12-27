@@ -32,7 +32,7 @@ In each note:
   - **[inferred]** our conclusion, not yet checked.
 - Summarize in your own words. No Apple code, disassembly or decompiler listings, raw logs or credentials.
 
-Plans belong in [`ROADMAP.md`](https://github.com/SugarplumProject/sugarplum/blob/main/ROADMAP.md) and current state in [`HANDOFF.md`](https://github.com/SugarplumProject/sugarplum/blob/main/HANDOFF.md).
+Plans, status and gaps belong in [issues](https://github.com/SugarplumProject/sugarplum/issues).
 
 ## Notes
 
