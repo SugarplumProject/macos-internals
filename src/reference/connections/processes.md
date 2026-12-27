@@ -6,7 +6,7 @@ A process serial number (psn) is two words, high then low. The high word was 0 i
 
 {{routine CreateApplication}}
 
-> **Our server:** stored. Keeps the psn and the name, with the same two statuses. A pid that is not the sender's or another reserved psn gets -304. It does not see what LaunchServices reserved, so the first to ask gets any other psn.
+> **Our server:** stored. Keeps the psn and the name. A psn that is registered already gets -50, and 0:0 gets -108. It does not read the words before the pid and after the name: it registers the sender itself, whose notification bits start at 0x10. A pid that is not the sender's or another reserved psn gets -304. It does not see what LaunchServices reserved, so the first to ask gets any other psn.
 
 ## SetProcessNotifyInterests
 
@@ -18,7 +18,7 @@ A process serial number (psn) is two words, high then low. The high word was 0 i
 
 {{routine SetNotifications}}
 
-> **Our server:** stored. The same formula. The bits of the key focus events decide who is sent them; the others are not used. An unknown psn gets -600, and one of another connection gets -50.
+> **Our server:** stored. The same formula. The bits of the key focus events decide who is sent them; the others are not used. An unknown psn gets -600, where Big Sur answers -50. One of another connection gets -50.
 
 ## SetFrontProcess
 

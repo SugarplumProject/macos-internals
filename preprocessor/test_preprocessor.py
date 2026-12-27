@@ -210,7 +210,7 @@ class Pages(unittest.TestCase):
         self.assertRegex(page, r'<details class="fold unknowns"><summary>All windows <span class="count">\d+</span></summary>')
         self.assertNotIn("<details open", page)
         self.assertIn('<a href="../ref/a.md#newconnectionport">NewConnectionPort</a><ul><li>Request, the field at 56 + n: ', page)
-        self.assertRegex(page, r"GetCoreGraphicsServerVersion</a><ul><li>Reply: the fields at 52 and 56\.</li>")
+        self.assertRegex(page, r"DisplayGetRefreshTiming</a><ul><li>Reply: the fields at 36, 40 and 48\.</li>")
         self.assertRegex(page, r'<summary>Shared formats .*<a href="\.\./ref/sub/b\.md#notification">Notification</a>')
         self.assertRegex(page, r"<summary>Types .*BackingType</a><ul>.*<li>Values, <code>3</code>: ")
 
