@@ -1,6 +1,6 @@
 {
  "format": 2,
- "commit": "712946fc9b31281b313139965cc5df5565f01e05",
+ "commit": "fdf06a8c29e21780ff43011943401b80ab269f38",
  "messages": {
   "AppShowHideOp": {
    "request": {
@@ -262,10 +262,10 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "count",
-      "type": "u32",
+      "name": "begin_transaction",
+      "type": "bool",
       "wire": [
-       "unknown_32"
+       "begin_transaction"
       ]
      }
     ]
@@ -390,7 +390,7 @@
      },
      {
       "name": "session_flag",
-      "type": "UnknownWord",
+      "type": "UnknownByte",
       "wire": [
        "unknown_56"
       ]
@@ -819,7 +819,7 @@
      },
      {
       "name": "window",
-      "type": "Word",
+      "type": "WindowId",
       "wire": [
        "window"
       ]
@@ -1877,7 +1877,7 @@
     "fields": [
      {
       "name": "exists",
-      "type": "bool",
+      "type": "WideBool",
       "wire": [
        "exists"
       ]
@@ -2476,11 +2476,14 @@
     ]
    },
    "reply": {
-    "struct": "bool",
+    "struct": "EventTapIsEnabledReply",
+    "crate": "sugarplum_skylight_protocol_session",
+    "module": "event_taps/replies",
+    "kind": "struct",
     "fields": [
      {
-      "name": "",
-      "type": "bool",
+      "name": "enabled",
+      "type": "WideBool",
       "wire": [
        "enabled"
       ]
@@ -3063,7 +3066,7 @@
      },
      {
       "name": "register",
-      "type": "bool",
+      "type": "WideBool",
       "wire": [
        "register"
       ]
@@ -3406,7 +3409,7 @@
      },
      {
       "name": "enabled",
-      "type": "bool",
+      "type": "WideBool",
       "wire": [
        "enabled"
       ]
@@ -3426,25 +3429,10 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "kind",
-      "type": "u32",
+      "name": "id",
+      "type": "HotKeyId",
       "wire": [
        "number"
-      ],
-      "bytes": [
-       0,
-       4
-      ]
-     },
-     {
-      "name": "zero",
-      "type": "u32",
-      "wire": [
-       "number"
-      ],
-      "bytes": [
-       4,
-       8
       ]
      },
      {
@@ -4931,135 +4919,27 @@
       ]
      },
      {
-      "name": "w0",
-      "type": "u32",
+      "name": "min",
+      "type": "Size2D<f64, Desktop>",
       "wire": [
-       "min_width"
-      ],
-      "bytes": [
-       0,
-       4
-      ]
-     },
-     {
-      "name": "w1",
-      "type": "u32",
-      "wire": [
-       "min_width"
-      ],
-      "bytes": [
-       4,
-       8
-      ]
-     },
-     {
-      "name": "w2",
-      "type": "u32",
-      "wire": [
+       "min_width",
        "min_height"
-      ],
-      "bytes": [
-       0,
-       4
       ]
      },
      {
-      "name": "w3",
-      "type": "u32",
+      "name": "max",
+      "type": "Size2D<f64, Desktop>",
       "wire": [
-       "min_height"
-      ],
-      "bytes": [
-       4,
-       8
-      ]
-     },
-     {
-      "name": "w4",
-      "type": "u32",
-      "wire": [
-       "max_width"
-      ],
-      "bytes": [
-       0,
-       4
-      ]
-     },
-     {
-      "name": "w5",
-      "type": "u32",
-      "wire": [
-       "max_width"
-      ],
-      "bytes": [
-       4,
-       8
-      ]
-     },
-     {
-      "name": "w6",
-      "type": "u32",
-      "wire": [
+       "max_width",
        "max_height"
-      ],
-      "bytes": [
-       0,
-       4
       ]
      },
      {
-      "name": "w7",
-      "type": "u32",
+      "name": "size",
+      "type": "Size2D<f64, Desktop>",
       "wire": [
-       "max_height"
-      ],
-      "bytes": [
-       4,
-       8
-      ]
-     },
-     {
-      "name": "w8",
-      "type": "u32",
-      "wire": [
-       "width"
-      ],
-      "bytes": [
-       0,
-       4
-      ]
-     },
-     {
-      "name": "w9",
-      "type": "u32",
-      "wire": [
-       "width"
-      ],
-      "bytes": [
-       4,
-       8
-      ]
-     },
-     {
-      "name": "w10",
-      "type": "u32",
-      "wire": [
+       "width",
        "height"
-      ],
-      "bytes": [
-       0,
-       4
-      ]
-     },
-     {
-      "name": "w11",
-      "type": "u32",
-      "wire": [
-       "height"
-      ],
-      "bytes": [
-       4,
-       8
       ]
      }
     ]
@@ -6255,6 +6135,9 @@
   "Size2D<f32, Desktop>": {
    "literal": "size2({width}, {height})"
   },
+  "Size2D<f64, Desktop>": {
+   "literal": "size2({0}, {1})"
+  },
   "SpaceId": {
    "literal": "SpaceId({})"
   },
@@ -6279,6 +6162,9 @@
   "TransformPlacement": {
    "literal": "TransformPlacement({})"
   },
+  "UnknownByte": {
+   "literal": "UnknownByte({})"
+  },
   "UnknownWord": {
    "literal": "UnknownWord({})"
   },
@@ -6294,6 +6180,13 @@
   },
   "Vec<u8>": {
    "literal": "/* {} */"
+  },
+  "WideBool": {
+   "note": "read from the whole word",
+   "literal": {
+    "0": "WideBool(false)",
+    "other": "WideBool(true)"
+   }
   },
   "WindowId": {
    "literal": "WindowId({})"
@@ -6651,6 +6544,11 @@
    "crate": "sugarplum_skylight_protocol_base",
    "module": "formats/region",
    "kind": "enum"
+  },
+  "UnknownByte": {
+   "crate": "sugarplum_skylight_protocol_handshake",
+   "module": "",
+   "kind": "struct"
   },
   "UnknownWord": {
    "crate": "sugarplum_skylight_protocol_handshake",
