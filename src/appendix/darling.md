@@ -1,6 +1,6 @@
 # What Darling lacks
 
-Gaps in Darling that stopped a Big Sur program. Each also shows something that macOS code relies on. All of it was seen in runs or read in Darling's source, as of the Darling commit that [Sugarplum](https://github.com/SugarplumProject/sugarplum) pins, December 2026. Some gaps may be closed by now.
+Gaps in Darling that stopped a Big Sur program. Each also shows something that macOS code relies on. All of it was seen in runs or read in Darling's source, as of the Darling commit that [Sugarplum](https://github.com/SugarplumProject/sugarplum) pins, December 2026. Sugarplum moved to a newer Darling on December 27, 2026, and only the entries on memory entries and the sandbox were checked again after that. Others may be closed by now.
 
 ## Kernel
 
@@ -13,7 +13,7 @@ Gaps in Darling that stopped a Big Sur program. Each also shows something that m
 | Audit session ID is always 0 in tokens | `launchservicesd` |
 | Protected segment decryption | Finder, Dock, SystemUIServer |
 
-- **Memory entries are shared between processes, but not with a file.** A `mach_make_memory_entry_64` entry sent to a second process in a message gives both the same pages, for a new entry (`MAP_MEM_NAMED_CREATE`) and for one made over an allocated region (`MAP_MEM_VM_SHARE`, where the first process keeps its original addresses): the first process read back what the second wrote. [run] An entry made over a file-backed `MAP_SHARED` mapping is different: the second process reported the bytes present when the entry was made, but what it wrote did not reach the file (checked from Linux), and by its own report it did not see a later write to the file from Linux. [run] A read-only entry refused a writable mapping with `KERN_INVALID_RIGHT`, by the second process's report. [run] On a newer Mac, under Rosetta, the same test passed for files too, but we did not keep its output or repeat it on Big Sur. [inferred] The pinned darlingserver's source backs every entry with its own memfd, so the entry is a copy of the file's pages, not the file. Checked with [`memory_entry_probe.c`](https://github.com/SugarplumProject/sugarplum/blob/main/harness/probes/memory_entry_probe.c) on December 21, 2026.
+- **Memory entries are shared between processes, and with a file.** A `mach_make_memory_entry_64` entry sent to a second process in a message gives both the same pages, for a new entry (`MAP_MEM_NAMED_CREATE`), for one made over an allocated region (`MAP_MEM_VM_SHARE`, where the first process keeps its original addresses) and for one made over a file-backed `MAP_SHARED` mapping. For the file, what the second process wrote reached the file (checked from Linux), and it saw a later write to the file from Linux. [run] A read-only entry refused a writable mapping with `KERN_INVALID_RIGHT`, by the second process's report. [run] The Darling that we used until December 2026 made a copy of the file's pages instead, so neither write reached the other side. [run] Checked with [`memory_entry_probe.c`](https://github.com/SugarplumProject/sugarplum/blob/main/harness/probes/memory_entry_probe.c) on December 27, 2026.
 
 ## libxpc
 
@@ -26,11 +26,10 @@ Gaps in Darling that stopped a Big Sur program. Each also shows something that m
 ## Services and libraries
 
 - `libquarantine`: `NSBundle` cannot load plug-ins, and clearing state omits `ENOATTR`.
-- Sandbox: `sandbox_check` can return `ENOSYS`, and Apple's profiles do not apply.
+- Sandbox: Apple's `sandbox_check` gets half of the answer and takes it for a denial, whatever the question (before December 27, 2026 it could not ask at all, and returned -1). Apple's profiles do not apply. [run]
 - `libdirhelper` and `confstr`: no user cache directory for some processes.
-- `iokitd`: `IOSurfaceRoot` rejects the limits method (`0xd`) that Big Sur's framework calls.
 - No `sharedfilelistd` or `tccd`, and no `runningboardd` that serves Apple's clients.
-- `accessx_np` (system call 284) is missing, and `setattrlist` refuses every call that sets a creation date. Either one makes [replacing a file](../desktop/save-and-open-panels.md#saving) through Foundation fail. [run]
+- `accessx_np` (system call 284) was missing, and `setattrlist` refused every call that sets a creation date, until Darling added both in December 2026. Either one made [replacing a file](../desktop/save-and-open-panels.md#saving) through Foundation fail. [run]
 - There is no HID event driver: `NXOpenEventStatus` gives 0, and the key repeat and double click times are 0. [run]
 - `filecoordinationd` and `diskarbitrationd` do not understand Big Sur's clients: their messages have the format of a newer macOS. [run]
 - OpenCL's compiler daemon `CVMServer` needs shared memory over XPC, which is missing. [binary] Apple's client can [compile in the process](../desktop/layers.md#accent-colored-controls) instead. [run]
