@@ -289,63 +289,6 @@ body:has(.view-rust:checked) .msg:has(> .rust-view > .code) > .wire { display: n
 .handout > li > span { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; align-content: start; overflow-wrap: anywhere; }
 .handout ul { border-inline-start: 4px solid var(--kind-port); padding-inline-start: 12px; }
 .handout small { margin-inline-end: 0.8em; }
-/* Numbered steps on a line, which goes on through the parts. */
-.steps { margin: 1em 0; counter-reset: step; }
-.steps:has(.loop) { padding-inline-start: 18px; }
-.steps ol { position: relative; margin: 0; padding: 0; list-style: none; }
-.steps li, .stage > .label { position: relative; margin: 0; padding: 0 0 1.1em 40px; }
-.stage + .stage > .label { padding-block-start: 0.3em; }
-.steps li { counter-increment: step; }
-.steps li::before {
-    content: counter(step);
-    position: absolute;
-    inset: 0 auto auto 0;
-    z-index: 1;
-    box-sizing: border-box;
-    width: 26px;
-    line-height: 24px;
-    border: 1px solid var(--entry-line);
-    border-radius: 99px;
-    text-align: center;
-    font-size: 0.8125em;
-    font-weight: 600;
-    background: var(--entry-head);
-}
-/* The client does this by itself: no message is sent. */
-.steps .silent::before { border-style: dashed; border-color: var(--entry-dim); background: var(--bg); font-weight: 400; }
-.steps li::after, .stage + .stage > .label::after {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 12px;
-    border-inline-start: 2px solid var(--entry-line);
-}
-.steps .stage:last-child:not(.loop) li:last-child::after { display: none; }
-/* A part that is done again: from below its last step, the line goes back to its first. */
-.loop ol::before {
-    content: "";
-    position: absolute;
-    inset: 12px auto 0 -16px;
-    width: 30px;
-    box-sizing: border-box;
-    border: 2px solid var(--entry-line);
-    border-inline-end: 0;
-    border-start-start-radius: 10px;
-    border-end-start-radius: 10px;
-}
-.loop ol::after {
-    content: "";
-    position: absolute;
-    inset: 8px auto auto -7px;
-    border: 5px solid transparent;
-    border-inline-start: 6px solid var(--entry-dim);
-    border-inline-end: 0;
-}
-.step { display: flex; gap: 2px 12px; align-items: baseline; justify-content: space-between; }
-.step > span:first-child { min-width: 0; overflow-wrap: anywhere; }
-.step samp { margin-inline-end: 0.8em; font-size: 1em; font-weight: 600; }
-.step small { display: inline-block; }
-.steps li p { font-size: 0.9375em; line-height: 1.5; }
-
 /* --- What Sugarplum does --- */
 .our-server { margin-block: 0.9em 3.5em; font-size: 0.9375em; }
 .our-server p { margin: 0; }
@@ -482,7 +425,6 @@ body:has(.view-rust:checked) .view-rust + span { background: var(--links); color
     .wire > li .means { grid-column: 2 / -1; grid-row: 2; }
     .wire > li > .ev { grid-column: 3; grid-row: 1; }
     .handout > li { grid-template-columns: 1fr; }
-    .step { flex-direction: column; margin-block-end: 0.3em; }
 }
 
 @media print {

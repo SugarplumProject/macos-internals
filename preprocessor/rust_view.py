@@ -56,8 +56,8 @@ class Source:
                 archive.extractall(root, filter="data")
             if not (root / GENERATOR).is_file():
                 raise RustError(f"commit {self.commit[:12]} has no {GENERATOR}")
-            export.write_bytes(self.python(Path(protospec.__file__), "export", definitions))
-            self.python(root / GENERATOR, "--all", generated, environment={VARIABLE: str(export)})
+            export.write_bytes(self.output("skylight-idl", "export", definitions))
+            self.output(sys.executable, "-B", root / GENERATOR, "--all", generated, environment={VARIABLE: str(export)})
             self.files = {}
             for base in (root, generated):
                 for path in sorted([*base.glob("crates/skylight-protocol/**/*.rs"), *base.glob("crates/models/**/*.rs")]):
@@ -69,11 +69,11 @@ class Source:
         return subprocess.run(["git", "-C", str(self.repository), *arguments], check=True, capture_output=True).stdout
 
     @staticmethod
-    def python(script, *arguments, environment=None):
-        """What a script writes to its output. Its own words say what is wrong, such as definitions that it can't read."""
-        done = subprocess.run([sys.executable, "-B", str(script), *map(str, arguments)], env=os.environ | (environment or {}), capture_output=True)
+    def output(*command, environment=None):
+        """What a program writes to its output. Its own words say what is wrong, such as definitions that it can't read."""
+        done = subprocess.run([*map(str, command)], env=os.environ | (environment or {}), capture_output=True)
         if done.returncode:
-            raise RustError(f"{script.name} failed: {done.stderr.decode().strip()}")
+            raise RustError(f"{' '.join(Path(each).name for each in command[:3])} failed: {done.stderr.decode().strip()}")
         return done.stdout
 
     def find(self, pattern):

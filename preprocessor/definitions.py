@@ -26,6 +26,7 @@ Then the first use of each term on a page becomes a link to the Terms page. term
 import json
 import posixpath
 import re
+import subprocess
 import sys
 import tomllib
 from pathlib import Path
@@ -69,15 +70,23 @@ def chapters(items):
             yield from chapters(chapter["sub_items"])
 
 
+def check(definitions, table):
+    """Fails unless `skylight-idl` finds nothing wrong."""
+    try:
+        result = subprocess.run(["skylight-idl", "check", definitions, "--table", table], capture_output=True, text=True, encoding="utf-8")
+    except FileNotFoundError as error:
+        raise render.RenderError("no program `skylight-idl`: use the development shell (`nix develop`)") from error
+    if result.returncode:
+        raise render.RenderError(result.stderr.strip())
+
+
 class Book:
     def __init__(self, root, options, items):
         self.chapters = list(chapters(items))
+        check(root / options["definitions"], root / options["table"])
         self.definitions = protospec.load(root / options["definitions"])
         self.topics = dict(options.get("topics", {}))
         self.stubs = protospec.load_table(root / options["table"])
-        problems = protospec.check(self.definitions, self.stubs)
-        if problems:
-            raise render.RenderError("\n".join(problems))
         self.rust = json.loads((root / options["rust-view"]).read_text(encoding="utf-8"))
         page = options["terms"]
         said = next((chapter["content"] for chapter in self.chapters if chapter["path"] == page), "")

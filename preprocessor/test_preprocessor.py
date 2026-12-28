@@ -168,20 +168,6 @@ class Pages(unittest.TestCase):
         self.assertIn("<small>Field 53: <b>3</b></small>", page)
         self.assertEqual(page.count("<em>pub struct</em> EventRecord"), 1)
 
-    def test_a_sequence_is_made_of_calls(self):
-        page = self.convert(elsewhere=self.formats["Connecting"] + self.elsewhere.replace(self.formats["Connecting"], ""))[2]
-        connecting, backing = (page[page.index(f"## {name}\n") :].partition("\n## ")[0] for name in ("Connecting", "Window backing"))
-        calls = re.findall(r'<div class="step"><span><a href="([^"]+)"><samp>.*?</samp></a>.*?</div>', connecting)
-        self.assertEqual((len(calls), calls[0]), (12, "../a.md#getsessionport"))
-        self.assertIn('<span class="samples">12 calls</span>', connecting)
-        # The second routine is served on two ports, and by then the client has the session port.
-        self.assertEqual(re.findall(r'class="pill (service|session|connection)"', connecting), ["service"] + 5 * ["session"] + 6 * ["connection"])
-        self.assertIn("</a><small>AppKit apps</small></span>", connecting)
-        self.assertIn('<ol start="7">', connecting)
-        self.assertIn('<span class="samples">4 calls</span>', backing)
-        self.assertIn('<li class="silent"><div class="step"><span><b>Draw</b></span></div>', backing)
-        self.assertEqual(backing.count("stage loop"), 1)
-
     def lists(self, page, notes=("answered.", "answered."), others=()):
         """What the lists on an appendix page become, with two routines on pages of a subject."""
         names = ("GetWindowOwner", "CreateWindow")
