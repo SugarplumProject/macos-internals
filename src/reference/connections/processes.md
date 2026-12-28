@@ -18,7 +18,7 @@ A process serial number (psn) is two words, high then low. The high word was 0 i
 
 {{routine SetNotifications}}
 
-> **Our server:** stored. The same formula. The bits of the key focus events decide who is sent them; the others are not used. An unknown psn gets -600, where Big Sur answers -50. One of another connection gets -50.
+> **Our server:** stored. The same formula. The bits of the key focus events decide who is sent them; the others are not used. An unknown psn gets -50, and so does one of another connection.
 
 ## SetFrontProcess
 
