@@ -195,7 +195,10 @@ class Renderer:
             return FIXED[part.role]
         if part.role == "padding":
             return ""
-        return human(part.name) if part.field is None or "name" in part.field else "Unknown"
+        if part.field is None or "name" in part.field:
+            return human(part.name)
+        # An event's field has a number, which tells more.
+        return f"Field {part.at}" if part.role == "key" else "Unknown"
 
     def strip(self, message, offset=protospec.Part.offset, unit="byte"):
         """The parts side by side. A large one is not drawn to scale."""
@@ -706,21 +709,25 @@ class Renderer:
 
     def unknown_items(self, definition, places, names=()):
         """The lines for one definition, and how many unknowns they are. `places` has where its fields are, and of each field
-        that is unknown its name, or `None`, its offset, and what is said about it. Those of which nothing is said are on one
+        that is unknown its name, or `None`, where it is, and what is said about it. Those of which nothing is said are on one
         line."""
         items = [self.text(each["text"], names) for each in definition.get("unknown", [])]
         number = len(items) + sum(len(fields) for _, fields in places)
         for where, fields in places:
             bare = [name for name, _, text in fields if name and not text]
-            if offsets := [str(at) for name, at, text in fields if not name and not text]:
-                bare.append(f"the field{'s' if len(offsets) > 1 else ''} at {listing(offsets)}")
+            if nameless := [at for name, at, text in fields if not name and not text]:
+                # At an offset, except for an event's field, which has a number.
+                at = "at " if nameless[0].startswith("at ") else ""
+                bare.append(f"the field{'s' if len(nameless) > 1 else ''} {at}{listing([each.removeprefix(at) for each in nameless])}")
             if bare:
                 items.append(f"{where}: {listing(bare)}.")
-            items += [f"{where}, {name or f'the field at {at}'}: {self.text(text, names)}" for name, at, text in fields if text]
+            items += [f"{where}, {name or f'the field {at}'}: {self.text(text, names)}" for name, at, text in fields if text]
         return items, number
 
     def unknown_parts(self, parts):
-        return [(tag("b", self.label(part)) if "name" in part.field else None, part.offset(), part.field["unknown"]) for part in parts if "unknown" in part.field]
+        found = [part for part in parts if "unknown" in part.field]
+        places = [part.offset() if part.role == "key" else f"at {part.offset()}" for part in found]
+        return [(tag("b", self.label(part)) if "name" in part.field else None, at, part.field["unknown"]) for part, at in zip(found, places)]
 
     def unknown_of(self, routine):
         ways = {way: self.fields(routine, way) for way in ("request", "reply")}

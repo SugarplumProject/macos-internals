@@ -101,6 +101,9 @@ literal = "PixelScale::new({})"
 note = "keeps the number and the time it stands for"
 literal = "FadeTime::from_secs_f32({})"
 
+[types."Region<Desktop>"]
+literal = "Region::from_box(/* {} */)"
+
 [types."Region<Unestablished>"]
 literal = "Region::from_box(/* {} */)"
 

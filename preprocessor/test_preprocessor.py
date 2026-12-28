@@ -1,5 +1,7 @@
 """Tests of the book's side: the pages that the preprocessor makes, and the match between Rust declarations and the wire."""
 import re
+import subprocess
+import tempfile
 import tomllib
 import unittest
 from pathlib import Path
@@ -158,7 +160,9 @@ class Pages(unittest.TestCase):
         self.assertNotIn("{{", page)
         self.assertIn('<li><small>port 2</small><a href="#event-source">Event source</a></li>', page)
         self.assertIn('<b>Location</b> <samp>f32[2] big-endian</samp>', page)
-        self.assertIn('<details class="msg group"><summary class="head">Mouse <span class="size">7 fields, by id</span></summary>', page)
+        self.assertIn('<details class="msg group"><summary class="head">Mouse <span class="size">13 fields, by id</span></summary>', page)
+        self.assertIn('<b class="nameless">Unknown</b> <samp>u32</samp></span><span class="means">Not known.<details class="seen">', page)
+        self.assertRegex(page, r'<span class="off">55</span><span class="what"><b>Type</b> <samp><a href="[^"]*#eventtype">EventType</a></samp><samp>u32</samp>')
         self.assertIn("<i>0x1b4</i><span>Not decoded</span>", page)
         self.assertIn('aria-label="A rectangle from x 0 to 1280 and from y 0 to 24"', page)
         self.assertIn("<small>Field 53: <b>3</b></small>", page)
@@ -211,6 +215,7 @@ class Pages(unittest.TestCase):
         self.assertNotIn("<details open", page)
         self.assertIn('<a href="../ref/a.md#newconnectionport">NewConnectionPort</a><ul><li>Request, the field at 56 + n: ', page)
         self.assertRegex(page, r"DisplayGetRefreshTiming</a><ul><li>Reply: the fields at 36, 40 and 48\.</li>")
+        self.assertIn("<li>Every event: the fields 53 and 54.</li>", page)
         self.assertRegex(page, r'<summary>Shared formats .*<a href="\.\./ref/sub/b\.md#notification">Notification</a>')
         self.assertRegex(page, r"<summary>Types .*BackingType</a><ul>.*<li>Values, <code>3</code>: ")
 
@@ -465,6 +470,42 @@ reply! {
         source.files = {"crates/skylight-protocol/window/src/lists/requests.rs": rust_view.without_comments(text)}
         return rust_view.View(source, protospec.load(ROOT / OPTIONS["definitions"]), extra or {})
 
+    def test_the_generated_files_of_the_commit_are_read_too(self):
+        generator = """import json, os, sys
+from pathlib import Path
+definitions = json.loads(Path(os.environ["SUGARPLUM_HARNESS_MIG_DEFINITIONS"]).read_text())
+if "GetSessionPort" not in definitions["routines"] or sys.argv[1] != "--all":
+    sys.exit("other definitions")
+out = Path(sys.argv[2], "crates/skylight-protocol/window/src/lists/requests/generated.rs")
+out.parent.mkdir(parents=True)
+out.write_text("pub struct Generated; // Written.\\n")
+"""
+        window = "crates/skylight-protocol/window"
+        texts = {f"{window}/src/lib.rs": "pub struct Mine;\n", f"{window}/tests/a.rs": "", "crates/skylight-protocol/build.rs": "", rust_view.GENERATOR: generator}
+        with tempfile.TemporaryDirectory() as folder:
+            for name, text in texts.items():
+                Path(folder, name).parent.mkdir(parents=True, exist_ok=True)
+                Path(folder, name).write_text(text)
+            git = ["git", "-C", folder, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=/dev/null"]
+
+            def commit():
+                for arguments in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "one"]):
+                    subprocess.run([*git, *arguments], check=True)
+
+            commit()
+            # What is not committed does not count.
+            Path(folder, window, "src/lib.rs").write_text("pub struct Other;\n")
+            source = rust_view.Source(folder, "HEAD", ROOT / OPTIONS["definitions"])
+            self.assertEqual(source.files, {f"{window}/src/lib.rs": "pub struct Mine;\n", f"{window}/src/lists/requests/generated.rs": "pub struct Generated; \n"})
+            Path(folder, rust_view.GENERATOR).write_text("import sys\nsys.exit('no rule for x')\n")
+            commit()
+            with self.assertRaisesRegex(rust_view.RustError, "generate-protocol.py failed: no rule for x"):
+                rust_view.Source(folder, "HEAD", ROOT / OPTIONS["definitions"])
+            Path(folder, rust_view.GENERATOR).unlink()
+            commit()
+            with self.assertRaisesRegex(rust_view.RustError, "has no scripts/generate-protocol.py"):
+                rust_view.Source(folder, "HEAD", ROOT / OPTIONS["definitions"])
+
     def test_fields_are_matched_in_order(self):
         message = self.view(self.SOURCE).message("SetWindowListTags")
         self.assertEqual([field["wire"] for field in message["request"]["fields"]], [["windows", "window_count"], ["tags"], ["clear"]])
@@ -501,7 +542,7 @@ reply! {
         self.assertEqual((request["crate"], request["module"], request["kind"]), (window, "lists/requests", "struct"))
 
     def test_a_type_is_found_where_it_is_declared(self):
-        view = self.view(self.SOURCE + "newtype! {\n    /// An id.\n    WindowId(u32)\n}\npub enum WindowTags {}\n")
+        view = self.view(self.SOURCE + "newtype! {\n    #[doc = include_str!(\"generated/WindowId.txt\")]\n    WindowId(u32)\n}\npub enum WindowTags {}\n")
         view.message("SetWindowListTags")
         self.assertEqual({name: place["kind"] for name, place in view.pages().items()}, {"WindowId": "struct", "WindowTags": "enum"})
 

@@ -1,6 +1,6 @@
 {
  "format": 2,
- "commit": "a0a928e7eb3559ede1e1619f5910e314aee1603b",
+ "commit": "279bb6540e749775e6fe5fc74da17ec2d8e8b3a1",
  "messages": {
   "AppShowHideOp": {
    "request": {
@@ -3891,7 +3891,7 @@
      },
      {
       "name": "shape",
-      "type": "Region<Unestablished>",
+      "type": "Region<Desktop>",
       "wire": [
        "shape",
        "shape_size"
@@ -6122,6 +6122,9 @@
   },
   "Rect<i32, WindowLocal>": {
    "literal": "Rect::new(point2({x}, {y}), size2({width}, {height}))"
+  },
+  "Region<Desktop>": {
+   "literal": "Region::from_box(/* {} */)"
   },
   "Region<Unestablished>": {
    "literal": "Region::from_box(/* {} */)"

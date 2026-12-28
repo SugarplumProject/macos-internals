@@ -22,9 +22,11 @@ The pages write a mark as `[mac]`, `[binary]`, `[run]`, `[inferred]` or `[public
 
 The entries of all routines, [Shared formats](../reference/formats.md) and [Types](../reference/types.md) come from files in [`definitions/`](https://github.com/SugarplumProject/skylight-protocol/blob/main/definitions/README.md), which explains the format. Change the definition and not the page. The page has only the heading, a line `{{routine NAME}}` or `{{format NAME}}`, and what is about our server, which stays hand-written.
 
+The documentation of our Rust code is generated from the same texts, so a definition that changes is out of date in two places until both are built again: here with the new pin of `skylight-protocol`, and in the [Rust repository](https://github.com/SugarplumProject/rust#readme) with the same pin, where every build generates it. Its check fails if a text of a definition is in no Rust documentation. Describe a field, a value or a rule in the definition, and not in a Rust comment.
+
 | When | Do |
 | --- | --- |
-| A Rust declaration changes, moves or gets another name | Commit and push it, then run `just rust-view PATH-TO-THE-RUST-REPOSITORY`, which writes `preprocessor/rust-view.json` again |
+| A Rust declaration changes, moves or gets another name | Commit and push it, then run `just rust-view PATH-TO-THE-RUST-REPOSITORY`, which writes `preprocessor/rust-view.json` again. It runs the generator of that repository with the definitions that are pinned here |
 | A name or the order of a field changes | The same, because the Rust view matches fields by name |
 
 ## A new term

@@ -3,7 +3,8 @@
 
     rust_view.py RUST_REPOSITORY [--commit COMMIT] [--output rust-view.json]
 
-It reads the files of a commit, never the working tree. Each declaration is written with its crate, module and kind, which is
+It reads the files of a commit, never the working tree, and the ones that a build of that commit generates: it runs the
+generator of the commit with the definitions that the book has, so nothing is built and no Rust is needed. Each declaration is written with its crate, module and kind, which is
 what the address of its page in the Rust documentation is made of. That is built from `main`, so a declaration that was moved
 or renamed since this commit has no page until this runs again. The result is committed, and the book
 is built from it alone. Run it again when a declaration changes there, or a field here.
@@ -14,10 +15,14 @@ rust-view.toml, also which messages the code writes by hand from a struct of ano
 if something is left over, so a match is never a guess.
 """
 import argparse
+import io
 import json
+import os
 import re
 import subprocess
 import sys
+import tarfile
+import tempfile
 import tomllib
 from pathlib import Path
 
@@ -26,6 +31,8 @@ sys.path.insert(0, str(HERE.parent / "skylight-protocol" / "tools"))
 import protospec  # noqa: E402
 
 FORMAT = 2
+GENERATOR = "scripts/generate-protocol.py"  # In the Rust repository. It reads the definitions from the file that the variable names.
+VARIABLE = "SUGARPLUM_HARNESS_MIG_DEFINITIONS"
 
 
 class RustError(Exception):
@@ -37,17 +44,37 @@ def without_comments(text):
 
 
 class Source:
-    """The Rust files of one commit, without comments. Each line stays where it is."""
+    """The Rust files of one commit and those that its generator writes, without comments. Each line stays where it is. A
+    generated file has the name that it would have in the repository, because that decides the address of its page."""
 
-    def __init__(self, repository, commit):
+    def __init__(self, repository, commit, definitions):
         self.repository = repository
-        self.commit = self.git("rev-parse", commit).strip()
-        names = self.git("ls-tree", "-r", "--name-only", self.commit, "crates/skylight-protocol", "crates/models").split()
-        names = [name for name in names if name.endswith(".rs") and "/tests" not in name]
-        self.files = {name: without_comments(self.git("show", f"{self.commit}:{name}")) for name in names}
+        self.commit = self.git("rev-parse", commit).decode().strip()
+        with tempfile.TemporaryDirectory() as folder:
+            root, generated, export = (Path(folder, name) for name in ("rust", "generated", "definitions.json"))
+            with tarfile.open(fileobj=io.BytesIO(self.git("archive", self.commit))) as archive:
+                archive.extractall(root, filter="data")
+            if not (root / GENERATOR).is_file():
+                raise RustError(f"commit {self.commit[:12]} has no {GENERATOR}")
+            export.write_bytes(self.python(Path(protospec.__file__), "export", definitions))
+            self.python(root / GENERATOR, "--all", generated, environment={VARIABLE: str(export)})
+            self.files = {}
+            for base in (root, generated):
+                for path in sorted([*base.glob("crates/skylight-protocol/**/*.rs"), *base.glob("crates/models/**/*.rs")]):
+                    name = path.relative_to(base).as_posix()
+                    if "/src/" in name and "/tests" not in name:
+                        self.files[name] = without_comments(path.read_text(encoding="utf-8"))
 
     def git(self, *arguments):
-        return subprocess.run(["git", "-C", str(self.repository), *arguments], check=True, capture_output=True, text=True).stdout
+        return subprocess.run(["git", "-C", str(self.repository), *arguments], check=True, capture_output=True).stdout
+
+    @staticmethod
+    def python(script, *arguments, environment=None):
+        """What a script writes to its output. Its own words say what is wrong, such as definitions that it can't read."""
+        done = subprocess.run([sys.executable, "-B", str(script), *map(str, arguments)], env=os.environ | (environment or {}), capture_output=True)
+        if done.returncode:
+            raise RustError(f"{script.name} failed: {done.stderr.decode().strip()}")
+        return done.stdout
 
     def find(self, pattern):
         """Every match: the file, its text and the match."""
@@ -312,7 +339,7 @@ class View:
         """Where each type is that is named in a declaration, if it is ours."""
         result = {}
         for name in sorted({name for kind in self.used for name in re.findall(r"\b[A-Z]\w+", kind)}):
-            pattern = rf"^\s*pub (struct|enum|type) {name}\b|^(?:uuid_)?newtype! \{{\s*{name}\b"
+            pattern = rf"^\s*pub (struct|enum|type) {name}\b|^(?:uuid_)?newtype! \{{\s*(?:#\[[^\]]*\]\s*)*{name}\b"
             found = [place(path, match[1] or "struct") for path, _, match in self.source.find(pattern)]
             if len(found) == 1:
                 result[name] = found[0]
@@ -341,7 +368,7 @@ def main():
     args = parser.parse_args()
     try:
         definitions = protospec.load(args.definitions)
-        source = Source(args.repository, args.commit)
+        source = Source(args.repository, args.commit, args.definitions)
         view = View(source, definitions, tomllib.loads((HERE / "rust-view.toml").read_text(encoding="utf-8")))
         messages, problems = {}, []
         for routine in definitions.routines:
