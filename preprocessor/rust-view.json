@@ -1,6 +1,6 @@
 {
  "format": 2,
- "commit": "b036541bb28953e81753089383f71306f76ea91f",
+ "commit": "a0a928e7eb3559ede1e1619f5910e314aee1603b",
  "messages": {
   "AppShowHideOp": {
    "request": {
@@ -892,10 +892,10 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "option",
-      "type": "Word",
+      "name": "operation",
+      "type": "InterestOperation",
       "wire": [
-       "unknown_32"
+       "operation"
       ]
      },
      {
@@ -6384,6 +6384,11 @@
    "crate": "sugarplum_skylight_protocol_connection",
    "module": "hot_keys",
    "kind": "struct"
+  },
+  "InterestOperation": {
+   "crate": "sugarplum_skylight_protocol_session",
+   "module": "notifications",
+   "kind": "enum"
   },
   "KeyEquivalent": {
    "crate": "sugarplum_skylight_protocol_connection",

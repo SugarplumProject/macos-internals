@@ -243,7 +243,7 @@ class View:
             elif codec in ("InlineBytes", "InlineRegion"):
                 size = take(body, lambda part: "size_of" in part.field)
                 entry["wire"] = [take(body, lambda part: part.role == "bytes").name, size.name]
-            elif codec in ("Name", "Text", "LossyText"):
+            elif codec in ("Name", "ArgumentName", "Text", "LossyText"):
                 offset = take(body, lambda part: "ignored" in part.field)
                 length = take(body, lambda part: "length_of" in part.field)
                 entry["wire"] = [take(body, lambda part: part.role == "text").name, offset.name, length.name]
