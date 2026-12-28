@@ -12,7 +12,7 @@ A process serial number (psn) is two words, high then low. The high word was 0 i
 
 {{routine SetProcessNotifyInterests}}
 
-> **Our server:** stored, for every connection of the process. They count as those of [SetConnectionNotifyInterests](state.md#setconnectionnotifyinterests) do.
+> **Our server:** stored, for every connection of the process. They count as those of [SetConnectionNotifyInterests](state.md#setconnectionnotifyinterests) do. A list that a connection does not take by its operation gets 1010, as on Big Sur.
 
 ## SetNotifications
 

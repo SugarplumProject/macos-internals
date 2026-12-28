@@ -28,6 +28,7 @@ In what it answers. The entries say how.
 - [ReleaseKeyFocusWithID](../reference/connections/processes.md#releasekeyfocuswithid)
 - [SetWindowTransform](../reference/windows/geometry.md#setwindowtransform)
 - [SetWindowOriginRelativeToWindow](../reference/windows/geometry.md#setwindoworiginrelativetowindow)
+- [SetWindowProperty](../reference/windows/attributes.md#setwindowproperty)
 - [PlaceTap](../reference/events/taps.md#placetap)
 - [ReleaseEventTap](../reference/events/taps.md#releaseeventtap)
 
