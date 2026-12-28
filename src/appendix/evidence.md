@@ -34,7 +34,7 @@ A program without AppKit that calls `SLSMainConnectionID`.
 - With an empty display state it asked for the state 16 times. With the recorded one it took one full reply and 45 unchanged ones. **[run]**
 - `AppShowHideOp` and `SetSymbolicHotKeyWithOption` got `MIG_BAD_ID` and the app went on. **[run]** Big Sur's Calculator makes both calls too. **[mac]**
 - Allocating zero bytes fails under Darling, though not on macOS, so a relay cannot make an empty out-of-line region that way. **[run]**
-- The relay can pass a memory entry to the client, and both see the same pages. But the pages cannot also be a host file that a Linux process maps ([What Darling lacks](darling.md#kernel)). **[run]**
+- The relay can pass a memory entry to the client, and both see the same pages. Since the Darling of December 2026, the pages can also be a host file that a Linux process maps ([What Darling lacks](darling.md#kernel)). **[run]**
 
 ## Layer contexts without a render server
 
