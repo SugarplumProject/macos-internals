@@ -16,7 +16,7 @@
 
 {{routine SetConnectionNotifyInterests}}
 
-> **Our server:** stored. They decide who is woken for a [broadcast](../events/choosing.md#postbroadcastnotification) or for a notification about a [status item](../formats/events.md#status-item-events). The server sends no other notification yet.
+> **Our server:** stored. A list that is not the kept one with one kind more or less gets 1010, as on Big Sur. They decide who is woken for a [broadcast](../events/choosing.md#postbroadcastnotification) or for a notification about a [status item](../formats/events.md#status-item-events). The server sends no other notification yet.
 
 ## PackagesEnableConnectionWindowModificationNotifications
 
