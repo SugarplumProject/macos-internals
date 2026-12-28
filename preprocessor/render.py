@@ -466,9 +466,9 @@ class Renderer:
         kind, panels = definition["kind"], definition.get("panel", [])
         fields = {field["name"] for panel in panels for field in panel["field"] if "name" in field}
         layouts = [protospec.panel_layout(self.definitions, panel, definition.get("size")) for panel in panels]
-        calls = sum("routine" in step for part in definition.get("part", []) for step in part["step"])
-        says = {"sequence": count(calls, "call"), "memory": f"{definition.get('size', 0):#x} bytes"}.get(kind)
-        if says is None:
+        if kind == "memory":
+            says = f"{definition.get('size', 0):#x} bytes"
+        else:
             same = {layout.most for layout in layouts if layout.parts[0].role not in ("key", "bits")}
             says = f"{same.pop()} bytes" if len(same) == 1 and None not in same else "length varies"
         chips = tag("span", kind, "pill plain") + tag("span", DIRECTIONS[definition["sent_by"]], "pill plain") + tag("span", says, "samples")
@@ -482,38 +482,11 @@ class Renderer:
         out += [self.format_panel(name, panel, layout, fields, kind == "memory") for panel, layout in zip(panels, layouts)]
         if kind == "memory" and not panels:
             out.append(tag("p", "Nothing on this page is decoded."))
-        if kind == "sequence":
-            out.append(self.steps(definition["part"]))
         out += self.format_examples(name)
         out.append(self.requirements(name, definition.get("rule", []), fields))
         out.append(self.fold("What Big Sur does", [self.fact(fact, fields) for fact in definition.get("fact", [])]))
         out.append(self.fold("Not known", [self.text(each["text"], fields) for each in definition.get("unknown", [])]))
         return self.block(out)
-
-    def steps(self, parts):
-        """The steps of a sequence, by part. Their numbers go on from one part to the next."""
-        inner, number, has_session = "", 1, False
-        for part in parts:
-            items = ""
-            for step in part["step"]:
-                routine = step.get("routine")
-                if routine:
-                    # A name can break before each of its words.
-                    name = tag("a", tag("samp", re.sub(r"(?<=[a-z])(?=[A-Z])", "<wbr>", routine)), href=self.link(routine))
-                    ports = protospec.ports_of(self.definitions.routines[routine])
-                    if has_session and "session" in ports:
-                        # A routine that the service port has too: the client uses the port it was given.
-                        ports = ["session"]
-                    has_session = has_session or routine == "GetSessionPort"
-                else:
-                    name, ports = tag("b", self.text(step["title"])), []
-                head = name + (tag("small", escape(step["only"])) if "only" in step else "")
-                head = tag("span", head) + "".join(tag("span", f"{port} port", f"pill {port}") for port in ports)
-                items += tag("li", tag("div", head, "step") + tag("p", self.fact(step)), "" if routine else "silent")
-            title = tag("p", escape(part["title"]), "label")
-            inner += tag("section", title + tag("ol", items, start=number), "stage loop" if part.get("repeats") else "stage")
-            number += len(part["step"])
-        return tag("div", inner, "steps")
 
     def handed_out(self, definition):
         """The routine whose reply has a shared page, and which of its ports that is, if it has several."""
