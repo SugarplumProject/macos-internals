@@ -79,5 +79,5 @@ What the region holds is checked after that, and the error for it varies.
 | 1011 | `kCGErrorNoneAvailable` | a special key that another process has [binary] |
 | 1014 | not in Apple's headers | [SetEventCapture](events/choosing.md#seteventcapture) while another connection has a capture that shuts others out [binary] |
 | -600 | `procNotFound` | for example, an app that cannot be asked to hide [binary]; in our server also an unknown process |
-| -50 | `paramErr` | for example, a process that is registered already [binary]; in our server also a process of another connection |
+| -50 | `paramErr` | for example, a process that is registered already, or one that is not the sender [binary] |
 | -108 | `memFullErr` | [CreateApplication](connections/processes.md#createapplication) for the serial number 0:0 [binary] |
