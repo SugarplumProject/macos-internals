@@ -16,7 +16,7 @@ The code is [`event_stream`](https://sugarplumproject.github.io/rust/linux/sugar
 
 {{format Event}}
 
-These are the fields that are understood. Fields that are always 0, or whose meaning is unknown, are left out; [`FieldId`](https://sugarplumproject.github.io/rust/linux/sugarplum_skylight_protocol_connection/event_stream/struct.FieldId.html) has them.
+These are the fields that were recorded, also those that we don't understand. Only some rare events of type 14 have two more. What each value of the field `type` means is in the entry of its type, `EventType`, under [Types](../types.md). In our code, [`FieldId`](https://sugarplumproject.github.io/rust/linux/sugarplum_skylight_protocol_connection/event_stream/struct.FieldId.html) has a constant for each.
 
 ## Notification
 
