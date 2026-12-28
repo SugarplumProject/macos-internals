@@ -52,7 +52,7 @@
 
 {{routine GetWindowHasAlpha}}
 
-> **Our server:** answered.
+> **Our server:** answered. A window that does not exist gets status 0 and the answer 0.
 
 ## SetWindowListAlpha
 
