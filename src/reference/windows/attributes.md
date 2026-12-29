@@ -82,7 +82,7 @@
 
 {{routine SetWindowProperty}}
 
-> **Our server:** stored. The title, `FadeOnOrderOut` and `FadeDuration` also take effect. At most 256 properties per window, 2048 per connection and 4096 bytes each, which bounds the title too. A key that is not UTF-8 gets `MIG_BAD_ARGUMENTS`, where Big Sur sets nothing and gives 0.
+> **Our server:** stored. The title, `FadeOnOrderOut` and `FadeDuration` also take effect. At most 256 properties per window, 2048 per connection and 4096 bytes each, which bounds the title too. A key that is not UTF-8 sets nothing and gets 0, as on Big Sur.
 
 ## DeleteWindowProperty
 

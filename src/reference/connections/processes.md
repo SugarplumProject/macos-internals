@@ -24,7 +24,7 @@ A process serial number (psn) is two words, high then low. The high word was 0 i
 
 {{routine SetFrontProcess}}
 
-> **Our server:** answered. Activates the app and queues its [activation events](../formats/events.md#event-stream), which wait until LaunchServices [has been told](../../desktop/activation.md#what-launchservices-has-to-know). An unknown psn gets -600.
+> **Our server:** answered. Activates the app, brings all its windows forward if `options` has 0x100 (on a Mac the app is told to), and queues its [activation events](../formats/events.md#event-stream), which wait until LaunchServices [has been told](../../desktop/activation.md#what-launchservices-has-to-know). An unknown psn gets -600.
 
 ## GetNextToFrontProcess
 

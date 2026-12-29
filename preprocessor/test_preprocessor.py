@@ -157,11 +157,25 @@ class Pages(unittest.TestCase):
         for name in ("Key offset", "Key length", "Key"):
             self.assertIn(f"<b>{name}</b>", page)
 
+    def test_each_type_in_an_argument_is_a_link(self):
+        page, types, _ = self.convert()
+        self.assertIn('<b>Bounds</b> <samp><a href="types.md#rect">Rect</a>&lt;<a href="types.md#desktoppoints">DesktopPoints</a>&lt;i32&gt;&gt;</samp><samp>i32[4]</samp>', page)
+        self.assertIn("<samp>Bool&lt;u8&gt;</samp>", page)
+        used = types.partition("## DesktopPoints\n")[2].partition("\n## ")[0]
+        self.assertIn("GetWindowShapeBounds", used)
+        self.assertNotIn("SetWindowTransform", used)
+
+    def test_a_type_without_a_size_says_what_it_depends_on(self):
+        types = self.convert()[1]
+        self.assertIn("each T is the type in &lt;…&gt;", types.partition("## Rect\n")[2].partition("\n## ")[0])
+        self.assertIn('class="size">8 bytes<', types.partition("## ProcessSerialNumber\n")[2].partition("\n## ")[0])
+
     def test_a_format_has_its_parts(self):
         page = self.convert(elsewhere="{{pages}}\n\n" + self.elsewhere)[2]
         self.assertNotIn("{{", page)
         self.assertIn('<li><small>port 2</small><a href="#event-source">Event source</a></li>', page)
-        self.assertIn('<b>Location</b> <samp>f32[2] big-endian</samp>', page)
+        location = '<samp><a href="../types.md#desktoppoints">DesktopPoints</a>&lt;f32&gt;[2] big-endian</samp><samp>f32[2] big-endian</samp>'
+        self.assertIn(f"<b>Location</b> {location}", page)
         self.assertIn('<details class="msg group"><summary class="head">Mouse <span class="size">13 fields, by id</span></summary>', page)
         self.assertIn('<b class="nameless">Unknown</b> <samp>u32</samp></span><span class="means">Not known.<details class="seen">', page)
         self.assertRegex(page, r'<span class="off">55</span><span class="what"><b>Type</b> <samp><a href="[^"]*#eventtype">EventType</a></samp><samp>u32</samp>')
@@ -517,11 +531,13 @@ out.write_text("pub struct Generated; // Written.\\n")
             ("&[\n    Run::one(Number::U16),\n    Run::one(VirtualKeycode::NUMBER),\n]", 2),
             ("&[Run {\n    number: Number::U8,\n    times: 16,\n}]", 4),
             ("&[Run {\n    number: Number::F64,\n    times: 2,\n}]", 4),
+            ("&[\n    Rect::<f32, Desktop>::RUNS[0],\n    DockReason::RUNS[0],\n]", 5),
         ):
-            self.assertEqual(rust_view.words_of_runs("Type", f"const RUNS: &'static [Run] = {runs};\n"), words, runs)
-        for text in ("const WORDS: usize = 2;", "const RUNS: &'static [Run] = &[];", "const RUNS: &'static [Run] = &[Run::one(Number::U16), other()];"):
+            known = {"Rect": 4, "DockReason": 1}
+            self.assertEqual(rust_view.words_of_runs("Type", f"const RUNS: &'static [Run] = {runs};\n", known), words, runs)
+        for text in ("const WORDS: usize = 2;", "const RUNS: &'static [Run] = &[];", "const RUNS: &'static [Run] = &[Run::one(Number::U16), other()];", "const RUNS: &'static [Run] = &[Other::RUNS[0]];"):
             with self.assertRaisesRegex(rust_view.RustError, "`Type`"):
-                rust_view.words_of_runs("Type", text)
+                rust_view.words_of_runs("Type", text, {})
 
     def test_an_item_has_its_page_in_the_documentation(self):
         window = "sugarplum_skylight_protocol_window"

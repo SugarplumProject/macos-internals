@@ -144,14 +144,19 @@ def words_of_types(source):
                 wrappers.add(name)
     for _, _, match in source.find(r"^impl Field for (\w+)"):
         words[match[1]] = 1
+    composed = []
     for _, text, match in source.find(r"^impl(?:<[^>]*>)? Words for (\w+)(?:<[^>]*>)? "):
         if match[1] != "T":  # every `Field`, which is one word
-            words[match[1]] = words_of_runs(match[1], block(text, match.start()))
+            composed.append((match[1], block(text, match.start())))
+    # Those that name the runs of other types come last.
+    for name, text in sorted(composed, key=lambda each: "::RUNS[0]" in each[1]):
+        words[name] = words_of_runs(name, text, words)
     return words, wrappers
 
 
-def words_of_runs(name, text):
-    """How many words the `RUNS` of a type are. A number of less than a word fills one, unless there are several of it."""
+def words_of_runs(name, text, words):
+    """How many words the `RUNS` of a type are. A number of less than a word fills one, unless there are several of it. `words`
+    has the types whose first run, which is their only one, can be part of it."""
     runs = re.search(r"const RUNS: &'static \[Run\] = ([^;]+(?:; \d+[^;]*)?);", text)
     if not runs:
         raise RustError(f"`{name}` has no `RUNS`")
@@ -162,6 +167,12 @@ def words_of_runs(name, text):
         return 2 if same[1] == "u64" else 1
     sizes = {"8": 1, "16": 2, "32": 4, "64": 8}
     count, rest = 0, value.removeprefix("&[").removesuffix("]")
+    other = r"(\w+)(?:::<[^>]*>)?::RUNS\[0\]"
+    for part in re.findall(other, rest):
+        if part not in words:
+            raise RustError(f"how many words is `{part}`, which `{name}` has?")
+        count += words[part]
+    rest = re.sub(other, "", rest)
     run = r"Run::one\((?:Number::[A-Z](\d+)|\w+::NUMBER)\)|Run \{ number: Number::[A-Z](\d+), times: (\d+),? \}"
     for one, several, times in re.findall(run, rest):
         size = sizes[several] * int(times) if several else sizes[one or "32"]
@@ -278,7 +289,7 @@ class View:
             elif codec in ("InlineBytes", "InlineRegion"):
                 size = take(body, lambda part: "size_of" in part.field)
                 entry["wire"] = [take(body, lambda part: part.role == "bytes").name, size.name]
-            elif codec in ("Name", "ArgumentName", "Text", "LossyText"):
+            elif codec == "InlineText":
                 offset = take(body, lambda part: "ignored" in part.field)
                 length = take(body, lambda part: "length_of" in part.field)
                 entry["wire"] = [take(body, lambda part: part.role == "text").name, offset.name, length.name]
@@ -289,10 +300,10 @@ class View:
                 entry["wire"] = ["status"]
             elif codec == "Rest":
                 rest = entry
-            elif codec:
+            elif codec and codec != "NoneIs":
                 raise RustError(f"`{name}` has the codec {codec}, which this does not know")
             else:
-                left, entry["wire"] = self.size(kind), []
+                left, entry["wire"] = self.size(kind[len("Option<") : -1] if codec == "NoneIs" else kind), []
                 while left:
                     part = take(body, lambda part: part.role == "number")
                     size = (part.size + 3) // 4 * 4

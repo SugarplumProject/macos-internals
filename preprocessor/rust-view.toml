@@ -9,7 +9,7 @@ ConnectionGetPIDAndVersion = "ConnectionGetPidAndVersion"
 shape = "OutOfLine"
 
 [codecs.SpaceCopyNameReply]
-name = "LossyText"
+name = "InlineText"
 
 # `Rest` is a structure of our code for everything that is left.
 [codecs.SetMenuBars]
@@ -20,13 +20,13 @@ attributes = "Rest"
 shape = "OutOfLine"
 
 [codecs.RegisterCursorImages]
-name = "Name"
+name = "InlineText"
 images = "List"
 pixels = "Array"
 
 [codecs.NewConnectionPort]
 event_port = "Port"
-bundle = "Name"
+bundle = "InlineText"
 flags = "Rest"
 
 [codecs.SetNotificationsReply]
@@ -37,7 +37,7 @@ parameters = "Rest"
 mask = "OutOfLine"
 
 [codecs.FlushRegion]
-shape = "OutOfLine"
+region = "OutOfLine"
 
 [codecs.ShapeSurfaceInline]
 shape = "InlineRegion"
@@ -55,7 +55,7 @@ windows = "Array"
 windows = "List"
 
 [codecs.NotificationRecord]
-payload = "Rest"
+rest = "Rest"
 
 [codecs.EventRecord]
 fields = "Rest"
@@ -86,12 +86,11 @@ Notification = ["zero"]
 # with `{}` for the number, or a table of values with `other` for the rest. A type around one number needs none. `words` is
 # its size on the wire, for a type that only a hand-written codec sends.
 [types.WindowTags]
-note = "128 bits in our code, of which the low 64 are sent"
-literal = "WindowTags::from_low_u64({})"
+literal = "WindowTags::from_bits_retain({})"
 
 [types.BackingType]
 words = 1
-literal = { 2 = "BackingType::Buffered", other = "BackingType::Other({})" }
+literal = { 2 = "BackingType::BUFFERED", other = "BackingType({})" }
 
 [types.PixelScale]
 note = "an f64 in our code"
@@ -102,9 +101,6 @@ note = "keeps the number and the time it stands for"
 literal = "FadeTime::from_secs_f32({})"
 
 [types."Region<Desktop>"]
-literal = "Region::from_box(/* {} */)"
-
-[types."Region<Unestablished>"]
 literal = "Region::from_box(/* {} */)"
 
 [types.PropertyValue]
@@ -126,12 +122,15 @@ literal = { 0 = "WideBool(false)", other = "WideBool(true)" }
 [types.String]
 literal = "\"{}\".into()"
 
+[types.Text]
+literal = "\"{}\".into()"
+
 [types.ProcessSerialNumber]
 literal = "ProcessSerialNumber { high: {high}, low: {low} }"
 
-[types.Plist]
+[types.PropertyList]
 note = "the bytes of the property list"
-literal = "Plist(/* a property list */)"
+literal = "PropertyList(/* a property list */)"
 
 [types."Vec<MenuBar>"]
 literal = "vec![/* one record for each bar */]"
@@ -154,11 +153,25 @@ literal = { "the largest f32" = "None", other = "Some(Length::new({}))" }
 words = 4
 literal = "DesktopRect::new(point2({x}, {y}), size2({width}, {height}))"
 
-[types.DesktopPoint]
+[types."Point2D<f32, WindowLocal>"]
 literal = "point2({x}, {y})"
 
+[types."Point2D<i32, Desktop>"]
+literal = "point2({x}, {y})"
+
+[types."Option<DisplayStateSeed>"]
+note = "None for 0"
+literal = { 0 = "None", other = "Some(DisplayStateSeed({}))" }
+
+[types."Option<UpdateSeed>"]
+note = "None for 0"
+literal = { 0 = "None", other = "Some(UpdateSeed({}))" }
+
 [types.OrderMode]
-literal = { 0 = "OrderMode::Place(OrderPlace::Out)", 1 = "OrderMode::Place(OrderPlace::Above)", 2 = "OrderMode::Place(OrderPlace::Front)", other = "OrderMode::Place(OrderPlace::Below)" }
+literal = { 0 = "OrderMode::OUT", 1 = "OrderMode::ABOVE", 2 = "OrderMode::FRONT", other = "OrderMode::BELOW" }
+
+[types.DockFrame]
+literal = "DockFrame { frame: Rect::new(/* {frame} */), reason: DockReason({reason}), orientation: DockOrientation({orientation}) }"
 
 [types.GroupOrdering]
 literal = { 1 = "GroupOrdering::Above", other = "GroupOrdering::Below" }

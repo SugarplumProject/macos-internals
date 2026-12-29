@@ -223,12 +223,23 @@ class Renderer:
         if name not in self.definitions.types:
             shown = {"str": "string"}.get(name, name) + many
             return tag("samp", shown) + (tag("samp", "memory") if field.get("in") == "memory" else "")
-        inner = tag("samp", tag("a", name + many, href=self.link(name)))
+        inner = tag("samp", self.linked_type(name, many))
         if field.get("in") == "memory":
             return inner + tag("samp", "memory")
         if protospec.is_bytes(field, self.definitions.types):
             return inner + tag("samp", "bytes")
         return inner + tag("samp", protospec.on_wire(name, self.definitions.types) + many)
+
+    def linked_type(self, name, many=""):
+        """A type as the definition writes it, with a link to each type in it: `Rect<DesktopPoints<f64>>` has two."""
+        base = protospec.base_type(name)
+        shown = tag("a", base + (many if base == name else ""), href=self.link(base)) if self.has_page(base) else escape(base)
+        if base == name:
+            return shown if self.has_page(base) else shown + many
+        return f"{shown}&lt;{self.linked_type(name[len(base) + 1 : -1])}&gt;{many}"
+
+    def has_page(self, name):
+        return dict.__contains__(self.definitions.types, name)
 
     def rows(self, routine, way, message, names):
         rows = ""
@@ -719,7 +730,7 @@ class Renderer:
         for field in definition.get("field", []):
             if "unknown" in field:
                 fields.append((tag("b", human(field["name"])) if "name" in field else None, at, field["unknown"]))
-            at += protospec.padded(protospec.size_of(field["type"], self.definitions.types, field.get("times", 1)))
+            at += protospec.padded(protospec.size_of(field["type"], self.definitions.types, field.get("times", 1))) if self.has_size(definition) else 0
         values = []
         for value in definition.get("value", []):
             if "unknown" in value:
@@ -729,7 +740,11 @@ class Renderer:
 
     def type(self, name):
         definition = self.definitions.types[name]
-        chips = tag("span", definition["kind"], "pill plain") + tag("code", definition["wire"] if definition["kind"] == "bytes" else protospec.on_wire(name, self.definitions.types))
+        chips = tag("span", definition["kind"], "pill plain")
+        if definition["kind"] == "bytes":
+            chips += tag("code", definition["wire"])
+        elif self.has_size(definition):
+            chips += tag("code", protospec.on_wire(name, self.definitions.types))
         if apple := definition.get("apple"):
             called, where = tag("code", apple["name"]), apple["where"]
             says = {
@@ -756,16 +771,23 @@ class Renderer:
         out.append(self.fold("Used by", [self.text(f"[{routine}]") for routine in users]))
         return self.block(out)
 
+    @staticmethod
+    def has_size(definition):
+        """Whether the type has a size of its own. A unit gets one from its number, and a structure with a parameter from that."""
+        return definition["kind"] != "unit" and not (definition["kind"] == "struct" and "parameter" in definition)
+
     def has(self, kind, name):
-        """Whether a type is this one, or a structure with it."""
-        inside = self.definitions.types.get(kind, {}).get("field", [])
-        return kind == name or any(self.has(field["type"], name) for field in inside)
+        """Whether a type is this one, has it as an argument, or is a structure with it."""
+        if name in re.findall(r"\w+", kind):
+            return True
+        return any(self.has(field["type"], name) for field in self.definitions.types.get(kind, {}).get("field", []))
 
     def type_fields(self, definition):
         """The fields of a structure, each at its offset in it."""
         if definition["kind"] != "struct":
             return ""
         rows, at, types = "", 0, self.definitions.types
+        is_fixed = self.has_size(definition)
         names = {field["name"] for field in definition["field"] if "name" in field}
         for field in definition["field"]:
             name = tag("b", human(field["name"])) if "name" in field else tag("b", "Unknown", "nameless")
@@ -773,9 +795,10 @@ class Renderer:
             text = f"Not known. {text}".rstrip() if "unknown" in field else text
             what = tag("span", name + " " + self.type_of(field), "what") + tag("span", text, "means")
             what += mark(field["evidence"]) if "evidence" in field else tag("span", "")
-            rows += tag("li", tag("span", at, "off") + what, "unk" if "unknown" in field else "num")
-            at += protospec.padded(protospec.size_of(field["type"], types, field.get("times", 1)))
-        return tag("section", tag("p", f"Fields {tag('span', count(at, 'byte'), 'size')}", "head") + tag("ul", rows, "wire"), "msg")
+            rows += tag("li", tag("span", at if is_fixed else "", "off") + what, "unk" if "unknown" in field else "num")
+            at += protospec.padded(protospec.size_of(field["type"], types, field.get("times", 1))) if is_fixed else 0
+        size = count(at, "byte") if is_fixed else f"each {definition['parameter']} is the type in <…>"
+        return tag("section", tag("p", f"Fields {tag('span', escape(size), 'size')}", "head") + tag("ul", rows, "wire"), "msg")
 
     def type_values(self, definition):
         rows = ""
@@ -785,7 +808,7 @@ class Renderer:
             name = tag("b", escape(value["name"])) if "name" in value else tag("b", "No name" if "meaning" in value else "Not known", "nameless")
             if "apple" in value:
                 name += " " + tag("samp", escape(value["apple"]))
-            text = self.text(value.get("meaning") or value["unknown"])
+            text = self.text(value.get("meaning") or value.get("unknown", ""))
             what = tag("span", name, "what") + tag("span", text, "means") + mark(value["evidence"])
             rows += tag("li", tag("span", protospec.show(number, in_hex and "bit" not in value), "off") + what, "num" if "meaning" in value else "unk")
         if "other_values" in definition:

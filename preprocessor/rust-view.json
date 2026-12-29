@@ -1,6 +1,6 @@
 {
  "format": 2,
- "commit": "f55a51ca93f5d91be1f079dd7244fc8d27742cc2",
+ "commit": "c1fc0a225474bca2f40ab4e9940eef50c577469d",
  "messages": {
   "AppShowHideOp": {
    "request": {
@@ -10,14 +10,14 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "op",
-      "type": "u32",
+      "name": "operation",
+      "type": "ShowHideOperation",
       "wire": [
        "operation"
       ]
      },
      {
-      "name": "psn",
+      "name": "process",
       "type": "ProcessSerialNumber",
       "wire": [
        "process"
@@ -45,7 +45,7 @@
       ]
      },
      {
-      "name": "zero",
+      "name": "result",
       "type": "u32",
       "wire": [
        "result"
@@ -62,7 +62,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "cid",
+      "name": "connection",
       "type": "ConnectionId",
       "wire": [
        "connection"
@@ -84,8 +84,8 @@
       ]
      },
      {
-      "name": "version",
-      "type": "UnknownWord",
+      "name": "unknown_40",
+      "type": "u32",
       "wire": [
        "unknown_40"
       ]
@@ -122,21 +122,21 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "audit_session",
-      "type": "u32",
+      "name": "session",
+      "type": "AuditSessionId",
       "wire": [
        "session"
       ]
      },
      {
-      "name": "uid",
-      "type": "u32",
+      "name": "user",
+      "type": "UserId",
       "wire": [
        "user"
       ]
      },
      {
-      "name": "zero",
+      "name": "unknown_40",
       "type": "u32",
       "wire": [
        "unknown_40"
@@ -152,7 +152,7 @@
     "fields": [
      {
       "name": "array",
-      "type": "Plist",
+      "type": "PropertyList",
       "wire": [
        "description",
        "size"
@@ -169,18 +169,30 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "psn",
+      "name": "process",
       "type": "ProcessSerialNumber",
       "wire": [
        "process"
       ]
      },
      {
-      "name": "constants",
-      "type": "[Word; 3]",
+      "name": "session",
+      "type": "AuditSessionId",
       "wire": [
-       "session",
-       "unknown_44",
+       "session"
+      ]
+     },
+     {
+      "name": "unknown_44",
+      "type": "u32",
+      "wire": [
+       "unknown_44"
+      ]
+     },
+     {
+      "name": "unknown_48",
+      "type": "u32",
+      "wire": [
        "unknown_48"
       ]
      },
@@ -193,7 +205,7 @@
      },
      {
       "name": "name",
-      "type": "String",
+      "type": "Text",
       "wire": [
        "name",
        "name_offset",
@@ -201,11 +213,23 @@
       ]
      },
      {
-      "name": "trailer",
-      "type": "[Word; 3]",
+      "name": "for_other",
+      "type": "bool",
       "wire": [
-       "for_other",
-       "connection",
+       "for_other"
+      ]
+     },
+     {
+      "name": "connection",
+      "type": "ConnectionId",
+      "wire": [
+       "connection"
+      ]
+     },
+     {
+      "name": "notifications",
+      "type": "ProcessNotificationMask",
+      "wire": [
        "notifications"
       ]
      }
@@ -231,8 +255,8 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "op",
-      "type": "u32",
+      "name": "operation",
+      "type": "ShowHideOperation",
       "wire": [
        "operation"
       ]
@@ -245,7 +269,7 @@
       ]
      },
      {
-      "name": "psn",
+      "name": "process",
       "type": "ProcessSerialNumber",
       "wire": [
        "process"
@@ -279,7 +303,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "psn",
+      "name": "process",
       "type": "ProcessSerialNumber",
       "wire": [
        "process"
@@ -297,7 +321,7 @@
       "name": "unresponsive_for",
       "type": "Duration",
       "wire": [
-       "seconds"
+       "unresponsive_for"
       ]
      },
      {
@@ -318,15 +342,15 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "cid",
+      "name": "connection",
       "type": "ConnectionId",
       "wire": [
        "connection"
       ]
      },
      {
-      "name": "name",
-      "type": "String",
+      "name": "key",
+      "type": "Text",
       "wire": [
        "key",
        "key_offset",
@@ -343,7 +367,7 @@
     "fields": [
      {
       "name": "array",
-      "type": "Plist",
+      "type": "PropertyList",
       "wire": [
        "value",
        "size"
@@ -382,15 +406,15 @@
       ]
      },
      {
-      "name": "unknown",
-      "type": "UnknownWord",
+      "name": "unknown_52",
+      "type": "u32",
       "wire": [
        "unknown_52"
       ]
      },
      {
-      "name": "session_flag",
-      "type": "UnknownByte",
+      "name": "unknown_56",
+      "type": "u8",
       "wire": [
        "unknown_56"
       ]
@@ -414,7 +438,7 @@
     "fields": [
      {
       "name": "options",
-      "type": "Word",
+      "type": "u32",
       "wire": [
        "options"
       ]
@@ -437,14 +461,14 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "psn",
+      "name": "process",
       "type": "ProcessSerialNumber",
       "wire": [
        "process"
       ]
      },
      {
-      "name": "has_focus",
+      "name": "valid",
       "type": "bool",
       "wire": [
        "valid"
@@ -468,7 +492,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "psn",
+      "name": "process",
       "type": "ProcessSerialNumber",
       "wire": [
        "process"
@@ -540,7 +564,7 @@
      },
      {
       "name": "bundle",
-      "type": "String",
+      "type": "Text",
       "wire": [
        "bundle",
        "bundle_offset",
@@ -548,11 +572,23 @@
       ]
      },
      {
-      "name": "flags",
-      "type": "ClientFlags",
+      "name": "unknown_56",
+      "type": "u32",
       "wire": [
-       "unknown_56",
-       "unknown_60",
+       "unknown_56"
+      ]
+     },
+     {
+      "name": "unknown_60",
+      "type": "u32",
+      "wire": [
+       "unknown_60"
+      ]
+     },
+     {
+      "name": "unknown_64",
+      "type": "u32",
+      "wire": [
        "unknown_64"
       ]
      }
@@ -573,7 +609,7 @@
       "constant": true
      },
      {
-      "name": "cid",
+      "name": "id",
       "type": "ConnectionId",
       "wire": [
        "id"
@@ -648,7 +684,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "coalescing_port",
+      "name": "coalescing",
       "type": "PortHandle",
       "wire": [
        "coalescing"
@@ -663,7 +699,7 @@
      },
      {
       "name": "seed",
-      "type": "UpdateSeed",
+      "type": "Option<UpdateSeed>",
       "wire": [
        "seed"
       ]
@@ -707,7 +743,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "port",
+      "name": "watch",
       "type": "PortHandle",
       "wire": [
        "watch"
@@ -724,14 +760,14 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "psn",
+      "name": "process",
       "type": "ProcessSerialNumber",
       "wire": [
        "process"
       ]
      },
      {
-      "name": "cid",
+      "name": "connection",
       "type": "ConnectionId",
       "wire": [
        "connection"
@@ -749,7 +785,7 @@
     "fields": [
      {
       "name": "kinds",
-      "type": "Vec<NotifyKind>",
+      "type": "Vec<NotificationKind>",
       "wire": [
        "kinds",
        "count"
@@ -770,7 +806,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "cid",
+      "name": "connection",
       "type": "ConnectionId",
       "wire": [
        "connection"
@@ -778,7 +814,7 @@
      },
      {
       "name": "key",
-      "type": "String",
+      "type": "Text",
       "wire": [
        "key",
        "key_offset",
@@ -786,8 +822,8 @@
       ]
      },
      {
-      "name": "plist",
-      "type": "Plist",
+      "name": "value",
+      "type": "PropertyList",
       "wire": [
        "value",
        "size"
@@ -804,17 +840,10 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "psn",
+      "name": "process",
       "type": "ProcessSerialNumber",
       "wire": [
        "process"
-      ]
-     },
-     {
-      "name": "options",
-      "type": "Word",
-      "wire": [
-       "unknown_40"
       ]
      },
      {
@@ -822,6 +851,13 @@
       "type": "WindowId",
       "wire": [
        "window"
+      ]
+     },
+     {
+      "name": "options",
+      "type": "FrontOptions",
+      "wire": [
+       "options"
       ]
      }
     ]
@@ -839,7 +875,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "psn",
+      "name": "process",
       "type": "ProcessSerialNumber",
       "wire": [
        "process"
@@ -875,7 +911,7 @@
       ]
      },
      {
-      "name": "word",
+      "name": "bits",
       "type": "ProcessNotificationMask",
       "wire": [
        "bits"
@@ -900,7 +936,7 @@
      },
      {
       "name": "kinds",
-      "type": "Vec<NotifyKind>",
+      "type": "Vec<NotificationKind>",
       "wire": [
        "kinds",
        "count"
@@ -1047,7 +1083,7 @@
     "fields": [
      {
       "name": "array",
-      "type": "Plist",
+      "type": "PropertyList",
       "wire": [
        "display",
        "size"
@@ -1064,7 +1100,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "id",
+      "name": "color_space",
       "type": "ColorSpaceId",
       "wire": [
        "color_space"
@@ -1113,7 +1149,7 @@
     "fields": [
      {
       "name": "array",
-      "type": "Plist",
+      "type": "PropertyList",
       "wire": [
        "info",
        "size"
@@ -1130,7 +1166,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -1170,7 +1206,7 @@
     "fields": [
      {
       "name": "array",
-      "type": "Plist",
+      "type": "PropertyList",
       "wire": [
        "displays",
        "size"
@@ -1269,7 +1305,7 @@
     "fields": [
      {
       "name": "array",
-      "type": "Plist",
+      "type": "PropertyList",
       "wire": [
        "metrics",
        "size"
@@ -1483,7 +1519,7 @@
     "fields": [
      {
       "name": "seed",
-      "type": "DisplayStateSeed",
+      "type": "Option<DisplayStateSeed>",
       "wire": [
        "seed"
       ]
@@ -1522,36 +1558,10 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "rect",
-      "type": "Rect<f32, Desktop>",
+      "name": "dock",
+      "type": "DockFrame",
       "wire": [
        "dock"
-      ],
-      "bytes": [
-       0,
-       16
-      ]
-     },
-     {
-      "name": "reason",
-      "type": "DockReason",
-      "wire": [
-       "dock"
-      ],
-      "bytes": [
-       16,
-       20
-      ]
-     },
-     {
-      "name": "orientation",
-      "type": "DockOrientation",
-      "wire": [
-       "dock"
-      ],
-      "bytes": [
-       20,
-       24
       ]
      }
     ]
@@ -1713,7 +1723,7 @@
     "fields": [
      {
       "name": "mode",
-      "type": "u64",
+      "type": "SpaceManagementMode",
       "wire": [
        "mode"
       ]
@@ -1775,7 +1785,7 @@
       ]
      },
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -1852,7 +1862,7 @@
       ]
      },
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -1911,7 +1921,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "color_space",
+      "name": "plist",
       "type": "SerializedColorSpace",
       "wire": [
        "plist",
@@ -1927,7 +1937,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "id",
+      "name": "color_space",
       "type": "ColorSpaceId",
       "wire": [
        "color_space"
@@ -2031,36 +2041,10 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "rect",
-      "type": "Rect<f32, Desktop>",
+      "name": "dock",
+      "type": "DockFrame",
       "wire": [
        "dock"
-      ],
-      "bytes": [
-       0,
-       16
-      ]
-     },
-     {
-      "name": "reason",
-      "type": "DockReason",
-      "wire": [
-       "dock"
-      ],
-      "bytes": [
-       16,
-       20
-      ]
-     },
-     {
-      "name": "orientation",
-      "type": "DockOrientation",
-      "wire": [
-       "dock"
-      ],
-      "bytes": [
-       20,
-       24
       ]
      }
     ]
@@ -2109,7 +2093,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "cid",
+      "name": "connection",
       "type": "ConnectionId",
       "wire": [
        "connection"
@@ -2131,7 +2115,7 @@
     "fields": [
      {
       "name": "preferences",
-      "type": "Plist",
+      "type": "PropertyList",
       "wire": [
        "preferences",
        "size"
@@ -2245,7 +2229,7 @@
      },
      {
       "name": "attributes",
-      "type": "Plist",
+      "type": "PropertyList",
       "wire": [
        "attributes",
        "size"
@@ -2326,7 +2310,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -2365,7 +2349,7 @@
       ]
      },
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -2380,7 +2364,7 @@
      },
      {
       "name": "layer_context",
-      "type": "ContextId",
+      "type": "LayerContextId",
       "wire": [
        "layer_context"
       ]
@@ -2394,14 +2378,14 @@
       ]
      },
      {
-      "name": "origin_at_bottom",
+      "name": "y_points_up",
       "type": "bool",
       "wire": [
        "y_points_up"
       ]
      },
      {
-      "name": "id",
+      "name": "region",
       "type": "StructuralRegionId",
       "wire": [
        "region"
@@ -2419,7 +2403,7 @@
     "fields": [
      {
       "name": "mask",
-      "type": "u32",
+      "type": "EventMask",
       "wire": [
        "mask"
       ]
@@ -2439,7 +2423,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "id",
+      "name": "tap",
       "type": "EventTapId",
       "wire": [
        "tap"
@@ -2467,7 +2451,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "id",
+      "name": "tap",
       "type": "EventTapId",
       "wire": [
        "tap"
@@ -2531,22 +2515,21 @@
      },
      {
       "name": "point",
-      "type": "DesktopPoint",
+      "type": "Point2D<i32, Desktop>",
       "wire": [
-       "x",
-       "y"
+       "point"
       ]
      },
      {
-      "name": "flag_a",
-      "type": "bool",
+      "name": "unknown_48",
+      "type": "u8",
       "wire": [
        "unknown_48"
       ]
      },
      {
-      "name": "flag_b",
-      "type": "bool",
+      "name": "unknown_52",
+      "type": "u8",
       "wire": [
        "unknown_52"
       ]
@@ -2618,7 +2601,7 @@
     "fields": [
      {
       "name": "array",
-      "type": "Plist",
+      "type": "PropertyList",
       "wire": [
        "devices",
        "size"
@@ -2692,7 +2675,7 @@
     "fields": [
      {
       "name": "hot_key",
-      "type": "SymbolicHotKey",
+      "type": "HotKeyId",
       "wire": [
        "hot_key"
       ]
@@ -2716,7 +2699,7 @@
     "fields": [
      {
       "name": "hot_key",
-      "type": "SymbolicHotKey",
+      "type": "HotKeyId",
       "wire": [
        "hot_key"
       ]
@@ -2750,7 +2733,7 @@
     "fields": [
      {
       "name": "hot_keys",
-      "type": "Vec<SymbolicHotKey>",
+      "type": "Vec<HotKeyId>",
       "wire": [
        "hot_keys",
        "count"
@@ -2775,7 +2758,7 @@
     "fields": [
      {
       "name": "name",
-      "type": "String",
+      "type": "Text",
       "wire": [
        "name",
        "name_offset",
@@ -2806,7 +2789,7 @@
     "fields": [
      {
       "name": "hot_key",
-      "type": "SymbolicHotKey",
+      "type": "HotKeyId",
       "wire": [
        "hot_key"
       ]
@@ -2837,7 +2820,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "cid",
+      "name": "connection",
       "type": "ConnectionId",
       "wire": [
        "connection"
@@ -2858,7 +2841,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "port",
+      "name": "tap",
       "type": "PortHandle",
       "wire": [
        "tap"
@@ -2893,7 +2876,7 @@
       ]
      },
      {
-      "name": "mask",
+      "name": "events",
       "type": "EventMask",
       "wire": [
        "events"
@@ -2915,7 +2898,7 @@
       ]
      },
      {
-      "name": "mask",
+      "name": "events",
       "type": "EventMask",
       "wire": [
        "events"
@@ -2933,7 +2916,7 @@
     "fields": [
      {
       "name": "kind",
-      "type": "NotifyKind",
+      "type": "NotificationKind",
       "wire": [
        "kind"
       ]
@@ -2958,7 +2941,7 @@
     "fields": [
      {
       "name": "name",
-      "type": "String",
+      "type": "Text",
       "wire": [
        "name",
        "name_offset",
@@ -2983,16 +2966,14 @@
       "name": "size",
       "type": "Size2D<f32, Desktop>",
       "wire": [
-       "width",
-       "height"
+       "size"
       ]
      },
      {
       "name": "hot_spot",
       "type": "Point2D<f32, Desktop>",
       "wire": [
-       "hot_x",
-       "hot_y"
+       "hot_spot"
       ]
      },
      {
@@ -3003,7 +2984,7 @@
       ]
      },
      {
-      "name": "frame_duration",
+      "name": "frame_time",
       "type": "f32",
       "wire": [
        "frame_time"
@@ -3086,7 +3067,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "id",
+      "name": "tap",
       "type": "EventTapId",
       "wire": [
        "tap"
@@ -3107,8 +3088,8 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "id",
-      "type": "HotKeyId",
+      "name": "number",
+      "type": "HotKeyNumber",
       "wire": [
        "number"
       ]
@@ -3128,7 +3109,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "id",
+      "name": "region",
       "type": "StructuralRegionId",
       "wire": [
        "region"
@@ -3152,7 +3133,7 @@
       ]
      },
      {
-      "name": "zero",
+      "name": "unknown_36",
       "type": "u32",
       "wire": [
        "unknown_36"
@@ -3192,7 +3173,7 @@
      },
      {
       "name": "shape",
-      "type": "Region<Unestablished>",
+      "type": "Region<Desktop>",
       "wire": [
        "shape",
        "size"
@@ -3216,7 +3197,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -3285,8 +3266,8 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "id",
-      "type": "HotKeyId",
+      "name": "number",
+      "type": "HotKeyNumber",
       "wire": [
        "number"
       ]
@@ -3322,7 +3303,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "table",
+      "name": "layout",
       "type": "Vec<u8>",
       "wire": [
        "layout",
@@ -3340,7 +3321,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -3383,7 +3364,7 @@
     "fields": [
      {
       "name": "name",
-      "type": "String",
+      "type": "Text",
       "wire": [
        "name",
        "name_offset",
@@ -3402,7 +3383,7 @@
     "fields": [
      {
       "name": "hot_key",
-      "type": "SymbolicHotKey",
+      "type": "HotKeyId",
       "wire": [
        "hot_key"
       ]
@@ -3429,15 +3410,15 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "id",
-      "type": "HotKeyId",
+      "name": "number",
+      "type": "HotKeyNumber",
       "wire": [
        "number"
       ]
      },
      {
       "name": "hot_key",
-      "type": "SymbolicHotKey",
+      "type": "HotKeyId",
       "wire": [
        "hot_key"
       ]
@@ -3464,7 +3445,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -3488,14 +3469,14 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "cid",
+      "name": "connection",
       "type": "ConnectionId",
       "wire": [
        "connection"
       ]
      },
      {
-      "name": "force",
+      "name": "reset",
       "type": "bool",
       "wire": [
        "reset"
@@ -3512,15 +3493,15 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "id",
+      "name": "region",
       "type": "StructuralRegionId",
       "wire": [
        "region"
       ]
      },
      {
-      "name": "window",
-      "type": "WindowId",
+      "name": "unknown_40",
+      "type": "u32",
       "wire": [
        "unknown_40"
       ]
@@ -3536,7 +3517,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "id",
+      "name": "region",
       "type": "StructuralRegionId",
       "wire": [
        "region"
@@ -3560,7 +3541,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "id",
+      "name": "region",
       "type": "StructuralRegionId",
       "wire": [
        "region"
@@ -3585,7 +3566,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "id",
+      "name": "region",
       "type": "StructuralRegionId",
       "wire": [
        "region"
@@ -3614,7 +3595,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "id",
+      "name": "region",
       "type": "StructuralRegionId",
       "wire": [
        "region"
@@ -3639,10 +3620,9 @@
     "fields": [
      {
       "name": "point",
-      "type": "DesktopPoint",
+      "type": "Point2D<i32, Desktop>",
       "wire": [
-       "x",
-       "y"
+       "point"
       ]
      }
     ]
@@ -3655,7 +3635,7 @@
     "fields": [
      {
       "name": "array",
-      "type": "Plist",
+      "type": "PropertyList",
       "wire": [
        "records",
        "size"
@@ -3672,7 +3652,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -3704,14 +3684,14 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "parent",
       "type": "WindowId",
       "wire": [
        "parent"
       ]
      },
      {
-      "name": "member",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -3728,14 +3708,14 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
       ]
      },
      {
-      "name": "ordering",
+      "name": "place",
       "type": "GroupOrdering",
       "wire": [
        "place"
@@ -3804,7 +3784,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -3821,7 +3801,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "cid",
+      "name": "connection",
       "type": "ConnectionId",
       "wire": [
        "connection"
@@ -3843,14 +3823,14 @@
       ]
      },
      {
-      "name": "set",
+      "name": "any_set",
       "type": "WindowTags",
       "wire": [
        "any_set"
       ]
      },
      {
-      "name": "clear",
+      "name": "all_clear",
       "type": "WindowTags",
       "wire": [
        "all_clear"
@@ -3912,7 +3892,7 @@
       ]
      },
      {
-      "name": "extra",
+      "name": "unknown_72",
       "type": "u32",
       "wire": [
        "unknown_72"
@@ -3934,28 +3914,28 @@
       ]
      },
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
       ]
      },
      {
-      "name": "connection",
+      "name": "owner",
       "type": "ConnectionId",
       "wire": [
        "owner"
       ]
      },
      {
-      "name": "unknown",
+      "name": "unknown_56",
       "type": "u32",
       "wire": [
        "unknown_56"
       ]
      },
      {
-      "name": "one",
+      "name": "unknown_60",
       "type": "u32",
       "wire": [
        "unknown_60"
@@ -3979,7 +3959,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -3987,7 +3967,7 @@
      },
      {
       "name": "key",
-      "type": "String",
+      "type": "Text",
       "wire": [
        "key",
        "key_offset",
@@ -4005,7 +3985,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -4013,7 +3993,7 @@
      },
      {
       "name": "name",
-      "type": "String",
+      "type": "Text",
       "wire": [
        "name",
        "name_offset",
@@ -4052,14 +4032,14 @@
       ]
      },
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
       ]
      },
      {
-      "name": "event_time",
+      "name": "time",
       "type": "HostTime",
       "wire": [
        "time"
@@ -4067,7 +4047,7 @@
      },
      {
       "name": "event_number",
-      "type": "i32",
+      "type": "EventNumber",
       "wire": [
        "event_number"
       ]
@@ -4090,14 +4070,14 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
       ]
      },
      {
-      "name": "shape",
+      "name": "region",
       "type": "Option<Region<WindowLocal>>",
       "wire": [
        "region",
@@ -4115,7 +4095,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "cid",
+      "name": "connection",
       "type": "ConnectionId",
       "wire": [
        "connection"
@@ -4147,7 +4127,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -4162,7 +4142,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "info",
+      "name": "page",
       "type": "PortHandle",
       "wire": [
        "page"
@@ -4179,7 +4159,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -4209,7 +4189,7 @@
      },
      {
       "name": "row_bytes",
-      "type": "Stride",
+      "type": "RowBytes",
       "wire": [
        "row_bytes"
       ]
@@ -4232,7 +4212,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -4264,7 +4244,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -4296,7 +4276,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -4325,7 +4305,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -4357,7 +4337,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "cid",
+      "name": "connection",
       "type": "ConnectionId",
       "wire": [
        "connection"
@@ -4421,7 +4401,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -4454,7 +4434,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -4487,7 +4467,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -4517,7 +4497,7 @@
      },
      {
       "name": "sharing",
-      "type": "u32",
+      "type": "SharingState",
       "wire": [
        "sharing"
       ]
@@ -4533,7 +4513,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -4565,7 +4545,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -4604,7 +4584,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -4622,10 +4602,7 @@
       "name": "rect",
       "type": "DesktopRect",
       "wire": [
-       "x",
-       "y",
-       "width",
-       "height"
+       "bounds"
       ]
      }
     ]
@@ -4639,21 +4616,21 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
       ]
      },
      {
-      "name": "max_rects",
+      "name": "max_rectangles",
       "type": "u64",
       "wire": [
        "max_rectangles"
       ]
      },
      {
-      "name": "max_screens",
+      "name": "max_displays",
       "type": "u64",
       "wire": [
        "max_displays"
@@ -4677,7 +4654,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -4709,7 +4686,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -4740,18 +4717,17 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
       ]
      },
      {
-      "name": "point",
-      "type": "DesktopPoint",
+      "name": "origin",
+      "type": "Point2D<i32, Desktop>",
       "wire": [
-       "x",
-       "y"
+       "origin"
       ]
      },
      {
@@ -4779,14 +4755,14 @@
       ]
      },
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
       ]
      },
      {
-      "name": "event_time",
+      "name": "time",
       "type": "HostTime",
       "wire": [
        "time"
@@ -4803,7 +4779,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -4824,7 +4800,7 @@
       ]
      },
      {
-      "name": "relative",
+      "name": "against",
       "type": "SurfaceId",
       "wire": [
        "against"
@@ -4841,7 +4817,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -4855,7 +4831,7 @@
       ]
      },
      {
-      "name": "relative",
+      "name": "against",
       "type": "WindowId",
       "wire": [
        "against"
@@ -4876,7 +4852,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -4912,7 +4888,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -4922,24 +4898,21 @@
       "name": "min",
       "type": "Size2D<f64, Desktop>",
       "wire": [
-       "min_width",
-       "min_height"
+       "min"
       ]
      },
      {
       "name": "max",
       "type": "Size2D<f64, Desktop>",
       "wire": [
-       "max_width",
-       "max_height"
+       "max"
       ]
      },
      {
       "name": "size",
       "type": "Size2D<f64, Desktop>",
       "wire": [
-       "width",
-       "height"
+       "size"
       ]
      }
     ]
@@ -4953,7 +4926,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -4974,7 +4947,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5002,14 +4975,14 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "parent",
       "type": "WindowId",
       "wire": [
        "parent"
       ]
      },
      {
-      "name": "member",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5026,7 +4999,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5052,7 +5025,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5083,7 +5056,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5114,7 +5087,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5138,7 +5111,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5173,7 +5146,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5198,7 +5171,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5222,7 +5195,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5246,7 +5219,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5270,7 +5243,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5294,7 +5267,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5318,14 +5291,14 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
       ]
      },
      {
-      "name": "alpha",
+      "name": "opacity",
       "type": "f32",
       "wire": [
        "opacity"
@@ -5381,7 +5354,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5413,7 +5386,7 @@
       ]
      },
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5421,10 +5394,9 @@
      },
      {
       "name": "offset",
-      "type": "Vector2D<f32, Desktop>",
+      "type": "Point2D<f32, WindowLocal>",
       "wire": [
-       "x",
-       "y"
+       "offset"
       ]
      },
      {
@@ -5445,7 +5417,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5453,7 +5425,7 @@
      },
      {
       "name": "key",
-      "type": "String",
+      "type": "Text",
       "wire": [
        "key",
        "key_offset",
@@ -5479,7 +5451,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5487,7 +5459,7 @@
      },
      {
       "name": "name",
-      "type": "String",
+      "type": "Text",
       "wire": [
        "name",
        "name_offset",
@@ -5513,7 +5485,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5537,80 +5509,21 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
       ]
      },
      {
-      "name": "w0",
-      "type": "u32",
+      "name": "unknown_36",
+      "type": "[u32; 6]",
       "wire": [
        "unknown_36"
-      ],
-      "bytes": [
-       0,
-       4
       ]
      },
      {
-      "name": "w1",
-      "type": "u32",
-      "wire": [
-       "unknown_36"
-      ],
-      "bytes": [
-       4,
-       8
-      ]
-     },
-     {
-      "name": "w2",
-      "type": "u32",
-      "wire": [
-       "unknown_36"
-      ],
-      "bytes": [
-       8,
-       12
-      ]
-     },
-     {
-      "name": "w3",
-      "type": "u32",
-      "wire": [
-       "unknown_36"
-      ],
-      "bytes": [
-       12,
-       16
-      ]
-     },
-     {
-      "name": "w4",
-      "type": "u32",
-      "wire": [
-       "unknown_36"
-      ],
-      "bytes": [
-       16,
-       20
-      ]
-     },
-     {
-      "name": "w5",
-      "type": "u32",
-      "wire": [
-       "unknown_36"
-      ],
-      "bytes": [
-       20,
-       24
-      ]
-     },
-     {
-      "name": "w6",
+      "name": "unknown_60",
       "type": "u32",
       "wire": [
        "unknown_60"
@@ -5641,7 +5554,7 @@
       ]
      },
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5665,7 +5578,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5682,10 +5595,7 @@
       "name": "bounds",
       "type": "Rect<i32, WindowLocal>",
       "wire": [
-       "x",
-       "y",
-       "width",
-       "height"
+       "bounds"
       ]
      },
      {
@@ -5707,7 +5617,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5722,15 +5632,15 @@
       ]
      },
      {
-      "name": "mode",
+      "name": "unknown_72",
       "type": "u32",
       "wire": [
        "unknown_72"
       ]
      },
      {
-      "name": "flag",
-      "type": "bool",
+      "name": "unknown_76",
+      "type": "u32",
       "wire": [
        "unknown_76"
       ]
@@ -5754,7 +5664,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5775,7 +5685,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5814,7 +5724,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5843,7 +5753,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5867,15 +5777,15 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
       ]
      },
      {
-      "name": "plist",
-      "type": "Plist",
+      "name": "properties",
+      "type": "PropertyList",
       "wire": [
        "properties",
        "size"
@@ -5892,7 +5802,7 @@
     "kind": "struct",
     "fields": [
      {
-      "name": "wid",
+      "name": "window",
       "type": "WindowId",
       "wire": [
        "window"
@@ -5918,7 +5828,7 @@
    "fields": [
     {
      "name": "kind",
-     "type": "NotifyKind",
+     "type": "NotificationKind",
      "wire": [
       "type"
      ]
@@ -5931,7 +5841,7 @@
      ]
     },
     {
-     "name": "payload",
+     "name": "rest",
      "type": "Vec<u8>",
      "wire": [
       "rest"
@@ -5972,10 +5882,13 @@
   "AppearanceTheme": {
    "literal": "AppearanceTheme({})"
   },
+  "AuditSessionId": {
+   "literal": "AuditSessionId({})"
+  },
   "BackingType": {
    "literal": {
-    "2": "BackingType::Buffered",
-    "other": "BackingType::Other({})"
+    "2": "BackingType::BUFFERED",
+    "other": "BackingType({})"
    }
   },
   "ColorSpaceId": {
@@ -5984,14 +5897,8 @@
   "ConnectionId": {
    "literal": "ConnectionId({})"
   },
-  "ContextId": {
-   "literal": "ContextId({})"
-  },
   "CursorSeed": {
    "literal": "CursorSeed({})"
-  },
-  "DesktopPoint": {
-   "literal": "point2({x}, {y})"
   },
   "DesktopRect": {
    "literal": "DesktopRect::new(point2({x}, {y}), size2({width}, {height}))"
@@ -6002,18 +5909,18 @@
   "DisplayId": {
    "literal": "DisplayId({})"
   },
-  "DisplayStateSeed": {
-   "literal": "DisplayStateSeed({})"
-  },
   "DisplayUnit": {
    "literal": "DisplayUnit({})"
   },
-  "DockReason": {
-   "literal": "DockReason({})"
+  "DockFrame": {
+   "literal": "DockFrame { frame: Rect::new(/* {frame} */), reason: DockReason({reason}), orientation: DockOrientation({orientation}) }"
   },
   "Duration": {
    "note": "seconds on the wire",
    "literal": "Duration::from_secs_f32({}.0)"
+  },
+  "EventNumber": {
+   "literal": "EventNumber({})"
   },
   "EventTapId": {
    "literal": "EventTapId({})"
@@ -6031,9 +5938,6 @@
    "note": "keeps the number and the time it stands for",
    "literal": "FadeTime::from_secs_f32({})"
   },
-  "GestureMask": {
-   "literal": "GestureMask({})"
-  },
   "GroupOrdering": {
    "literal": {
     "1": "GroupOrdering::Above",
@@ -6046,6 +5950,12 @@
   "HotKeyMode": {
    "literal": "HotKeyMode({})"
   },
+  "HotKeyNumber": {
+   "literal": "HotKeyNumber({})"
+  },
+  "InterestOperation": {
+   "literal": "InterestOperation({})"
+  },
   "KeyEquivalent": {
    "note": "our structure for the character, the key and the modifiers",
    "literal": "KeyEquivalent { character: {character}, key_code: VirtualKeycode({key}), modifiers: {modifiers} }"
@@ -6053,16 +5963,26 @@
   "KeyFocusId": {
    "literal": "KeyFocusId({})"
   },
+  "LayerContextId": {
+   "literal": "LayerContextId({})"
+  },
   "MenuBarAttributes": {
    "note": "our structure for the rest of the message",
    "literal": "MenuBarAttributes { /* the rest */ }"
   },
-  "NotifyKind": {
-   "literal": "NotifyKind({})"
+  "NotificationKind": {
+   "literal": "NotificationKind({})"
   },
   "Option<DesktopRect>": {
    "note": "whole numbers in our code, and None for CGRectNull",
    "literal": "Some(DesktopRect::new(point2({x}, {y}), size2({width}, {height})))"
+  },
+  "Option<DisplayStateSeed>": {
+   "note": "None for 0",
+   "literal": {
+    "0": "None",
+    "other": "Some(DisplayStateSeed({}))"
+   }
   },
   "Option<Length<f32, Desktop>>": {
    "note": "None for the largest f32",
@@ -6079,12 +5999,19 @@
     "other": "Some(Region::from_box(/* {} */))"
    }
   },
+  "Option<UpdateSeed>": {
+   "note": "None for 0",
+   "literal": {
+    "0": "None",
+    "other": "Some(UpdateSeed({}))"
+   }
+  },
   "OrderMode": {
    "literal": {
-    "0": "OrderMode::Place(OrderPlace::Out)",
-    "1": "OrderMode::Place(OrderPlace::Above)",
-    "2": "OrderMode::Place(OrderPlace::Front)",
-    "other": "OrderMode::Place(OrderPlace::Below)"
+    "0": "OrderMode::OUT",
+    "1": "OrderMode::ABOVE",
+    "2": "OrderMode::FRONT",
+    "other": "OrderMode::BELOW"
    }
   },
   "Pid": {
@@ -6094,12 +6021,14 @@
    "note": "an f64 in our code",
    "literal": "PixelScale::new({})"
   },
-  "Plist": {
-   "note": "the bytes of the property list",
-   "literal": "Plist(/* a property list */)"
-  },
   "Point2D<f32, Desktop>": {
    "literal": "point2({hot_x}, {hot_y})"
+  },
+  "Point2D<f32, WindowLocal>": {
+   "literal": "point2({x}, {y})"
+  },
+  "Point2D<i32, Desktop>": {
+   "literal": "point2({x}, {y})"
   },
   "PortHandle": {
    "note": "the relay's number for the port",
@@ -6111,6 +6040,10 @@
   },
   "ProcessSerialNumber": {
    "literal": "ProcessSerialNumber { high: {high}, low: {low} }"
+  },
+  "PropertyList": {
+   "note": "the bytes of the property list",
+   "literal": "PropertyList(/* a property list */)"
   },
   "PropertyValue": {
    "note": "decoded from the property list",
@@ -6126,14 +6059,20 @@
   "Region<Desktop>": {
    "literal": "Region::from_box(/* {} */)"
   },
-  "Region<Unestablished>": {
-   "literal": "Region::from_box(/* {} */)"
+  "RowBytes": {
+   "literal": "RowBytes({})"
   },
   "ServerVersion": {
    "literal": "ServerVersion({})"
   },
   "ServiceRequestId": {
    "literal": "ServiceRequestId({})"
+  },
+  "SharingState": {
+   "literal": "SharingState({})"
+  },
+  "ShowHideOperation": {
+   "literal": "ShowHideOperation({})"
   },
   "Size2D<f32, Desktop>": {
    "literal": "size2({width}, {height})"
@@ -6144,11 +6083,11 @@
   "SpaceId": {
    "literal": "SpaceId({})"
   },
+  "SpaceManagementMode": {
+   "literal": "SpaceManagementMode({})"
+  },
   "SpecialKey": {
    "literal": "SpecialKey({})"
-  },
-  "Stride": {
-   "literal": "Stride({})"
   },
   "String": {
    "literal": "\"{}\".into()"
@@ -6156,23 +6095,20 @@
   "StructuralRegionId": {
    "literal": "StructuralRegionId({})"
   },
+  "StructuralRegionType": {
+   "literal": "StructuralRegionType({})"
+  },
   "SurfaceId": {
    "literal": "SurfaceId({})"
   },
-  "SymbolicHotKey": {
-   "literal": "SymbolicHotKey({})"
+  "Text": {
+   "literal": "\"{}\".into()"
   },
   "TransformPlacement": {
    "literal": "TransformPlacement({})"
   },
-  "UnknownByte": {
-   "literal": "UnknownByte({})"
-  },
-  "UnknownWord": {
-   "literal": "UnknownWord({})"
-  },
-  "UpdateSeed": {
-   "literal": "UpdateSeed({})"
+  "UserId": {
+   "literal": "UserId({})"
   },
   "Vec<CursorImage>": {
    "note": "a struct of four numbers for each image",
@@ -6194,15 +6130,17 @@
   "WindowId": {
    "literal": "WindowId({})"
   },
+  "WindowLevel": {
+   "literal": "WindowLevel({})"
+  },
   "WindowRight": {
    "literal": "WindowRight({})"
   },
-  "WindowTags": {
-   "note": "128 bits in our code, of which the low 64 are sent",
-   "literal": "WindowTags::from_low_u64({})"
+  "WindowRole": {
+   "literal": "WindowRole({})"
   },
-  "Word": {
-   "literal": "Word({})"
+  "WindowTags": {
+   "literal": "WindowTags::from_bits_retain({})"
   },
   "bool": {
    "note": "read from the low byte",
@@ -6215,37 +6153,32 @@
  "pages": {
   "AcceleratorId": {
    "crate": "sugarplum_skylight_protocol_displays",
-   "module": "",
+   "module": "generated/AcceleratorId",
    "kind": "struct"
   },
   "AppearanceTheme": {
    "crate": "sugarplum_models",
-   "module": "status_item",
+   "module": "generated/AppearanceTheme",
+   "kind": "struct"
+  },
+  "AuditSessionId": {
+   "crate": "sugarplum_skylight_protocol_session",
+   "module": "generated/AuditSessionId",
    "kind": "struct"
   },
   "BackingType": {
    "crate": "sugarplum_models",
-   "module": "window",
-   "kind": "enum"
-  },
-  "ClientFlags": {
-   "crate": "sugarplum_skylight_protocol_handshake",
-   "module": "",
+   "module": "generated/BackingType",
    "kind": "struct"
   },
   "ColorSpaceId": {
    "crate": "sugarplum_models",
-   "module": "id",
+   "module": "generated/ColorSpaceId",
    "kind": "struct"
   },
   "ConnectionId": {
    "crate": "sugarplum_models",
-   "module": "id",
-   "kind": "struct"
-  },
-  "ContextId": {
-   "crate": "sugarplum_models",
-   "module": "id",
+   "module": "generated/ConnectionId",
    "kind": "struct"
   },
   "CursorImage": {
@@ -6255,18 +6188,13 @@
   },
   "CursorSeed": {
    "crate": "sugarplum_skylight_protocol_connection",
-   "module": "cursors",
+   "module": "generated/CursorSeed",
    "kind": "struct"
   },
   "Desktop": {
    "crate": "sugarplum_models",
    "module": "geometry",
    "kind": "enum"
-  },
-  "DesktopPoint": {
-   "crate": "sugarplum_models",
-   "module": "geometry",
-   "kind": "type"
   },
   "DesktopRect": {
    "crate": "sugarplum_models",
@@ -6275,12 +6203,12 @@
   },
   "DisplayChangedSeed": {
    "crate": "sugarplum_models",
-   "module": "id",
+   "module": "generated/DisplayChangedSeed",
    "kind": "struct"
   },
   "DisplayId": {
    "crate": "sugarplum_models",
-   "module": "id",
+   "module": "generated/DisplayId",
    "kind": "struct"
   },
   "DisplayIdentifier": {
@@ -6290,12 +6218,12 @@
   },
   "DisplayStateSeed": {
    "crate": "sugarplum_skylight_protocol_displays",
-   "module": "display_state",
+   "module": "generated/DisplayStateSeed",
    "kind": "struct"
   },
   "DisplayUnit": {
    "crate": "sugarplum_skylight_protocol_displays",
-   "module": "display_state",
+   "module": "generated/DisplayUnit",
    "kind": "struct"
   },
   "DisplayUuid": {
@@ -6303,49 +6231,49 @@
    "module": "id",
    "kind": "struct"
   },
-  "DockOrientation": {
-   "crate": "sugarplum_models",
-   "module": "display",
-   "kind": "enum"
-  },
-  "DockReason": {
-   "crate": "sugarplum_models",
-   "module": "display",
+  "DockFrame": {
+   "crate": "sugarplum_skylight_protocol_session",
+   "module": "dock",
    "kind": "struct"
   },
   "EventCaptureOptions": {
    "crate": "sugarplum_skylight_protocol_connection",
-   "module": "events",
+   "module": "generated/EventCaptureOptions",
    "kind": "struct"
   },
   "EventMask": {
    "crate": "sugarplum_models",
-   "module": "input",
+   "module": "generated/EventMask",
+   "kind": "struct"
+  },
+  "EventNumber": {
+   "crate": "sugarplum_models",
+   "module": "generated/EventNumber",
    "kind": "struct"
   },
   "EventTapId": {
    "crate": "sugarplum_skylight_protocol_session",
-   "module": "event_taps",
+   "module": "generated/EventTapId",
    "kind": "struct"
   },
   "EventTapLocation": {
    "crate": "sugarplum_skylight_protocol_session",
-   "module": "event_taps",
+   "module": "generated/EventTapLocation",
    "kind": "struct"
   },
   "EventTapOptions": {
    "crate": "sugarplum_skylight_protocol_session",
-   "module": "event_taps",
+   "module": "generated/EventTapOptions",
    "kind": "struct"
   },
   "EventTapPlacement": {
    "crate": "sugarplum_skylight_protocol_session",
-   "module": "event_taps",
+   "module": "generated/EventTapPlacement",
    "kind": "struct"
   },
   "EventTapPriority": {
    "crate": "sugarplum_skylight_protocol_session",
-   "module": "event_taps",
+   "module": "generated/EventTapPriority",
    "kind": "struct"
   },
   "FadeTime": {
@@ -6358,9 +6286,14 @@
    "module": "event_stream",
    "kind": "struct"
   },
+  "FrontOptions": {
+   "crate": "sugarplum_models",
+   "module": "generated/FrontOptions",
+   "kind": "struct"
+  },
   "GestureMask": {
    "crate": "sugarplum_skylight_protocol_session",
-   "module": "notifications",
+   "module": "generated/GestureMask",
    "kind": "struct"
   },
   "GroupOrdering": {
@@ -6374,24 +6307,29 @@
    "kind": "struct"
   },
   "HotKeyId": {
-   "crate": "sugarplum_skylight_protocol_connection",
-   "module": "hot_keys",
+   "crate": "sugarplum_models",
+   "module": "generated/HotKeyId",
    "kind": "struct"
   },
   "HotKeyMode": {
    "crate": "sugarplum_skylight_protocol_connection",
-   "module": "hot_keys",
+   "module": "generated/HotKeyMode",
+   "kind": "struct"
+  },
+  "HotKeyNumber": {
+   "crate": "sugarplum_skylight_protocol_connection",
+   "module": "generated/HotKeyNumber",
    "kind": "struct"
   },
   "HotKeyOptions": {
    "crate": "sugarplum_skylight_protocol_connection",
-   "module": "hot_keys",
+   "module": "generated/HotKeyOptions",
    "kind": "struct"
   },
   "InterestOperation": {
    "crate": "sugarplum_skylight_protocol_session",
-   "module": "notifications",
-   "kind": "enum"
+   "module": "generated/InterestOperation",
+   "kind": "struct"
   },
   "KeyEquivalent": {
    "crate": "sugarplum_skylight_protocol_connection",
@@ -6400,12 +6338,17 @@
   },
   "KeyFocusId": {
    "crate": "sugarplum_models",
-   "module": "input",
+   "module": "generated/KeyFocusId",
    "kind": "struct"
   },
   "KeyFocusOptions": {
    "crate": "sugarplum_models",
-   "module": "input",
+   "module": "generated/KeyFocusOptions",
+   "kind": "struct"
+  },
+  "LayerContextId": {
+   "crate": "sugarplum_models",
+   "module": "generated/LayerContextId",
    "kind": "struct"
   },
   "MenuBar": {
@@ -6418,15 +6361,15 @@
    "module": "",
    "kind": "struct"
   },
-  "NotifyKind": {
+  "NotificationKind": {
    "crate": "sugarplum_skylight_protocol_session",
-   "module": "notifications",
+   "module": "generated/NotificationKind",
    "kind": "struct"
   },
   "OrderMode": {
    "crate": "sugarplum_models",
-   "module": "window",
-   "kind": "enum"
+   "module": "generated/OrderMode",
+   "kind": "struct"
   },
   "Pid": {
    "crate": "sugarplum_models",
@@ -6437,11 +6380,6 @@
    "crate": "sugarplum_models",
    "module": "geometry",
    "kind": "type"
-  },
-  "Plist": {
-   "crate": "sugarplum_skylight_protocol_base",
-   "module": "formats/plist",
-   "kind": "struct"
   },
   "PortHandle": {
    "crate": "sugarplum_models",
@@ -6455,12 +6393,17 @@
   },
   "ProcessNotificationMask": {
    "crate": "sugarplum_skylight_protocol_session",
-   "module": "notifications",
+   "module": "generated/ProcessNotificationMask",
    "kind": "struct"
   },
   "ProcessSerialNumber": {
    "crate": "sugarplum_models",
    "module": "process",
+   "kind": "struct"
+  },
+  "PropertyList": {
+   "crate": "sugarplum_skylight_protocol_base",
+   "module": "formats/plist",
    "kind": "struct"
   },
   "PropertyValue": {
@@ -6478,6 +6421,11 @@
    "module": "id",
    "kind": "struct"
   },
+  "RowBytes": {
+   "crate": "sugarplum_models",
+   "module": "generated/RowBytes",
+   "kind": "struct"
+  },
   "SerializedColorSpace": {
    "crate": "sugarplum_skylight_protocol_connection",
    "module": "color_spaces",
@@ -6485,92 +6433,92 @@
   },
   "ServerVersion": {
    "crate": "sugarplum_skylight_protocol_handshake",
-   "module": "",
+   "module": "generated/ServerVersion",
    "kind": "struct"
   },
   "ServiceRequestId": {
    "crate": "sugarplum_skylight_protocol_connection",
-   "module": "show_hide",
+   "module": "generated/ServiceRequestId",
+   "kind": "struct"
+  },
+  "SharingState": {
+   "crate": "sugarplum_skylight_protocol_window",
+   "module": "generated/SharingState",
+   "kind": "struct"
+  },
+  "ShowHideOperation": {
+   "crate": "sugarplum_models",
+   "module": "generated/ShowHideOperation",
    "kind": "struct"
   },
   "SpaceCreateOptions": {
    "crate": "sugarplum_skylight_protocol_spaces",
-   "module": "",
+   "module": "generated/SpaceCreateOptions",
    "kind": "struct"
   },
   "SpaceId": {
    "crate": "sugarplum_models",
-   "module": "id",
+   "module": "generated/SpaceId",
+   "kind": "struct"
+  },
+  "SpaceManagementMode": {
+   "crate": "sugarplum_skylight_protocol_spaces",
+   "module": "generated/SpaceManagementMode",
    "kind": "struct"
   },
   "SpaceMask": {
    "crate": "sugarplum_models",
-   "module": "space",
+   "module": "generated/SpaceMask",
    "kind": "struct"
   },
   "SpaceType": {
    "crate": "sugarplum_models",
-   "module": "space",
-   "kind": "enum"
+   "module": "generated/SpaceType",
+   "kind": "struct"
   },
   "SpecialKey": {
    "crate": "sugarplum_skylight_protocol_connection",
-   "module": "hot_keys",
-   "kind": "struct"
-  },
-  "Stride": {
-   "crate": "sugarplum_models",
-   "module": "geometry",
+   "module": "generated/SpecialKey",
    "kind": "struct"
   },
   "StructuralRegionId": {
    "crate": "sugarplum_models",
-   "module": "id",
+   "module": "generated/StructuralRegionId",
    "kind": "struct"
   },
   "StructuralRegionType": {
    "crate": "sugarplum_models",
-   "module": "window",
-   "kind": "enum"
+   "module": "generated/StructuralRegionType",
+   "kind": "struct"
   },
   "SurfaceId": {
    "crate": "sugarplum_models",
-   "module": "id",
+   "module": "generated/SurfaceId",
    "kind": "struct"
   },
-  "SymbolicHotKey": {
-   "crate": "sugarplum_models",
-   "module": "id",
+  "Text": {
+   "crate": "sugarplum_skylight_protocol_base",
+   "module": "body",
    "kind": "struct"
   },
   "TransformPlacement": {
    "crate": "sugarplum_models",
-   "module": "id",
-   "kind": "struct"
-  },
-  "Unestablished": {
-   "crate": "sugarplum_skylight_protocol_base",
-   "module": "formats/region",
-   "kind": "enum"
-  },
-  "UnknownByte": {
-   "crate": "sugarplum_skylight_protocol_handshake",
-   "module": "",
-   "kind": "struct"
-  },
-  "UnknownWord": {
-   "crate": "sugarplum_skylight_protocol_handshake",
-   "module": "",
+   "module": "generated/TransformPlacement",
    "kind": "struct"
   },
   "UnresponsiveFlags": {
    "crate": "sugarplum_skylight_protocol_session",
-   "module": "applications",
+   "module": "generated/UnresponsiveFlags",
    "kind": "struct"
   },
   "UpdateSeed": {
    "crate": "sugarplum_models",
-   "module": "id",
+   "module": "generated/UpdateSeed",
+   "kind": "struct"
+  },
+  "UserId": {
+   "crate": "sugarplum_models",
+   "module": "generated/UserId",
    "kind": "struct"
   },
   "WideBool": {
@@ -6580,17 +6528,17 @@
   },
   "WindowId": {
    "crate": "sugarplum_models",
-   "module": "id",
+   "module": "generated/WindowId",
    "kind": "struct"
   },
   "WindowLevel": {
    "crate": "sugarplum_models",
-   "module": "window",
-   "kind": "enum"
+   "module": "generated/WindowLevel",
+   "kind": "struct"
   },
   "WindowListOptions": {
    "crate": "sugarplum_skylight_protocol_spaces",
-   "module": "",
+   "module": "generated/WindowListOptions",
    "kind": "struct"
   },
   "WindowLocal": {
@@ -6600,22 +6548,17 @@
   },
   "WindowRight": {
    "crate": "sugarplum_skylight_protocol_window",
-   "module": "ownership",
+   "module": "generated/WindowRight",
    "kind": "struct"
   },
   "WindowRole": {
    "crate": "sugarplum_models",
-   "module": "window",
-   "kind": "enum"
+   "module": "generated/WindowRole",
+   "kind": "struct"
   },
   "WindowTags": {
    "crate": "sugarplum_models",
-   "module": "window",
-   "kind": "struct"
-  },
-  "Word": {
-   "crate": "sugarplum_skylight_protocol_session",
-   "module": "",
+   "module": "generated/WindowTags",
    "kind": "struct"
   }
  }
