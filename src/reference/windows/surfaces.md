@@ -1,6 +1,12 @@
 # Surfaces
 
-A surface is a layer of a window that shows something of its own, such as what CoreAnimation draws in a context. Dock draws all of its windows with one. [mac] [Layers and drawing](../../desktop/layers.md#layer-contexts-and-surfaces) has the client's side.
+A surface is a layer of a window that shows something of its own, such as what CoreAnimation draws in a context. Dock draws all of its windows with one. [mac] A context can also fill a whole window, without a surface, as in most apps. [Layers and drawing](../../desktop/layers.md#layer-contexts-and-surfaces) has the client's side.
+
+## SetWindowLayerContext
+
+{{routine SetWindowLayerContext}}
+
+> **Our server:** stored with the window, whatever its type. If the server was started with `--render-server`, it tells our render server the context, the size and the scale of the window, and shows the frames it draws. Without that option, which is off by default, nothing reads the context: the readback library takes the call over in the app and draws the window there.
 
 ## AddSurface
 

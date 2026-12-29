@@ -62,11 +62,11 @@ flowchart TD
 
 Knowing why the request came leaves you with two ways out.
 
-The honest way is to become a render server too: register `com.apple.CARenderServer` and handle its messages. Those messages belong to a separate protocol of their own, not WindowServer's connection routines, and we have not built it.
+The honest way is to have a render server too: a program that registers `com.apple.CARenderServer` and handles its messages. Those messages belong to a separate protocol of their own, not WindowServer's connection routines, and we have not built it. You don't have to either, if you have Apple's QuartzCore: the whole server is in there, and a small program can start it, draw each context into memory and hand the pixels to your server. Sugarplum can do that for Calculator, but it is switched off for now.
 
 The second way leaves the SkyLight protocol altogether. You load a small library of your own into the app, sitting in front of two functions of SkyLight. When QuartzCore probes for a remote layer context, your library turns that path off, keeps the layers inside the app, draws them into pixels right there, and hands the finished pixels to your server over a channel of your own.
 
-This part of the answer is not in the protocol, and it is worth stating plainly. If you build a server without a render server beside it, we know of only these two ways: either serve the render server's protocol, or draw layers inside the client.
+This part of the answer is not in the protocol, and it is worth stating plainly. If you build a server without a render server beside it, we know of only these two ways: either have something serve the render server's protocol, or draw layers inside the client.
 
 You run Calculator again under Darling with your small library loaded. `CreateLayerContext` no longer reaches your server, and Calculator does not crash. Instead, it stays alive and sends dozens of messages about window `100`.
 

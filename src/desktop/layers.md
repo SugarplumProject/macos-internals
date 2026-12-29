@@ -1,6 +1,6 @@
 # Layers and drawing
 
-CoreAnimation gives a window its contents as a tree of layers. On a Mac a render server draws the tree. Without one the app has to draw it itself, and this page says what that takes.
+CoreAnimation gives a window its contents as a tree of layers. On a Mac a render server draws the tree. Without one the app has to draw it itself, and most of this page says what that takes. Our own [render server](../reference/windows/surfaces.md#setwindowlayercontext) is new and off by default.
 
 ## Layer contexts and surfaces
 
@@ -36,6 +36,8 @@ What `renderInContext:` does to a light Big Sur menu, and why our readback libra
 - Drawing the whole tree with `renderInContext:` replaces the panel under the enabled labels with nearly transparent pixels (alpha 1 of 255). An `NSMenu` drawn the same way on a real Big Sur `20G1443` has them too, so this is Apple's code and not Darling: 9,323 of 43,472 pixels for three items. [mac]
 - Measured there and no help: filling the bitmap before drawing, `multiplyBlendMode` or `darkenBlendMode` instead of `plusD`. Without a filter the whole panel is lost. The label layer alone, over a filled bitmap, draws correctly, and so does a small tree made by hand. Which step of QuartzCore's drawing goes wrong is not known. [mac]
 - Filling the panel's color in behind the finished drawing closes the holes. The labels are then blended normally, a little lighter than plus darker makes them. [run]
+
+The render server does not have this problem. Drawn by Apple's own one on the CPU, Calculator's View menu has no holes, and its labels are as dark as they should be. [run]
 
 ## Accent-colored controls
 
