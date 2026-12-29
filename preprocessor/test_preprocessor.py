@@ -1,6 +1,8 @@
 """Tests of the book's side: the pages that the preprocessor makes, and the match between Rust declarations and the wire."""
+import os
 import re
 import subprocess
+import sys
 import tempfile
 import tomllib
 import unittest
@@ -457,18 +459,26 @@ reply! {
         return rust_view.View(source, protospec.load(ROOT / OPTIONS["definitions"]), extra or {})
 
     def test_the_generated_files_of_the_commit_are_read_too(self):
-        generator = """import json, os, sys
+        # In place of the program `nix`. It does what the generator would, or fails as the commit says.
+        nix = f"""#!{sys.executable}
+import os, sys
 from pathlib import Path
-definitions = json.loads(Path(os.environ["SUGARPLUM_HARNESS_MIG_DEFINITIONS"]).read_text())
-if "GetSessionPort" not in definitions["routines"] or sys.argv[1] != "--all":
+if problem := Path("crates/skylight-protocol/generate.toml").read_text():
+    sys.exit(problem)
+if not Path(os.environ["SUGARPLUM_HARNESS_MIG_DEFINITIONS"], "recordings.toml").is_file():
     sys.exit("other definitions")
-out = Path(sys.argv[2], "crates/skylight-protocol/window/src/lists/requests/generated.rs")
+if sys.argv[1:5] != ["develop", "path:" + os.getcwd(), "-c", "cargo"] or sys.argv[-2] != "--all":
+    sys.exit(f"other arguments: {{sys.argv}}")
+out = Path(sys.argv[-1], "crates/skylight-protocol/window/src/lists/requests/generated.rs")
 out.parent.mkdir(parents=True)
 out.write_text("pub struct Generated; // Written.\\n")
 """
-        window = "crates/skylight-protocol/window"
-        texts = {f"{window}/src/lib.rs": "pub struct Mine;\n", f"{window}/tests/a.rs": "", "crates/skylight-protocol/build.rs": "", rust_view.GENERATOR: generator}
-        with tempfile.TemporaryDirectory() as folder:
+        window, settings = "crates/skylight-protocol/window", "crates/skylight-protocol/generate.toml"
+        texts = {f"{window}/src/lib.rs": "pub struct Mine;\n", f"{window}/tests/a.rs": "", "crates/skylight-protocol/build.rs": "", settings: "", rust_view.MANIFEST: ""}
+        with tempfile.TemporaryDirectory() as folder, tempfile.TemporaryDirectory() as programs:
+            Path(programs, "nix").write_text(nix)
+            Path(programs, "nix").chmod(0o755)
+            self.enterContext(mock.patch.dict(os.environ, PATH=f"{programs}:{os.environ['PATH']}"))
             for name, text in texts.items():
                 Path(folder, name).parent.mkdir(parents=True, exist_ok=True)
                 Path(folder, name).write_text(text)
@@ -483,13 +493,13 @@ out.write_text("pub struct Generated; // Written.\\n")
             Path(folder, window, "src/lib.rs").write_text("pub struct Other;\n")
             source = rust_view.Source(folder, "HEAD", ROOT / OPTIONS["definitions"])
             self.assertEqual(source.files, {f"{window}/src/lib.rs": "pub struct Mine;\n", f"{window}/src/lists/requests/generated.rs": "pub struct Generated; \n"})
-            Path(folder, rust_view.GENERATOR).write_text("import sys\nsys.exit('no rule for x')\n")
+            Path(folder, settings).write_text("no rule for x")
             commit()
-            with self.assertRaisesRegex(rust_view.RustError, "generate-protocol.py failed: no rule for x"):
+            with self.assertRaisesRegex(rust_view.RustError, "sugarplum-skylight-protocol-generator failed: no rule for x"):
                 rust_view.Source(folder, "HEAD", ROOT / OPTIONS["definitions"])
-            Path(folder, rust_view.GENERATOR).unlink()
+            Path(folder, rust_view.MANIFEST).unlink()
             commit()
-            with self.assertRaisesRegex(rust_view.RustError, "has no scripts/generate-protocol.py"):
+            with self.assertRaisesRegex(rust_view.RustError, "has no crates/skylight-protocol/generator"):
                 rust_view.Source(folder, "HEAD", ROOT / OPTIONS["definitions"])
 
     def test_fields_are_matched_in_order(self):

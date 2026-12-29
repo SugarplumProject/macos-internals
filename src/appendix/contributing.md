@@ -26,7 +26,7 @@ The documentation of our Rust code is generated from the same texts, so a defini
 
 | When | Do |
 | --- | --- |
-| A Rust declaration changes, moves or gets another name | Commit and push it, then run `just rust-view PATH-TO-THE-RUST-REPOSITORY`, which writes `preprocessor/rust-view.json` again. It runs the generator of that repository with the definitions that are pinned here |
+| A Rust declaration changes, moves or gets another name | Commit and push it, then run `just rust-view PATH-TO-THE-RUST-REPOSITORY`, which writes `preprocessor/rust-view.json` again. It builds the generator of that commit, with Nix, and runs it with the definitions that are pinned here |
 | A name or the order of a field changes | The same, because the Rust view matches fields by name |
 
 ## A new term
