@@ -3,11 +3,12 @@
 
     rust_view.py RUST_REPOSITORY [--commit COMMIT] [--output rust-view.json]
 
-It reads the files of a commit, never the working tree, and the ones that a build of that commit generates: it runs the
-generator of the commit with the definitions that the book has, so nothing is built and no Rust is needed. Each declaration is written with its crate, module and kind, which is
-what the address of its page in the Rust documentation is made of. That is built from `main`, so a declaration that was moved
-or renamed since this commit has no page until this runs again. The result is committed, and the book
-is built from it alone. Run it again when a declaration changes there, or a field here.
+It reads the files of a commit, never the working tree, and the ones that a build of that commit generates: it builds the
+generator of the commit, in the development shell of the commit, and runs it with the definitions that the book has. That takes
+a minute and needs Nix. Each declaration is written with its crate, module and kind, which is what the address of its page in
+the Rust documentation is made of. That is built from `main`, so a declaration that was moved or renamed since this commit has
+no page until this runs again. The result is committed, and the book is built from it alone. Run it again when a declaration
+changes there, or a field here.
 
 Each Rust field is matched to the fields on the wire it stands for, by going through both in order: a field takes as many
 words as its type has, and one with a codec (`as Name`) the pieces that the codec writes. What it cannot see is in
@@ -31,7 +32,9 @@ sys.path.insert(0, str(HERE.parent / "skylight-protocol" / "tools"))
 import protospec  # noqa: E402
 
 FORMAT = 2
-GENERATOR = "scripts/generate-protocol.py"  # In the Rust repository. It reads the definitions from the file that the variable names.
+# In the Rust repository. It reads the definitions from the folder that the variable names.
+GENERATOR = "sugarplum-skylight-protocol-generator"
+MANIFEST = "crates/skylight-protocol/generator/Cargo.toml"
 VARIABLE = "SUGARPLUM_HARNESS_MIG_DEFINITIONS"
 
 
@@ -51,13 +54,13 @@ class Source:
         self.repository = repository
         self.commit = self.git("rev-parse", commit).decode().strip()
         with tempfile.TemporaryDirectory() as folder:
-            root, generated, export = (Path(folder, name) for name in ("rust", "generated", "definitions.json"))
+            # Nix refuses a path through a symbolic link, such as the /var of macOS.
+            root, generated = (Path(folder).resolve() / name for name in ("rust", "generated"))
             with tarfile.open(fileobj=io.BytesIO(self.git("archive", self.commit))) as archive:
                 archive.extractall(root, filter="data")
-            if not (root / GENERATOR).is_file():
-                raise RustError(f"commit {self.commit[:12]} has no {GENERATOR}")
-            export.write_bytes(self.output("skylight-idl", "export", definitions))
-            self.output(sys.executable, "-B", root / GENERATOR, "--all", generated, environment={VARIABLE: str(export)})
+            if not (root / MANIFEST).is_file():
+                raise RustError(f"commit {self.commit[:12]} has no {MANIFEST}")
+            self.generate(root, definitions, generated)
             self.files = {}
             for base in (root, generated):
                 for path in sorted([*base.glob("crates/skylight-protocol/**/*.rs"), *base.glob("crates/models/**/*.rs")]):
@@ -69,12 +72,17 @@ class Source:
         return subprocess.run(["git", "-C", str(self.repository), *arguments], check=True, capture_output=True).stdout
 
     @staticmethod
-    def output(*command, environment=None):
-        """What a program writes to its output. Its own words say what is wrong, such as definitions that it can't read."""
-        done = subprocess.run([*map(str, command)], env=os.environ | (environment or {}), capture_output=True)
+    def generate(root, definitions, generated):
+        """Run the generator. Its own words say what is wrong, such as definitions that it can't read."""
+        # `path:` because an archive is no Git repository.
+        cargo = ["nix", "develop", f"path:{root}", "-c", "cargo", "run", "--quiet", "--locked", "--package", GENERATOR]
+        environment = os.environ | {VARIABLE: str(Path(definitions).resolve())}
+        try:
+            done = subprocess.run([*cargo, "--", "--all", str(generated)], cwd=root, env=environment, capture_output=True)
+        except FileNotFoundError as error:
+            raise RustError("no program `nix`, which has what the generator needs") from error
         if done.returncode:
-            raise RustError(f"{' '.join(Path(each).name for each in command[:3])} failed: {done.stderr.decode().strip()}")
-        return done.stdout
+            raise RustError(f"{GENERATOR} failed: {done.stderr.decode().strip()}")
 
     def find(self, pattern):
         """Every match: the file, its text and the match."""
