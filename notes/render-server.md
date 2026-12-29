@@ -1,0 +1,31 @@
+# The CoreAnimation render server
+
+## The render server needs no display, GPU or WindowServer
+
+2026-12-29 · 20G1443 · [run] [binary] · SugarplumProject/sugarplum#252
+
+An ordinary program can host the render server: `CARenderServerRegister(NULL)`, which checks in `com.apple.CARenderServer`, then `CARenderServerStart()`, which starts a thread that waits on a set of Mach ports. SkyLight calls them in the same order [binary]. Both return a boolean. Neither looks for a display, IOKit or Metal [binary], and on Darling both succeeded with no WindowServer running [run].
+
+Another process connects with `+[CAContext remoteContextWithOptions:]`. That never asks `CGSCreateLayerContext`; only `-initWithCGSConnection:options:`, which AppKit uses for its windows, does [binary]. The option `port_name` chooses another service name [binary]. When the client exits, its context is gone from the server within about 10 ms [run].
+
+The host finds a context with `CARenderContextById`, which returns a reference to release with `CARenderRelease` [binary]. Each commit raises `CARenderContextGetCommitSeed` by one and posts notification 5, which `CARenderNotificationAddObserver(5, context, callback, argument)` delivers [run], on the server's own thread [binary].
+
+## Drawing a context on the CPU into any memory
+
+2026-12-29 · 20G1443 · [run] [binary] · SugarplumProject/sugarplum#252
+
+QuartzCore has a CPU renderer beside those for Metal and OpenGL, and SkyLight uses it without a GPU [binary]. The steps: `CARenderOGLNew` with the value of `kCARenderSoftwareCallbacksRef`; `CARenderUpdateBegin`, `CARenderUpdateAddContext` and `CARenderUpdateAddRect`; `CARenderSoftwareSetDestination(renderer, data, rowbytes, 32, NULL, 0, x, y, width, height)`; `CARenderOGLRender`; `CARenderUpdateFinish`. The 32 is bits per pixel, and the result is BGRA with premultiplied alpha. It draws into memory of the caller, also a `memfd` that a Linux process made and sealed [run].
+
+y = 0 goes to the last row of the memory, or to the first if bit 0 of `CARenderOGLSetFeatureFlags` is set [run].
+
+It drew colors, bitmaps, text, a blurred shadow and a layer with the filter `plusD` over a grey panel. The panel stays opaque under that layer, so the holes that `renderInContext:` leaves in menus are not there [run]. A full redraw of 2560×1600 pixels took 2.5 to 4.1 ms (medians of three runs) in our VM, for a tree with one large layer, seven small ones and one small shadow [run]. A large shadow was not measured.
+
+The calls `CARenderServerRenderLayer` and `CARenderServerRenderDisplay` are another way: they send the server a message that names a display, and it checks the sender's entitlements [binary].
+
+## How a layer's contents reach the server
+
+2026-12-29 · 20G1443 · [run] [binary] · SugarplumProject/sugarplum#252
+
+What a layer draws is in a `CABackingStore`. On Darling none of the four in our test was in an `IOSurface`, a 13 MB one included [run], so they were in the other kind of memory QuartzCore has for them, a Mach memory entry [inferred]. It allocates that as purgeable memory and shares it with `mach_make_memory_entry_64` and the flags `0x500003`: `MAP_MEM_VM_SHARE`, `MAP_MEM_USE_DATA_ADDR`, read and write. Memory that is only read gets `0x500001`. The server maps it with `VM_FLAGS_RETURN_DATA_ADDR` [binary]. Darling supports both [run]. Ordinary memory of the app, such as that of a small `CGImage`, is copied into the message instead [binary].
+
+For debugging: `CARenderUpdatePrintTrees` prints the whole tree the server has. With `QUARTZCORE_LOG_FILE=stderr` in the environment, it and QuartzCore's own messages go to stderr instead of `os_log` [run]. It prints `(surface …)` for an `IOSurface` and `(image …)` for other memory [binary].
