@@ -6,7 +6,7 @@ A surface is a layer of a window that shows something of its own, such as what C
 
 {{routine SetWindowLayerContext}}
 
-> **Our server:** stored with the window, whatever its type. If the server was started with `--render-server`, it tells our render server the context, the size and the scale of the window, and shows the frames it draws. Without that option, which is off by default, nothing reads the context: the readback library takes the call over in the app and draws the window there.
+> **Our server:** stored with the window, whatever its type. If the server was started with `--render-server PROGRAM` and launchd's job of that program is connected, it tells our render server the context, the size and the scale of the window, and shows the frames it draws. Without that option, which is off by default, nothing reads the context: the readback library takes the call over in the app and draws the window there.
 
 ## AddSurface
 

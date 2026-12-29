@@ -55,3 +55,17 @@ Behind the window's contents AppKit puts a layer named `NSCGSWindow capture back
 With the layers drawn by Apple's render server in a process of its own, Calculator showed a key 27 and 24 ms after it was pressed (medians of two runs with 13 answered presses each, at 2 pixels per point). With our library drawing them inside the app with `renderInContext:` it was 168 and 197 ms in two runs of the same day. In all four runs one of the 14 presses got no frame.
 
 A window gets its context before it has a size: Calculator's was 0x0, then 326x261, 326x215 and 232x321 points while the app set itself up. The menu's was 2x2 points at some time too.
+
+## An app does not come back when the render server goes
+
+2026-12-29 · 20G1443 · [run] · SugarplumProject/sugarplum#254
+
+The program that hosts the render server was killed while Calculator was open. Calculator kept running and its menu still opened in WindowServer's window list, but no window got another picture. A new render server that registered the same name 9 seconds later changed nothing for it in the 8 seconds after that. So QuartzCore in the app does not make its contexts again when the server is gone [inferred]. A Calculator that was started after the new server was up was drawn by it [run].
+
+On a Mac this hardly matters, because WindowServer hosts the render server and its end takes the session with it. It matters for anyone who runs the two apart.
+
+## Where the render server's picture differs from `renderInContext:`
+
+2026-12-29 · 20G1443 · [run] · SugarplumProject/sugarplum#253
+
+Calculator at 2 pixels per point, drawn in the app with `renderInContext:` and by the render server on the CPU, on Darling. In the window 27 pixels differ by more than 32 of 255, all others by less; the orange keys have a slightly different shade. In the View menu the upper items' text is a fraction of a pixel lower, and two of the three separators are fainter, as if spread over two rows. Not compared with a Mac.

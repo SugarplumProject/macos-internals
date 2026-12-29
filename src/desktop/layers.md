@@ -1,6 +1,6 @@
 # Layers and drawing
 
-CoreAnimation gives a window its contents as a tree of layers. On a Mac a render server draws the tree. Without one the app has to draw it itself, and most of this page says what that takes. Our own [render server](../reference/windows/surfaces.md#setwindowlayercontext) is new and off by default.
+CoreAnimation gives a window its contents as a tree of layers. On a Mac a render server draws the tree. Without one the app has to draw it itself, and most of this page says what that takes. Our own [render server](../reference/windows/surfaces.md#setwindowlayercontext) runs in the desktop session, but so far only test runs have apps drawn by it.
 
 ## Layer contexts and surfaces
 

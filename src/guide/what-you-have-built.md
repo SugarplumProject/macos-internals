@@ -34,7 +34,7 @@ Working from what fails puts a handful of Apple's own programs on the screen, an
 - Apple's tables have 660 routines. This book describes 191 of them; most of the rest never came up in the recordings.
 - Some replies are still copied from a Mac without understanding every value. The list is in [Known unknowns](../appendix/unknowns.md).
 - Some requests are accepted, and the server does nothing with them.
-- Sugarplum normally draws an app's layers inside the app. Hosting Apple's own render server works for Calculator, but is switched off until it works for the other apps.
+- Sugarplum normally draws an app's layers inside the app. Hosting Apple's own render server works for Calculator, but apps are drawn that way only in tests until it works for the others too.
 - All of it was tried with a handful of Apple's own programs (Calculator, TextEdit, Finder, Dock, SystemUIServer, and ControlCenter), recorded on one virtual machine and run on another.
 
 ## Where to go
