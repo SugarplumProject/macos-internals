@@ -29,4 +29,6 @@ In our server the walk is the same one that decides where input goes. It has the
 
 {{routine SetMouseFocusWindow}}
 
+> **Apps:** Calculator sends it for a menu it has just opened. [mac]
+
 > **Our server:** provisional. Not acted on.

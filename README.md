@@ -13,7 +13,7 @@ What we have learned about how macOS works while building [Sugarplum](https://gi
 | [Reference](src/reference/overview.md) | The wire rules, the shared formats, and every routine we understand |
 | [Appendices](src/appendix/evidence.md) | The evidence, what is not known yet, and [how to keep the book current](src/appendix/contributing.md) |
 
-The facts about each routine are data in [`skylight-protocol`](https://github.com/SugarplumProject/skylight-protocol), a submodule here. The [page generator](preprocessor/definitions.py) makes the reference from them, so clone with `--recurse-submodules`, or run `git submodule update --init`.
+The facts about each routine are data in [`skylight-protocol`](https://github.com/SugarplumProject/skylight-protocol), a submodule here. [`skylight-idl`](https://github.com/SugarplumProject/skylight-idl), the tool for their language, makes the reference from them while mdBook builds the book ([`book.toml`](book.toml) has its settings), so clone with `--recurse-submodules`, or run `git submodule update --init`.
 
 ## Adding a finding
 
@@ -27,7 +27,7 @@ Issues are kept in one place, the [Sugarplum repository](https://github.com/Suga
 
 ## Checks
 
-`just check` tests the page generator, builds the book, and checks the links in the files and in the book. The dev shell (`nix develop`, or direnv) has what it needs.
+`just check` tests the [scripts](preprocessor/guide.py) that make the questions of the guide and link the terms, builds the book, and checks the links in the files and in the book. The dev shell (`nix develop`, or direnv) has what it needs.
 
 ## License
 

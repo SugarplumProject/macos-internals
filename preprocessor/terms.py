@@ -5,10 +5,10 @@ The terms and what they mean come from the Terms page itself. terms.toml says ho
 import re
 import tomllib
 
-import render
+from page import PageError, tag
 
 TERM = re.compile(r"^(\S.*)\n: ((?:.+\n?)+)", re.M)
-# What is not running text. The names of classes are those of render.py.
+# What is not running text. The names of classes are those of `skylight-idl book` and of quiz.py.
 SKIP = r"""
     ^(?P<fence>`{3,}).*?^(?P=fence)                             # a block of code or a diagram
   | ^\#{1,6}\ [^\n]*                                            # a heading
@@ -40,9 +40,9 @@ class Terms:
         """`page` is the path of the Terms page, `text` what it says, and `rules` what terms.toml says."""
         said = {plain(name): plain(meaning) for name, meaning in TERM.findall(text)}
         if unknown := sorted(set(rules["terms"]) - set(said)):
-            raise render.RenderError(f"terms.toml names {', '.join(unknown)}, which {page} lacks")
+            raise PageError(f"terms.toml names {', '.join(unknown)}, which {page} lacks")
         if missing := sorted(set(said) - set(rules["terms"])):
-            raise render.RenderError(f"{page} explains {', '.join(missing)}, which terms.toml lacks")
+            raise PageError(f"{page} explains {', '.join(missing)}, which terms.toml lacks")
         self.said, self.page = said, page
         self.terms = {form.lower(): None for form in rules["not-terms"]}
         forms = {form: False for form in rules["not-terms"]}
@@ -66,6 +66,6 @@ class Terms:
                 return match[0]
             done.add(name)
             anchor = re.sub(r"[^\w-]", "", name.lower().replace(" ", "-"))
-            return render.tag("a", match[0], "term", href=address(f"{self.page}#{anchor}"), data_term=name, data_says=self.said[name])
+            return tag("a", match[0], "term", href=address(f"{self.page}#{anchor}"), data_term=name, data_says=self.said[name])
 
         return self.find.sub(replace, text)

@@ -34,11 +34,15 @@
 
 {{routine SetWindowTransform}}
 
+> **Apps:** AppKit animates TextEdit's window with it when the window opens. [mac]
+
 > **Our server:** answered. The window is drawn at the scale and place that its transforms give together. It is at least one pixel. If they turn, shear or mirror it, it is drawn as if it had none. Events, [FindWindow](../events/hit-testing.md#findwindow), moves and the window lists go by the frame [inferred]. The options are kept and not used, and a window keeps at most 16 transforms, a limit we chose.
 
 ## GetWindowSnappingRects2
 
 {{routine GetWindowSnappingRects2}}
+
+> **Apps:** AppKit asks when a live resize starts. [mac]
 
 > **Our server:** answered. It sends the whole frame, with all its edges, of a window that is partly covered, and leaves one out only if a single window in front covers it. It ignores movement groups and that property.
 

@@ -6,6 +6,8 @@ A tap gets the events of all apps before the apps do. Our server keeps taps but 
 
 {{routine PlaceTap}}
 
+> **Apps:** FinderKit places a tap for a save or open panel, with the mask `0x1000` (modifier keys changed). [run]
+
 > **Our server:** stored. No client has the right to see keys or to change events. A process may have 256 taps, and they are gone once it has no connection left. The server is not told when a port dies. Tap ids are counted up. Issue [#159](https://github.com/SugarplumProject/sugarplum/issues/159).
 
 ## ReleaseEventTap

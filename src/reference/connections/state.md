@@ -10,6 +10,8 @@
 
 {{routine SetConnectionProperty}}
 
+> **Apps:** Calculator and SystemUIServer set `kSLMenuBarTrackingIsActive`. [mac]
+
 > **Our server:** stored. Read only by [GetConnectionProperty](#getconnectionproperty). At most 64 properties per connection, 4096 bytes each.
 
 ## SetConnectionNotifyInterests
@@ -40,11 +42,15 @@
 
 {{routine SetAuxConn}}
 
+> **Apps:** Dock, Notification Center and SystemUIServer send it, for the connections they open after the first. [mac]
+
 > **Our server:** stored, with the statuses above. The connection then belongs to the application.
 
 ## ConnectionSetSpinning
 
 {{routine ConnectionSetSpinning}}
+
+> **Apps:** TextEdit sends it in our runs on Darling. [run]
 
 > **Our server:** stored. Nothing uses it: the compositor has no wait cursor.
 
@@ -52,7 +58,7 @@
 
 {{routine DisableUpdateForConnection}}
 
-> **Our server:** stored. Only counted; drawing is not held back.
+> **Our server:** stored. Only counted: drawing is not held back, and `begin_transaction` is not read.
 
 ## ReenableUpdateForConnectionSync
 

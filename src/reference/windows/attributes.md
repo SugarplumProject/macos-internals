@@ -58,6 +58,8 @@
 
 {{routine SetWindowListAlpha}}
 
+> **Apps:** TextEdit sends it. [run]
+
 > **Our server:** answered. The fade has the curve of a menu that closes [inferred]. A number that is not one is refused. The opacity stays when the window is ordered out and in again.
 
 ## SetWindowIsOneShot
@@ -82,7 +84,7 @@
 
 {{routine SetWindowProperty}}
 
-> **Our server:** stored. The title, `FadeOnOrderOut` and `FadeDuration` also take effect. At most 256 properties per window, 2048 per connection and 4096 bytes each, which bounds the title too. A key that is not UTF-8 gets `MIG_BAD_ARGUMENTS`, where Big Sur sets nothing and gives 0.
+> **Our server:** stored. The title, `FadeOnOrderOut` and `FadeDuration` also take effect. At most 256 properties per window, 2048 per connection and 4096 bytes each, which bounds the title too. A key that is not UTF-8 sets nothing and gets 0, as on Big Sur.
 
 ## DeleteWindowProperty
 
@@ -117,5 +119,7 @@
 ## WindowSetTrustedForObscuring
 
 {{routine WindowSetTrustedForObscuring}}
+
+> **Apps:** Dock said it of one of its windows each time it started. [mac]
 
 > **Our server:** stored. No effect.

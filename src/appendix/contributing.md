@@ -24,10 +24,11 @@ The entries of all routines, [Shared formats](../reference/formats.md) and [Type
 
 The documentation of our Rust code is generated from the same texts, so a definition that changes is out of date in two places until both are built again: here with the new pin of `skylight-protocol`, and in the [Rust repository](https://github.com/SugarplumProject/rust#readme) with the same pin, where every build generates it. Its check fails if a text of a definition is in no Rust documentation. Describe a field, a value or a rule in the definition, and not in a Rust comment.
 
-| When | Do |
-| --- | --- |
-| A Rust declaration changes, moves or gets another name | Commit and push it, then run `just rust-view PATH-TO-THE-RUST-REPOSITORY`, which writes `preprocessor/rust-view.json` again. It builds the generator of that commit, with Nix, and runs it with the definitions that are pinned here |
-| A name or the order of a field changes | The same, because the Rust view matches fields by name |
+The Rust view of a message is made from the definition too, by the same rules as our code, so nothing has to be written down again when a declaration changes. Its link finds the type in the [documentation of our code](https://sugarplumproject.github.io/rust/) by its name.
+
+[Find by name](../reference/find.md) has every routine, type, format and subject. A link from elsewhere, such as one in the Rust documentation, goes to that page with the name behind the `#`, and so stays right when an entry moves. The subjects that a definition can link to, such as `note:levels`, are in `book.toml` with their places.
+
+What an app does with a message is no fact about the server, so it is on the page and not in the definition: in a line `> **Apps:** …` in front of the "Our server" line.
 
 ## A new term
 

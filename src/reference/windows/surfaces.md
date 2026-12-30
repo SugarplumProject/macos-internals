@@ -54,4 +54,6 @@ A surface is a layer of a window that shows something of its own, such as what C
 
 {{routine SetSurfaceResolution}}
 
+> **Apps:** Dock sends it to our server on a display with a scale of 2. [run]
+
 > **Our server:** stored. No effect: a surface is drawn at its window's resolution.

@@ -13,14 +13,24 @@ command = "mdbook-mermaid"
 
 # Turns {{routine Name}}, {{format Name}} and {{types}} into HTML, from the definitions. The paths start at this file's folder.
 [preprocessor.definitions]
-command = "python3 -B preprocessor/definitions.py"
+command = "skylight-idl book"
 # From the submodule with the protocol's definitions.
 definitions = "skylight-protocol/definitions"
 table = "skylight-protocol/20G1443.tsv"
-rust-view = "preprocessor/rust-view.json"
-# The page with the terms, in src/, and how they are found in the other pages.
-terms = "terms.md"
-term-forms = "preprocessor/terms.toml"
+# The documentation of our Rust code, which is searched for the type of each message.
+rust-docs = "https://sugarplumproject.github.io/rust/linux/sugarplum_skylight_protocol/index.html"
+# The first word of a routine's "Our server" note. The page that explains the marks explains these too.
+statuses = ["answered", "recorded", "stored", "provisional", "unhandled"]
+# The parts of the message table, in the order of the list, and the port that serves each. The last two are the client's.
+subsystems = [
+    { name = "CGXRendezvous", port = "service" },
+    { name = "CGXServices", port = "connection" },
+    { name = "CGXWindowServer", port = "session" },
+    { name = "WSXServicesRelocated", port = "connection" },
+    { name = "WSXServerRelocated", port = "session" },
+    { name = "CGYEventTap" },
+    { name = "CGYSpinControl" },
+]
 
 # The definitions link to a subject, and this says where it is explained: a page of the book, or a whole address. A shared
 # format with a definition is not here, because the book finds it.
@@ -42,13 +52,26 @@ term-forms = "preprocessor/terms.toml"
 "page:marks" = "reference/reading.md#marks"
 "page:not-typed" = "appendix/not-typed.md#recorded-but-not-typed"
 
+# Turns the questions into HTML, and links the terms. A diagram has no links, so it must still be code then.
+[preprocessor.guide]
+command = "python3 -B preprocessor/guide.py"
+after = ["definitions"]
+before = ["mermaid"]
+# The page with the terms, in src/, and how they are found in the other pages.
+terms = "terms.md"
+term-forms = "preprocessor/terms.toml"
+
 [output.html]
 site-url = "/macos-internals/"
 git-repository-url = "https://github.com/SugarplumProject/macos-internals"
 edit-url-template = "https://github.com/SugarplumProject/macos-internals/edit/main/{path}"
 additional-css = ["theme/book.css", "theme/protocol.css", "theme/terms.css"]
 # `just build` writes these two; Git ignores them.
-additional-js = ["mermaid.min.js", "mermaid-init.js", "theme/protocol.js", "theme/terms.js", "theme/quiz.js", "theme/routines.js"]
+additional-js = ["mermaid.min.js", "mermaid-init.js", "theme/protocol.js", "theme/terms.js", "theme/quiz.js", "theme/routines.js", "theme/find.js"]
+
+# It has only names that other pages explain.
+[output.html.search.chapter."reference/find.md"]
+enable = false
 
 [output.html.fold]
 enable = true

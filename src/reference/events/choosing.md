@@ -34,10 +34,14 @@
 
 {{routine SetEventCapture}}
 
+> **Apps:** Only the app switcher asks for it. [mac]
+
 > **Our server:** stored, with the statuses above. No effect: events go where they would without it.
 
 ## PostBroadcastNotification
 
 {{routine PostBroadcastNotification}}
+
+> **Apps:** Dock sends 1200 with `newo` as it starts, 1201 with the 24 bytes of [SetDockRectWithReason](../displays-and-spaces/appearance-and-dock.md#setdockrectwithreason) before it sets a new rectangle, and 1202 with `aleA` as the app switcher opens. [mac]
 
 > **Our server:** answered, by the rules above. A connection that has named an empty list counts as one that named none.

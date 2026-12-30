@@ -16,7 +16,9 @@
 
 {{routine NewConnectionPort}}
 
-> **Our server:** answered. The connection id is the server's own id for the client's socket (first 65538). A second call on the same socket, or a request with no sender pid, gets -304. The flag words are not used.
+> **Apps:** Dock sent the flags (1, 0, 0) for all its connections but the main one, and (0, 0, 0) for that. Notification Center and SystemUIServer sent (0, 0, 1) for the first and (1, 0, 1) for another. Notification Center has a third with (1, 1, 1). [mac]
+
+> **Our server:** answered. The connection id is the server's own number for the client's socket (first 65538), and no port's name. A second call on the same socket, or a request with no sender pid, gets -304. The flag words are not used.
 
 ## ConnectionGetPIDAndVersion
 
@@ -28,7 +30,7 @@
 
 {{routine SessionDeathWatchPort}}
 
-> **Our server:** provisional. Returns the relay's session port. [#108](https://github.com/SugarplumProject/sugarplum/issues/108).
+> **Our server:** provisional. Returns the relay's session port, which dies with the relay, and that ends the session. [#108](https://github.com/SugarplumProject/sugarplum/issues/108).
 
 ## CopySessionClientDictionary
 

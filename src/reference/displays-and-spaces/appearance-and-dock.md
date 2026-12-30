@@ -22,4 +22,6 @@
 
 {{routine SetDockRectWithReason}}
 
+> **Apps:** Dock sends the same 24 bytes with [PostBroadcastNotification](../events/choosing.md#postbroadcastnotification) 1 or 2 ms earlier. [mac]
+
 > **Our server:** stored, until the connection closes. Any client may set it. Windows snap to it, rounded to whole points.

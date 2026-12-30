@@ -24,11 +24,13 @@ A process serial number (psn) is two words, high then low. The high word was 0 i
 
 {{routine SetFrontProcess}}
 
-> **Our server:** answered. Activates the app and queues its [activation events](../formats/events.md#event-stream), which wait until LaunchServices [has been told](../../desktop/activation.md#what-launchservices-has-to-know). An unknown psn gets -600.
+> **Our server:** answered. Activates the app, brings all its windows forward if `options` has 0x100 (on a Mac the app is told to), and queues its [activation events](../formats/events.md#event-stream), which wait until LaunchServices [has been told](../../desktop/activation.md#what-launchservices-has-to-know). An unknown psn gets -600.
 
 ## GetNextToFrontProcess
 
 {{routine GetNextToFrontProcess}}
+
+> **Apps:** Dock, Finder, TextEdit and Calculator ask for it, mostly as an app quits. [run]
 
 > **Our server:** answered. The app that was in front last, of those still connected. It does not know which apps are hidden or are UI elements, and leaves out an app that was never in front.
 
@@ -42,6 +44,8 @@ A process serial number (psn) is two words, high then low. The high word was 0 i
 
 {{routine StealKeyFocusReturningID}}
 
+> **Apps:** SystemUIServer and ControlCenter do it while a menu of theirs is open. [mac] The options were 0xc80 from SystemUIServer and 0x80 from ControlCenter, and 0x880 in four recordings. [mac]
+
 > **Our server:** answered. The same rules, with at most 64 ids for a connection; more get 1000. The process is not asked whether it may be frontmost, which Big Sur does.
 
 ## ReleaseKeyFocusWithID
@@ -53,6 +57,8 @@ A process serial number (psn) is two words, high then low. The high word was 0 i
 ## EventAppUnresponsiveStatus
 
 {{routine EventAppUnresponsiveStatus}}
+
+> **Apps:** loginwindow asks just before a process sends its [CreateApplication](#createapplication), and gets 1001. [mac] Dock asks about two other apps as it starts, and gets status 0. [mac]
 
 > **Our server:** answered. Every application is responsive.
 

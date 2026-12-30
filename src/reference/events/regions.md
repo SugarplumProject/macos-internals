@@ -42,6 +42,8 @@ A structural region is an area of a window that the server watches for the clien
 
 {{routine TrackingRegionSetForceConfig}}
 
+> **Apps:** Finder sends it in our runs on Darling. [run] Finder calls it for a few of its regions. [mac]
+
 > **Our server:** provisional. Checked with the same statuses and then dropped, like SetPressureConfigurationOverride: there is no such trackpad. It does not tell tracking regions from other structural regions.
 
 ## RemoveStructuralRegion

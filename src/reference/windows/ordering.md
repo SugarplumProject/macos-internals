@@ -28,6 +28,8 @@
 
 {{routine OrderWindow}}
 
+> **Apps:** Calculator closes a menu with it. Before that it sets the window's properties `FadeOnOrderOut` and `FadeDuration`, and it orders the window out twice, about 240 ms apart. [mac]
+
 > **Our server:** answered, by the same code as TransactionCommitAsync. Only the owner may order a window, a mode that does not exist gets 1001, and an ordered-out window fades if its properties ask for it. An order is never put in an open transaction.
 
 ## DoDeferredOrdering
@@ -101,6 +103,8 @@ What the server does with them is in [Status items](../../desktop/status-items.m
 ## AddWindowToWindowMovementGroup
 
 {{routine AddWindowToWindowMovementGroup}}
+
+> **Apps:** AppKit sends it for child windows and for the menu of a status item. [mac]
 
 > **Our server:** answered. A window cannot be attached to itself or to one below it. The group follows a status item that moves; the server does not drag windows, and does not read operation 0x15.
 
