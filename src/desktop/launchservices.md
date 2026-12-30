@@ -29,7 +29,9 @@ Requests to `launchservicesd` are XPC dictionaries with a numeric `command`. [ru
 
 The client, `LSSharedMemoryPage::CopyForSessionID`, wants `success` true and an `xpc_shmem` under `lsinfopage`. About 20 functions call it first. [binary]
 
-Without the page every question becomes a message. While Finder tracks menus under Darling it makes about 175 synchronous requests a second to launchservicesd: about 110 ask for the `lsinfopage` again, because Darling's `xpc_shmem_create` is a stub and the page never arrives (Finder logs "Didn't get lsinfopage back from server"), and the rest ask for what the page would have held (front application, application type, ASN, seed). Finder's main thread is about 20% busy during 30 rapid menu clicks and otherwise blocked, on HIToolbox's fade timer and on these round trips. Measured on December 20, 2026. [run]
+The daemon keeps writing to its page and shares a second view of it, which it makes with `vm_remap` and can only read itself. `xpc_shmem_create` shares such a view read-only. [binary] [mac] A client asks once, keeps the page, and sees in it what the daemon writes later.
+
+Without the page every question becomes a message. In one test of Finder's menus under Darling, Finder asked for the page 3,699 times, and 1,600 more times for what is in it (front application, application list, details of an application). With the page it asked once, and about a dozen times for the rest. [run] Darling did not hand it over because its `xpc_shmem_create` [insists on write access](../appendix/darling.md#libxpc).
 
 | Offset | Content |
 | --- | --- |

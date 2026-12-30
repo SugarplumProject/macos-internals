@@ -20,7 +20,7 @@ Gaps in Darling that stopped a Big Sur program. Each also shows something that m
 | Stub | Effect |
 | --- | --- |
 | `xpc_dictionary_send_reply` does nothing | Async daemon replies are lost |
-| `xpc_shmem_*` | No LaunchServices shared page |
+| `xpc_shmem_create` returns NULL for memory that the caller can only read; macOS shares it read-only. `xpc_shmem_create_readonly` works | No LaunchServices [shared page](../desktop/launchservices.md#shared-information-page-command-110) |
 | `xpc_copy_entitlement_for_token` | Entitlement checks see nothing |
 
 ## Services and libraries
@@ -32,7 +32,7 @@ Gaps in Darling that stopped a Big Sur program. Each also shows something that m
 - `accessx_np` (system call 284) was missing, and `setattrlist` refused every call that sets a creation date, until Darling added both in December 2026. Either one made [replacing a file](../desktop/save-and-open-panels.md#saving) through Foundation fail. [run]
 - There is no HID event driver: `NXOpenEventStatus` gives 0, and the key repeat and double click times are 0. [run]
 - `filecoordinationd` and `diskarbitrationd` do not understand Big Sur's clients: their messages have the format of a newer macOS. [run]
-- OpenCL's compiler daemon `CVMServer` needs shared memory over XPC, which is missing. [binary] Apple's client can [compile in the process](../desktop/layers.md#accent-colored-controls) instead. [run]
+- OpenCL's compiler daemon `CVMServer` needs shared memory over XPC. [binary] Darling lacked that until December 2026, and the daemon has not been tried since. Apple's client can [compile in the process](../desktop/layers.md#accent-colored-controls) instead. [run]
 - `launchd` ignores a job plist that is group-writable.
 - `libsystem_containermanager` and rootless calls are missing: `container_*`, `rootless_mkdir_datavault`, `rootless_convert_to_datavault`, `sandbox_container_path_for_audit_token`, `__user_local_dirname`. Trial, AppSandbox, AppContainer and ConfigurationProfiles import them.
 - Darling's MonitorPanel, ClassroomKit, AccessibilitySupport, CoreML, EventKit, ConfigurationProfiles, KerberosHelper and `libScreenReader` lack classes, data or functions that Big Sur's ControlCenter stack binds. Use Apple's copies from the cache.
