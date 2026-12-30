@@ -26,7 +26,7 @@ ROUTINE_MARKS = {
 }
 # The documentation of our Rust code. It has a part for each platform, with the crates that build there.
 RUST_DOCS = "https://sugarplumproject.github.io/rust"
-MACOS_CRATES = {"sugarplum_layer_readback", "sugarplum_mach_relay", "sugarplum_sys"}
+MACOS_CRATES = {"sugarplum_mach_relay", "sugarplum_sys"}
 # How a format gets from one side to the other.
 DIRECTIONS = {"server": "server → client", "client": "client → server", "both": "both directions"}
 # The words at the ends of a region.

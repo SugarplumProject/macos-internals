@@ -62,11 +62,11 @@ flowchart TD
 
 Knowing why the request came leaves you with two ways out.
 
-The honest way is to become a render server too: register `com.apple.CARenderServer` and handle its messages. Those messages belong to a separate protocol of their own, not WindowServer's connection routines, and we have not built it.
+The honest way is to have a render server too: a program that registers `com.apple.CARenderServer` and handles its messages. Those messages belong to a separate protocol of their own, not WindowServer's connection routines, and we have not built it. You don't have to either, if you have Apple's QuartzCore: the whole server is in there, and a small program can start it, draw each context into memory and hand the pixels to your server. Sugarplum does that today, for every app.
 
 The second way leaves the SkyLight protocol altogether. You load a small library of your own into the app, sitting in front of two functions of SkyLight. When QuartzCore probes for a remote layer context, your library turns that path off, keeps the layers inside the app, draws them into pixels right there, and hands the finished pixels to your server over a channel of your own.
 
-This part of the answer is not in the protocol, and it is worth stating plainly. If you build a server without a render server beside it, we know of only these two ways: either serve the render server's protocol, or draw layers inside the client.
+This part of the answer is not in the protocol, and it is worth stating plainly. If you build a server without a render server beside it, we know of only these two ways: either have something serve the render server's protocol, or draw layers inside the client.
 
 You run Calculator again under Darling with your small library loaded. `CreateLayerContext` no longer reaches your server, and Calculator does not crash. Instead, it stays alive and sends dozens of messages about window `100`.
 
@@ -88,7 +88,7 @@ The messages that follow say that window `100` is there, shaped, placed on the d
 
 - All runs were on December 21, 2026, on Darling. The refusal and crash came from one run; the run with the inserted library was 41 minutes later.
 - In our notes at the time, we only saw that Calculator dropped its connection. The assertion line was sitting in the app's own log.
-- That inserted library is Sugarplum's readback library, and it is still how Sugarplum gets pixels from apps.
+- That inserted library drew the windows of all apps in Sugarplum until December 2026. Then the honest way replaced it: a small program with Apple's render server.
 - On Darling the apps ran with a setting asking AppKit not to host layers in WindowServer. One Mac recording was made with that setting and the others without it, and `CreateLayerContext` is in none of them.
 
 ## In the specification

@@ -19,7 +19,7 @@ What an AppKit app does before its first window, and what it needs from the rest
 
 ## Launch arguments
 
-- `-NSWindowHostsLayersInWindowServer NO` keeps Core Animation layers rendering in the app, which a program that draws the layers inside the app needs. [inferred]
+- `-NSWindowHostsLayersInWindowServer NO` keeps Core Animation layers rendering in the app, which a program that draws the layers inside the app needs. [inferred] With a render server Finder, TextEdit and Calculator are drawn correctly without it. [run]
 - `-ApplePersistenceIgnoreState YES` stops saved windows from reopening. Without it, a relaunched Finder restored an old window order. [run]
 - Finder has no Quit item unless started with `-QuitMenuItem YES`. [run]
 

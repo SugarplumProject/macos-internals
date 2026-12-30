@@ -1,6 +1,6 @@
 {
  "format": 2,
- "commit": "f55a51ca93f5d91be1f079dd7244fc8d27742cc2",
+ "commit": "3973b6047fce3b9f5e8fefd995e4b8cdc84ec057",
  "messages": {
   "AppShowHideOp": {
    "request": {
@@ -5281,6 +5281,30 @@
       "type": "bool",
       "wire": [
        "one_shot"
+      ]
+     }
+    ]
+   }
+  },
+  "SetWindowLayerContext": {
+   "request": {
+    "struct": "SetWindowLayerContext",
+    "crate": "sugarplum_skylight_protocol_window",
+    "module": "appearance/requests/generated",
+    "kind": "struct",
+    "fields": [
+     {
+      "name": "wid",
+      "type": "WindowId",
+      "wire": [
+       "window"
+      ]
+     },
+     {
+      "name": "context",
+      "type": "ContextId",
+      "wire": [
+       "context"
       ]
      }
     ]

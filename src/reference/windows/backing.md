@@ -24,4 +24,4 @@
 
 {{routine FlushRegion}}
 
-> **Our server:** answered. Copies the rows that the region covers and publishes them as the window's frame. Ignored for a window the sender does not own, that has no backing, or whose frames come from the readback library. Whether the client scales the region at a resolution above 1 is not known, so the rows cover both readings.
+> **Our server:** answered. Copies the rows that the region covers and publishes them as the window's frame. Ignored for a window the sender does not own, that has no backing, or whose frames come from the render server. Whether the client scales the region at a resolution above 1 is not known, so the rows cover both readings.
