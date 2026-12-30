@@ -69,3 +69,21 @@ On a Mac this hardly matters, because WindowServer hosts the render server and i
 2026-12-29 · 20G1443 · [run] · SugarplumProject/sugarplum#253
 
 Calculator at 2 pixels per point, drawn in the app with `renderInContext:` and by the render server on the CPU, on Darling. In the window 27 pixels differ by more than 32 of 255, all others by less; the orange keys have a slightly different shade. In the View menu the upper items' text is a fraction of a pixel lower, and two of the three separators are fainter, as if spread over two rows. Not compared with a Mac.
+
+## Finder, TextEdit and Dock drawn by a render server beside WindowServer
+
+2026-12-30 · 20G1443 · [run] · SugarplumProject/sugarplum#255
+
+With nothing changed in the apps, Finder, TextEdit, Calculator and Dock connected to the program that hosts Apple's render server, and it drew all their windows. AppKit's windows have a context of their own. Each of Dock's three windows has none, but one surface that is bound to a context and covers the whole window.
+
+Drawn that way Dock's floor has its shadow. Finder's desktop window is see-through where it has no icons. `renderInContext:` filled it with opaque grey, (128, 128, 128), which hid the desktop picture that Dock draws in a window below.
+
+Finder, TextEdit and Calculator were also started without `-NSWindowHostsLayersInWindowServer NO`, and looked right.
+
+## Windows drawn by the render server are matched to the display's color profile
+
+2026-12-30 · 20G1443 · [run] · SugarplumProject/sugarplum#255, SugarplumProject/sugarplum#112
+
+An sRGB color comes out converted to the color profile that WindowServer names for the display. The selection in Finder went from (0, 99, 225) to (6, 91, 225), and Calculator's orange from (255, 159, 10) to (253, 159, 16), compared with `renderInContext:` into an sRGB bitmap. Converting the two sRGB colors with the ICC profile in our server's `CopyColorSpace` reply, using Little CMS, gives exactly these values. This is the different shade of the orange keys in the entry about `renderInContext:` above.
+
+Whether QuartzCore converts in the app or in the render server was not checked. A server that names the wrong profile gets slightly wrong colors everywhere, without an error.
