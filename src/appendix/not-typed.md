@@ -8,7 +8,6 @@
 | 29320 | PostEventRecordTo | connection | 8 | 404, 36 | psn @32, byte count 360 @40, then an event in the [event stream](../reference/formats/events.md#event-stream) format @44 |
 | 29340 | GetTypingFocusProcess | connection | 34 | 24, 40 | Reply: a pid @36 |
 | 29459 | HWCaptureWindowListToIOSurface | connection | 44 | 80, 52 | Request: a count of 1 @64, window id @68, options 0xa00 or 0x30900 @72. Reply: one port (`MOVE_SEND`), a byte 0 @48 |
-| 29464 | SetWindowLayerContext | connection | 36 | 40, one-way | Window id @32, layer context id @36. Under Darling the readback library takes this call over in the client ([why](evidence.md#layer-contexts-without-a-render-server)) |
 | 29563 | CopyPackagesPersistenceDictionary | connection | 8 | 24, 56 | Reply: binary plist (`Management Data`, `Space Properties`), byte count @52 |
 | 29633 | WindowSetResizeRegionShape | connection | 4 | 60, one-way | Out-of-line [region](../reference/formats/data.md#region), empty in every sample; window id @52, byte count @56 |
 | 29673 | WindowQuery | connection | 16 | 48, 156 to 176 | 2 @32, 0 @36, byte count 4 @40, a packed query @44. Reply: a packed answer; neither is decoded |
@@ -20,7 +19,7 @@ One more was seen only when Calculator ran on our server, and is in no recording
 
 | Id | Routine | Request, largest reply (bytes) | What is known |
 | --- | --- | --- | --- |
-| 29443 | CreateLayerContext | 24, 52 | Sent only when no render server is registered. The reply has a context id and a port. [binary] The readback library takes the call over in the client ([why](evidence.md#layer-contexts-without-a-render-server)). |
+| 29443 | CreateLayerContext | 24, 52 | Sent only when no render server is registered. The reply has a context id and a port. [binary] With one registered, Calculator does not send it. [run] ([more](evidence.md#layer-contexts-without-a-render-server)) |
 
 And one that we only read in the binary. Nothing has been seen to call it. [binary]
 

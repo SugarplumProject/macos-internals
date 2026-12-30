@@ -40,4 +40,4 @@ What Apple's own server needs to run. We tried to start it on Darling and stoppe
 
 - The CoreAnimation render server that WindowServer registers as `com.apple.CARenderServer` is QuartzCore code. Big Sur `20G1443` QuartzCore has its message handlers as local symbols (`_XRegisterClient`, `_XRenderDisplayLayerShmem`, `_XRenderDisplayContextListShmem`, `_XCreateImageSlot` and others). [binary]
 - Entry points to host and drive it: `CARenderServerStart`, `CARenderServerShutdown` and `CARenderServerRenderLayer` are in QuartzCore's export trie; `CARenderServerRegister`, `CARenderServerIsRunning` and `CARenderServerGetServerPort` are external symbols in its symbol table. [binary]
-- Whether it starts without a Metal device or a display is unknown; that is the first step of [goal 28](https://github.com/SugarplumProject/sugarplum/issues/102).
+- It starts without a Metal device, a display or WindowServer. On Darling an ordinary program hosted it and drew the layers of another process on the CPU. [run] Our server doesn't use it yet: that is [goal 28](https://github.com/SugarplumProject/sugarplum/issues/102).

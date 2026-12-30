@@ -3,7 +3,7 @@
 The Dock does not use AppKit for its windows, and it does more than show icons: it manages Spaces, the desktop picture and the app switcher. Its program file is [protected](shared-cache.md#binary-formats). The guide tells its start as a story: [The Dock gives up](../guide/the-dock-gives-up.md).
 
 - Dock aborts from its own code if `CGSCopyManagedDisplaySpaces` returns NULL. It needs a managed display with at least one user Space. See [Spaces](spaces.md). [run] [binary]
-- It draws through [surfaces](layers.md#layer-contexts-and-surfaces) bound to `CAContext`s. [binary] Our readback library draws those surfaces on their window, when Dock is about to wait for events ([`surfaces.rs`](https://github.com/SugarplumProject/rust/blob/main/crates/layer-readback/src/surfaces.rs)).
+- It draws through [surfaces](layers.md#layer-contexts-and-surfaces) bound to `CAContext`s. [binary] It commits its layers to the render server and flushes no window afterwards, so a server has to draw when a context is committed. [run]
 - It commits Core Animation transactions without flushing its windows, so a program that draws its layers has to watch the run loop. CoreAnimation's commit observer runs at order 2,000,000. [run] [binary]
 - Something in Dock keeps waking its run loop after each pass, so compare each picture with the last one. [run]
 - On Big Sur, Dock counts displays with `SLSGetPotentiallyActiveDisplayList` (count, then count + 5), asks `SLDisplayIsOnline`, vendor and model, opens a second connection (`SLSNewConnection`) and creates the desktop picture window there at `INT32_MIN + 24`, ordered in, before `LPSpringboard` and `Dock` (level 20) on its main connection. [mac]

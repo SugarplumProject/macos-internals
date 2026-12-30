@@ -12,7 +12,7 @@ A structural region is an area of a window that the server watches for the clien
 
 {{routine AddStructuralRegionOfType}}
 
-> **Our server:** stored. The same checks with the same statuses, and 1000 also for a shape over the size limit or more than 4096 regions per connection. It cannot tell whether a layer context exists, because the readback library takes those over in the app, so it accepts any. Events do not use the regions, and the word at 76 is not read.
+> **Our server:** stored. The same checks with the same statuses, and 1000 also for a shape over the size limit or more than 4096 regions per connection. It cannot tell whether a layer context exists, because only the render server knows that, so it accepts any. Events do not use the regions, and the word at 76 is not read.
 
 ## StructuralRegionSetShape
 
