@@ -16,6 +16,8 @@
 
 {{routine RegisterCursorImages}}
 
+> **Apps:** TextEdit registers `com.apple.cursor.34`, and Dock `com.apple.cursor.13` for the app switcher. [mac] TextEdit's is for the session, which is why another TextEdit finds it. [binary]
+
 > **Our server:** stored. It keeps the name, not the pixels: the compositor draws the cursor, so the one on screen does not change. It keeps at most 256 names for the session and 256 for each connection, and answers 1000 for more. The seed counts the cursors that were taken as they were registered. The scoreboard stays zeroed, so an app always finds that its cursor was replaced.
 
 ## GetCursorScale
@@ -39,5 +41,7 @@
 ## ObscureCursor
 
 {{routine ObscureCursor}}
+
+> **Apps:** AppKit asks while the user types in TextEdit. [mac]
 
 > **Our server:** answered. Only the front app may hide the cursor; others get 0 and nothing happens. The cursor is back once the pointer is at another place. The DRM backend stops drawing it, the nested one hides the host's cursor over its window, and screenshots with a cursor go without.

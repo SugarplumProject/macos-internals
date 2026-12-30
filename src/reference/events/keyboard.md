@@ -40,6 +40,8 @@
 
 {{routine SetHotKey}}
 
+> **Apps:** Calculator registers Control-F4 and Control-F6 while a menu is open. In another recording an app also registers Control-F2. [mac]
+
 > **Our server:** stored. At most 256 per connection, then 1000. No event is sent for one yet, and 1010 and 1011 are never answered.
 
 ## RemoveHotKey
@@ -63,6 +65,8 @@
 ## ExitSpecialKeyMode
 
 {{routine ExitSpecialKeyMode}}
+
+> **Apps:** Dock sends it as the app switcher closes. [mac]
 
 > **Our server:** provisional. Status 0 and no effect.
 

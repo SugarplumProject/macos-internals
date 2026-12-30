@@ -52,7 +52,9 @@
 
 {{routine ManagedDisplaySetRoleWindow}}
 
-> **Our server:** stored, in the session's state that both protocols share. Nothing uses it yet.
+> **Apps:** Finder calls it once when it launches, with role 1 and its desktop window. [mac] In one recording it sends the same message twice while it runs, 1.5 s apart, with the UUID of all F. [mac]
+
+> **Our server:** stored, in the session's state that both protocols share. Nothing uses it yet, and `ManagedDisplaysCopyRoleWindows` (29576), which reads it back, is not handled.
 
 ## EnsureSpaceSwitchToActiveProcess
 
@@ -76,6 +78,8 @@
 
 {{routine SpaceDestroy}}
 
+> **Apps:** Dock destroys the app switcher's Space 320 ms after making it, when the switcher has closed. [mac]
+
 > **Our server:** answered, with the statuses above.
 
 ## ShowSpaces
@@ -87,6 +91,8 @@
 ## AddWindowsToSpaces
 
 {{routine AddWindowsToSpaces}}
+
+> **Apps:** Dock puts its desktop pictures in Space 1, and its other windows in a Space of its own. [mac]
 
 > **Our server:** stored. A window that does not exist is passed over too.
 

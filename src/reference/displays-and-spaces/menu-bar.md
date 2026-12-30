@@ -22,6 +22,8 @@
 
 {{routine SetActiveMenuBarDisplayIdentifier}}
 
+> **Apps:** Calculator sends it when it opens a menu. [mac]
+
 > **Our server:** provisional. Not acted on: there is one display.
 
 ## GetMenuBarAutohideEnabled
@@ -40,6 +42,8 @@
 
 {{routine MenuBarExists}}
 
+> **Apps:** SystemUIServer waits for a menu bar before it loads its [menu extras](../../desktop/status-items.md). [mac]
+
 > **Our server:** provisional. Always 1, because it draws a bar from the start. It has no session state like Big Sur's.
 
 ## GetMenuBarUsesRTLLayoutOnDisplayLegacy
@@ -57,5 +61,7 @@
 ## SystemStatusBarGetWindowPreferredPosition
 
 {{routine SystemStatusBarGetWindowPreferredPosition}}
+
+> **Apps:** AppKit asks each time the item moved. [mac]
 
 > **Our server:** answered. Any client may ask; Big Sur's also checks a right to the window. [binary]

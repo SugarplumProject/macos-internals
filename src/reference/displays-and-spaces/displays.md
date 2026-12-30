@@ -121,6 +121,8 @@ The recording has no 2× mode. On macOS 27.2 the same description of a 2× mode 
 
 {{routine ServiceForDisplayNumber}}
 
+> **Apps:** ControlCenter asks. [mac]
+
 > **Our server:** answered. A null port: there is no IOKit service. An unknown display gets 1007 and an unknown unit 1001, as Big Sur does for [AcceleratorForDisplayNumber](#acceleratorfordisplaynumber).
 
 ## DisplayGetPresetCount
@@ -144,5 +146,7 @@ The recording has no 2× mode. On macOS 27.2 the same description of a 2× mode 
 ## InitialEnableOfDisplayUpdates
 
 {{routine InitialEnableOfDisplayUpdates}}
+
+> **Apps:** Dock sends it each time it starts. [mac]
 
 > **Our server:** answered. Status 0 and no effect: it shows windows from the start.

@@ -26,6 +26,8 @@ These are the fields that were recorded, also those that we don't understand. On
 
 {{format StatusItemEvents}}
 
+> **Apps:** SystemUIServer does not name them among the kinds it wants; it was woken for others that came with them. [mac]
+
 > **Our server:** sent. A wakeup for 1310 or 1311 follows the rule for every notification: only if the connection's interests have the kind, or it never named any.
 
 ## Key focus events

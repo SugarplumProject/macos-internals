@@ -58,6 +58,8 @@
 
 {{routine SetWindowListAlpha}}
 
+> **Apps:** TextEdit sends it. [run]
+
 > **Our server:** answered. The fade has the curve of a menu that closes [inferred]. A number that is not one is refused. The opacity stays when the window is ordered out and in again.
 
 ## SetWindowIsOneShot
@@ -117,5 +119,7 @@
 ## WindowSetTrustedForObscuring
 
 {{routine WindowSetTrustedForObscuring}}
+
+> **Apps:** Dock said it of one of its windows each time it started. [mac]
 
 > **Our server:** stored. No effect.
