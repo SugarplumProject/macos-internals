@@ -12,11 +12,7 @@ serve:
     mdbook-mermaid install .
     mdbook serve --open
 
-# Read our Rust declarations again, from a commit of the Rust repository
-rust-view repository commit="HEAD":
-    python3 -B preprocessor/rust_view.py {{ quote(repository) }} --commit {{ quote(commit) }}
-
-# Test the page generator, and check the links in the files and in the built book; `just check --web` also checks web links
+# Test the scripts for the guide, and check the links in the files and in the built book; `just check --web` also checks web links
 check mode="": test build (check-links mode)
     # mdBook makes its own heading anchors, so check the pages it wrote too. The 404 page has links from the site's root.
     lychee --offline --include-fragments --no-progress --exclude-path 'book/(404|print|toc)\.html' -- 'book/**/*.html'
@@ -41,6 +37,6 @@ check-links mode="":
     if ((${#files[@]} == 0)); then echo 'check-links: git listed no Markdown files' >&2; exit 1; fi
     lychee "${offline[@]}" --include-fragments --no-progress -- "${files[@]}"
 
-# Test the page generator
+# Test the scripts that make the questions of the guide and link the terms
 test:
     python3 -B -m unittest discover -s preprocessor

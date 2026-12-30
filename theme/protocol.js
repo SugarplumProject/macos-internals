@@ -10,7 +10,7 @@
     // The part of an entry that the reader looks at: the one at a line a third down the window, or the last before it.
     const partInView = () => {
         const line = innerHeight / 3;
-        const parts = document.querySelectorAll('main h1, main h2, .chips, .msg, .errors, .rules, .fold, .our-server');
+        const parts = document.querySelectorAll('main h1, main h2, .chips, .msg, .errors, .rules, .fold, .apps, .our-server');
         return [...parts].findLast((part) => part.getBoundingClientRect().top <= line);
     };
 

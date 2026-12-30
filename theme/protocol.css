@@ -1,4 +1,4 @@
-/* The entries that preprocessor/render.py makes: message panels, types, marks and the switch between the views.
+/* The entries that `skylight-idl book` makes: message panels, types, marks and the switch between the views.
    The colors come from mdBook's theme, except for the kinds of field, which are the same in every theme. */
 :root {
     --kind-num: #7fb4e6;
@@ -42,10 +42,10 @@
     font-family: var(--mono-font);
     font-size: 0.8125em;
 }
-.entry a, .our-server a {
+.entry a, .apps a, .our-server a {
     text-decoration: none;
 }
-.entry a:hover, .our-server a:hover {
+.entry a:hover, .apps a:hover, .our-server a:hover {
     text-decoration: underline;
 }
 .ev {
@@ -289,11 +289,12 @@ body:has(.view-rust:checked) .msg:has(> .rust-view > .code) > .wire { display: n
 .handout > li > span { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; align-content: start; overflow-wrap: anywhere; }
 .handout ul { border-inline-start: 4px solid var(--kind-port); padding-inline-start: 12px; }
 .handout small { margin-inline-end: 0.8em; }
-/* --- What Sugarplum does --- */
-.our-server { margin-block: 0.9em 3.5em; font-size: 0.9375em; }
-.our-server p { margin: 0; }
+/* --- What the apps do, and what Sugarplum does --- */
+.apps, .our-server { margin-block: 0.9em; font-size: 0.9375em; }
+.our-server { margin-block-end: 3.5em; }
+.apps p, .our-server p { margin: 0; }
+.pill.apps, .pill.server { margin-inline-end: 0.4em; }
 .pill.server {
-    margin-inline-end: 0.4em;
     border-color: transparent;
     background: color-mix(in srgb, var(--kind-port) 28%, var(--bg));
 }
@@ -435,3 +436,7 @@ body:has(.view-rust:checked) .view-rust + span { background: var(--links); color
     .msg, .errors, .rules li { break-inside: avoid; }
     .b, .x, .pill, .wire > li { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+
+/* --- Find by name --- */
+.find { columns: 2 20em; padding: 0; list-style: none; font-size: 0.875em; }
+.find li { break-inside: avoid; }

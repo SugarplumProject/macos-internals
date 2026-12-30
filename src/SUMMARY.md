@@ -91,6 +91,7 @@
   - [Cursors](reference/events/cursors.md)
   - [Structural and tracking regions](reference/events/regions.md)
 - [Routines by id](reference/routines-by-id.md)
+- [Find by name](reference/find.md)
 
 # Appendices
 

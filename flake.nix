@@ -1,10 +1,10 @@
-# Development shell with mdBook, the link checker, and Python and the tool for the definitions, which the page generator uses.
+# Development shell with mdBook, the link checker, the tool that makes the reference, and Python for the questions of the guide.
 {
   description = "How the macOS desktop works, as a book";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    # Checks, formats and exports the definitions. Its nixpkgs is its own, so that it is built as it was tested.
+    # Puts the definitions into the pages, and checks them. Its nixpkgs is its own, so that it is built as it was tested.
     skylight-idl.url = "github:SugarplumProject/skylight-idl";
   };
 
