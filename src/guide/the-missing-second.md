@@ -10,7 +10,7 @@ Your first suspect is an answer you copied from the Mac recording without unders
 
 `0 0 0x01fca055 0`
 
-The third word is 33,333,333 in decimal. Read as nanoseconds, that is 30 times a second. By its name, the message probably tells apps how often the screen refreshes, and the recording came from a Mac virtual machine without a GPU. Nobody knows what the three zeros mean. A copied reply about timing, full of unknown fields, looks like an obvious place to blame a slow screen.
+The third word is 33,333,333 in decimal. Read as nanoseconds, that is 30 times a second. By its name, the message probably tells apps how often the screen refreshes, and the recording came from a Mac virtual machine without a GPU. You don't know yet what the three zeros mean. A copied reply about timing, full of unknown fields, looks like an obvious place to blame a slow screen.
 
 But the numbers don't fit. A thirtieth of a second is nowhere near a whole one. So you leave the copied words alone and look at the measurements again: a little over one second, and a little over two. That does not look like a slow frame rate. It looks like a wait that gives up after exactly one second, and on the slowest press, two of those waits in a row.
 

@@ -79,7 +79,7 @@ The recording has no 2× mode. On macOS 27.2 the same description of a 2× mode 
 
 {{routine DisplayGetRefreshTiming}}
 
-> **Our server:** recorded. The four constants. [#113](https://github.com/SugarplumProject/sugarplum/issues/113).
+> **Our server:** recorded. The interval of 1/30 s, and no last refresh. [#113](https://github.com/SugarplumProject/sugarplum/issues/113).
 
 ## CopyManagedDisplayForWindow
 
@@ -109,7 +109,7 @@ The recording has no 2× mode. On macOS 27.2 the same description of a 2× mode 
 
 {{routine GetRealtimeDisplayDataShmemPort}}
 
-> **Our server:** provisional. A zeroed page. [#108](https://github.com/SugarplumProject/sugarplum/issues/108).
+> **Our server:** provisional. A valid page with the same timing as [DisplayGetRefreshTiming](#displaygetrefreshtiming), so SkyLight asks only once. The headrooms are 0. [#108](https://github.com/SugarplumProject/sugarplum/issues/108).
 
 ## AcceleratorForDisplayNumber
 

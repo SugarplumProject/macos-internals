@@ -32,6 +32,14 @@
 
 > **Our server:** answered, by the same code as TransactionCommitAsync. Only the owner may order a window, a mode that does not exist gets 1001, and an ordered-out window fades if its properties ask for it. An order is never put in an open transaction.
 
+## OrderWindowList
+
+{{routine OrderWindowList}}
+
+> **Apps:** while a menu is open and the pointer moves to another title of the menu bar, HIToolbox switches the menus with one list: the old one out, the new one in. [mac]
+
+> **Our server:** answered, by the same code as [OrderWindow](#orderwindow), as one step.
+
 ## DoDeferredOrdering
 
 {{routine DoDeferredOrdering}}
