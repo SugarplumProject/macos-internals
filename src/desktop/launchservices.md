@@ -31,7 +31,7 @@ The client, `LSSharedMemoryPage::CopyForSessionID`, wants `success` true and an 
 
 The daemon keeps writing to its page and shares a second view of it, which it makes with `vm_remap` and can only read itself. `xpc_shmem_create` shares such a view read-only. [binary] [mac] A client asks once, keeps the page, and sees in it what the daemon writes later.
 
-Without the page every question becomes a message. In one test of Finder's menus under Darling, Finder asked for the page 3,699 times, and 1,600 more times for what is in it (front application, application list, details of an application). With the page it asked once, and about a dozen times for the rest. [run] Darling did not hand it over because its `xpc_shmem_create` [insists on write access](../appendix/darling.md#libxpc).
+Without the page every question becomes a message. In one test of Finder's menus under Darling, Finder asked for the page 3,699 times, and 1,600 more times for what is in it (front application, application list, details of an application). With the page it asked once, and about a dozen times for the rest. [run] Upstream's Darling does not hand it over, because its `xpc_shmem_create` [insists on write access](../appendix/darling.md#libxpc). Our fork does.
 
 | Offset | Content |
 | --- | --- |
