@@ -20,7 +20,7 @@ Gaps in Darling that stopped a Big Sur program. Each also shows something that m
 | Stub | Effect |
 | --- | --- |
 | `xpc_dictionary_send_reply` does nothing | Async daemon replies are lost |
-| `xpc_shmem_create` returns NULL for memory that the caller can only read; macOS shares it read-only. `xpc_shmem_create_readonly` works | No LaunchServices [shared page](../desktop/launchservices.md#shared-information-page-command-110) |
+| `xpc_shmem_create` returns NULL for memory that the caller can only read; macOS shares it read-only. Fixed in [our fork](https://github.com/SugarplumProject/darling-libxpc/tree/sugarplum), not upstream | No LaunchServices [shared page](../desktop/launchservices.md#shared-information-page-command-110) |
 | `xpc_copy_entitlement_for_token` | Entitlement checks see nothing |
 
 ## Services and libraries
