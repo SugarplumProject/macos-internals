@@ -15,4 +15,6 @@ Apple's `fontd` runs on Darling as a launchd job of the user, with Big Sur's lib
 
 Finder then connects, and the messages are gone. After 30 quick clicks its menus were 1045 to 1233 ms behind with the daemon and 1165 to 1433 ms without, in four runs each, in turns [run]. The ranges overlap, so the gain is likely but not proven.
 
-The names of the services in the job are guessed from the binary. Apple's own job has not been compared.
+Apple's jobs are both LaunchAgents: `com.apple.fontd.useragent.plist`, whose label is `com.apple.xtyped`, with the services `com.apple.fonts` and `com.apple.fonts.atsbridge`, and `com.apple.FontWorker.plist` with `com.apple.FontWorker` and `com.apple.FontWorker.ATS` [binary]. The runs above had a job with guessed services instead, and two runs with Apple's own gave 1023 and 1291 ms [run].
+
+`fontd` keeps its database, `fontregistry.user`, in `com.apple.FontRegistry` in the user's cache folder, for which it asks `confstr` [run]. If that has no answer, the database ends up at the root of the disk.
