@@ -40,7 +40,7 @@ From tests on a Mac, December 21, 2026: a program that orders windows of its own
 | New document window (Cmd+N) | `SLSOrderFrontConditionally(new, event time)` while fading alpha in, no transaction. Finder: first a group order out of the new window, then the same call |
 | Click on a background window of the active app | `SLSDoDeferredOrdering(cid, wid, 0, 0, event time)`; WindowServer raises the window itself (`CGXOrderWindowList`) |
 | Close (Cmd+W) | One transaction: the next window's group above the closing one, the closing group out, `SLSTransactionResetWindow`; a second transaction orders it out with `SLSTransactionOrderWindow(…, 0)`; then `SLSReleaseWindow` |
-| Minimize (Cmd+M) | Only a transaction with the group ordered out; Dock does the rest |
+| Minimize (Cmd+M) | A transaction with the group ordered out, 0.15 to 0.4 s after Dock has ordered the window out itself, see [Minimizing](#minimizing) |
 | Restore from the Dock | `SLSOrderFrontConditionally(wid, 0)` twice |
 | Save sheet | Transactions set both sheet windows' levels and order the sheet's group above the document, then each sheet window above its parent |
 | Open panel, Fonts panel | Created, then ordered with a group order (the Fonts panel with level 3 set in the same transaction); closed with group order outs and `SLSReleaseWindow` |
@@ -52,7 +52,24 @@ From tests on a Mac, December 21, 2026: a program that orders windows of its own
 
 `SLSCopyWindowGroup(cid, wid, group, &ids, &count)` (0x7fff24b69161) sends WindowServer a message, copies the window IDs of the reply into a `malloc`'d `uint32_t[]` that the caller frees (not a CFArray) and sets `*count` to the reply's byte size divided by 4. It zeroes both outputs first, returns 1001 for a NULL pointer or a `group` that is not `"movementGroup"` or `"orderingGroup"`, 1002 for an invalid connection, and leaves `*ids` NULL for an empty reply. [binary] `SLSReorderWindows(cid)` (0x7fff24b1fd0c) only sends an empty message (id 0x72c4) and returns its status. What it means is not known. [binary]
 
-Seen under Darling: [run]
+## Minimizing
+
+The app asks Dock (`CoreDockMinimizeItems`), and Dock does the rest to the app's window. It may, as the [universal owner](../reference/connections/state.md#setuniversalowner). TextEdit's window, minimized and restored twice: [mac]
+
+1. Dock asks for the window's owner, state page, property `DockProxyPSNLoHack`, place on the screen, tags and opacity, and for a picture of it.
+2. It sets a tag on the window, makes a Space, and sends about 50 [warps](../reference/windows/geometry.md#setwindowwarp), which draw the window smaller and bent.
+3. It clears the tag, orders the window out, removes the Space and takes the warp away.
+
+To restore, it asks for most of the same, sets the first warp, orders the window in, and sends the other warps and the one that takes them away.
+
+A click on the app's tile, and not on the minimized window, is different: Dock makes the app the front one and sends it the Apple event `aevt/rapp` (reopen). [binary] The app then brings its window back. Sending an Apple event needs `appleeventsd`, which tells the sender the port of the app. Without it the click only makes the app active. [run]
+
+Dock divides by the size of the window's place on the screen. Without an answer it has an empty rectangle and stops there. [binary]
+
+## Seen under Darling
+
+[run]
+
 - On the second Cmd+T AppKit orders TextEdit's Fonts panel out again with a transaction, as it ordered it in (December 24, 2026).
-- Cmd+M does not minimize: without Dock AppKit logs `CoreDockMinimizeItems failed (-4959)`; with Dock running nothing reaches WindowServer or Dock ([#103](https://github.com/SugarplumProject/sugarplum/issues/103)).
+- Minimizing works with Dock running, by Cmd+M and by the yellow button, and a click on the window's place in the Dock restores it (January 1, 2027). That place stays empty, because our server does not give Dock the picture. Dock goes on without it. Without Dock AppKit logs `CoreDockMinimizeItems failed (-4959)`.
 - The save and open panels normally run in another process and are hosted through ViewBridge, which Darling stubs. They work inside the app instead: see [Save and open panels](save-and-open-panels.md). TextEdit's Make Plain Text asks for confirmation only if the text has formatting to lose, such as bold. It goes through [file coordination](save-and-open-panels.md#saving) first.

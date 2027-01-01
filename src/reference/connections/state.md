@@ -36,7 +36,7 @@
 
 {{routine SetUniversalOwner}}
 
-> **Our server:** stored. The first connection to ask is the universal owner until it closes. The entitlement is not checked. It may change the windows of all connections of its own process, not every window: Dock changes no others.
+> **Our server:** stored. The first connection to ask is the universal owner until it closes. The entitlement is not checked. It may change the windows of every app, as Dock does to minimize one, but not release them or make status items of them.
 
 ## SetAuxConn
 

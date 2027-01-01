@@ -24,6 +24,12 @@
 
 > **Our server:** answered. The owner has every right, and the front app those of the menu bar. No right can be given to another connection yet.
 
+## GetWindowShmemReference
+
+{{routine GetWindowShmemReference}}
+
+> **Our server:** provisional. One page of zeros for each client, whichever window it asks about. Our server never writes to a window's page, so they all hold the same.
+
 ## GetWindowDepth
 
 {{routine GetWindowDepth}}
@@ -62,6 +68,12 @@
 
 > **Our server:** answered. The fade has the curve of a menu that closes [inferred]. A number that is not one is refused. The opacity stays when the window is ordered out and in again.
 
+## GetWindowAlpha
+
+{{routine GetWindowAlpha}}
+
+> **Our server:** answered. 0 for a window that does not exist. While a window fades it is the opacity of that moment.
+
 ## SetWindowIsOneShot
 
 {{routine SetWindowIsOneShot}}
@@ -86,6 +98,12 @@
 
 > **Our server:** stored. The title, `FadeOnOrderOut` and `FadeDuration` also take effect. At most 256 properties per window, 2048 per connection and 4096 bytes each, which bounds the title too. A key that is not UTF-8 sets nothing and gets 0, as on Big Sur.
 
+## GetWindowProperty
+
+{{routine GetWindowProperty}}
+
+> **Our server:** answered. Every app gets the title of every window, because there is no right to record the screen.
+
 ## DeleteWindowProperty
 
 {{routine DeleteWindowProperty}}
@@ -96,7 +114,7 @@
 
 {{routine SetWindowListTags}}
 
-> **Our server:** answered. Changes the windows that the sender owns and skips the rest; status 1000 if the list names windows and it owns none.
+> **Our server:** answered. Changes the windows that the sender may change and skips the rest; status 1000 if the list names windows and it may change none.
 
 ## GetWindowTags
 
@@ -108,13 +126,25 @@
 
 {{routine PackagesSetWindowConstraints}}
 
-> **Our server:** stored. No effect.
+> **Our server:** stored. Only [PackagesGetWindowConstraints](#packagesgetwindowconstraints) uses it.
+
+## PackagesGetWindowConstraints
+
+{{routine PackagesGetWindowConstraints}}
+
+> **Our server:** answered.
 
 ## PackagesEnableWindowOcclusionNotifications
 
 {{routine PackagesEnableWindowOcclusionNotifications}}
 
 > **Our server:** stored. Replies 0; no notification is sent yet.
+
+## WindowIDArrayIsDefaultScreenCapturable
+
+{{routine WindowIDArrayIsDefaultScreenCapturable}}
+
+> **Our server:** provisional. Always no.
 
 ## WindowSetTrustedForObscuring
 
