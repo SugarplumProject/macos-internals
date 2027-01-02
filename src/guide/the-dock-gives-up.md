@@ -73,7 +73,7 @@ You have a desktop with a Dock now. Things still go wrong on it, but from here o
 - The `abort` happened on December 12, 2026, on Darling, when the Dock still ran on a SkyLight we had written ourselves whose Spaces function did nothing. When the Dock moved to Apple's SkyLight on December 25, Sugarplum's server already answered `CopyManagedDisplaySpaces`, and the Dock started on the first try; that refusing it there would also abort is a conclusion from the binary.
 - The owner rule was caught while comparing our plan with the Mac recording on December 25.
 - No run in our records shows the Command-Tab app switcher working on Sugarplum's server; the runs of December 25 show the Dock drawing itself, showing labels on hover, and starting Calculator on click.
-- Sugarplum's server does not check for the special permission, and lets the universal owner change only the windows of its own process. That is all the Dock does in our recording.
+- Sugarplum's server does not check for the special permission. Until January 1, 2027 it let the universal owner change only the windows of its own process, because the Dock did no more in that recording. A later one showed the Dock taking TextEdit's window off the screen to minimize it.
 - The Dock draws through surfaces, so our helper library had to learn that path too.
 
 ## In the specification

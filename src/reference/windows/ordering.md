@@ -30,7 +30,7 @@
 
 > **Apps:** Calculator closes a menu with it. Before that it sets the window's properties `FadeOnOrderOut` and `FadeDuration`, and it orders the window out twice, about 240 ms apart. [mac]
 
-> **Our server:** answered, by the same code as TransactionCommitAsync. Only the owner may order a window, a mode that does not exist gets 1001, and an ordered-out window fades if its properties ask for it. An order is never put in an open transaction.
+> **Our server:** answered, by the same code as TransactionCommitAsync. Only the owner and the universal owner may order a window, a mode that does not exist gets 1001, and an ordered-out window fades if its properties ask for it. An order is never put in an open transaction.
 
 ## OrderWindowList
 
@@ -56,7 +56,13 @@
 
 {{routine TransactionCommitAsync}}
 
-> **Our server:** answered. Applies the operations below as one step. An operation on a window that the sender may not change or with a mode that does not exist is skipped. Any other opcode cannot be skipped, because its operands are not known: the list ends there, with one warning in the log for each opcode. A packed integer of more than 8 bytes ends the list too.
+> **Our server:** answered. Applies the operations below as one step. An operation on a window that the sender may not change or with a mode that does not exist is skipped. Any other opcode cannot be skipped, because its operands are not known: the list ends there, with one warning in the log for each opcode ([#299](https://github.com/SugarplumProject/sugarplum/issues/299)). A packed integer of more than 8 bytes ends the list too.
+
+## TransactionCommitSync
+
+{{routine TransactionCommitSync}}
+
+> **Our server:** answered, by the same code as TransactionCommitAsync. The status is 0 also if an operation was skipped.
 
 ### The list of operations
 
@@ -76,7 +82,7 @@
 | 0x3c | the window is a status item no more; in no recording | packed window id |
 | 0x3d | highlight a status item while its menu is open | packed window id, then x, y, width and height as packed `f64`s, in the window's coordinates: (-2, 0) and 4 points wider than the window when it opens, all 0 when it closes |
 
-The opcodes are [binary] and the recorded lists use no others. [mac] 0x3b, which registers a copy of an item for another display, is one of those that are not read.
+The opcodes are [binary]. Recorded lists also have others, which our server does not read: it stops at the first one. [mac] 0x3b, which registers a copy of an item for another display, is one of those that are not read.
 
 ### Status items
 

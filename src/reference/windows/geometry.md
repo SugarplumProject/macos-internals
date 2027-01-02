@@ -38,6 +38,18 @@
 
 > **Our server:** answered. The window is drawn at the scale and place that its transforms give together. It is at least one pixel. If they turn, shear or mirror it, it is drawn as if it had none. Events, [FindWindow](../events/hit-testing.md#findwindow), moves and the window lists go by the frame [inferred]. The options are kept and not used, and a window keeps at most 16 transforms, a limit we chose.
 
+## GetScreenRectForWindow
+
+{{routine GetScreenRectForWindow}}
+
+> **Our server:** answered. A window that is turned or sheared gives its frame, where our server draws it.
+
+## SetWindowWarp
+
+{{routine SetWindowWarp}}
+
+> **Our server:** provisional. The window is drawn as it is ([#290](https://github.com/SugarplumProject/sugarplum/issues/290)). The grid is checked as on Big Sur, and a missing or another app's window gets status 0 too.
+
 ## GetWindowSnappingRects2
 
 {{routine GetWindowSnappingRects2}}
