@@ -21,3 +21,13 @@ An empty library at the same path works like a missing one for a weak import, wh
 2026-12-27 · 20G1443 · [run] · SugarplumProject/sugarplum#131
 
 The dyld that takes single libraries from the cache binds all their strong imports when the program starts. One missing function ends the program, even if nothing would ever call it. LoggingSupport needs `_os_trace_getxattr_at`, which Darling's libsystem_trace lacks. A stand-in that always fails was enough for Finder [run].
+
+## The pointers can be adjusted in the file, and dyld then touches no page
+
+2027-01-02 · 20G1443 · [run] [binary] · SugarplumProject/sugarplum#304
+
+The Intel cache of Big Sur has one part with pointers to adjust: 226 MB, with 15,369,295 packed pointers on 50,530 of its 57,960 pages (slide info version 2) [binary]. A dyld that maps the cache privately unpacks all of them when a program starts, so each program has 197 MB of its own before it does anything [run]. With slide 0 the result is the same every time: in a running program all but 417 pages were the same as in a file that was adjusted beforehand [run]. Those 417 are probably what the program wrote itself [inferred].
+
+The table has a value for a page with nothing to adjust, `DYLD_CACHE_SLIDE_PAGE_ATTR_NO_REBASE` (0x4000). With the pointers unpacked in the file and that value for every page, the unchanged dyld writes to none of them. A small program that loads AppKit's libraries then had 16 MB of its own instead of 211 MB, and ran in 0.84 s instead of 1.11 s [run].
+
+This works only because nothing checks the signature of the file, and only with slide 0. dyld takes a random slide up to `maxSlide` in the header (`0x360000`), unless the system counts as Apple-internal, which Darling says by default [public]. With `maxSlide` set to 0 it cannot [public]. A Mac needs no such thing: public sources say that its kernel adjusts a page when it is first used, and shares it [inferred].

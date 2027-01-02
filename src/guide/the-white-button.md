@@ -14,7 +14,7 @@ CoreImage does not run those effects through fixed drawing code. It turns the li
 
 The alert opens. The default button is still not blue. This time, though, a line appears in the log: `clBuildProgram failed`. Having the OpenCL CPU engine is not enough, because CoreImage compiles its kernels at run time before the processor can run them.
 
-You trace who compiles OpenCL kernels on macOS. The client library does not compile them inside the app. It sends them to a daemon named `CVMServer`, which compiles them with Apple's own copy of LLVM. Under Darling, `CVMServer` cannot run: it requires memory shared over XPC, and Darling lacks XPC shared memory. Without a graphics card you need OpenCL on the CPU, OpenCL on the CPU needs a compiler, and the compiler daemon cannot run on Darling.
+You trace who compiles OpenCL kernels on macOS. The client library does not compile them inside the app. It sends them to a daemon named `CVMServer`, which compiles them with Apple's own copy of LLVM. Under this Darling, `CVMServer` cannot run: it requires memory shared over XPC, and Darling lacks XPC shared memory. Without a graphics card you need OpenCL on the CPU, OpenCL on the CPU needs a compiler, and the compiler daemon cannot run.
 
 ```quiz
 question = "The compiler's daemon cannot run. Where does macOS itself compile kernels for the processor without it?"
@@ -45,7 +45,7 @@ You start Finder again under Darling and open the alert. While Finder is in fron
 
 **A color can be a program. What looks like drawing can depend on a compiler, and that compiler on a service nobody has started.**
 
-That the blue has to be computed is macOS. That the compiler's daemon cannot run is Darling's.
+That the blue has to be computed is macOS. That the compiler's daemon could not run was Darling's.
 
 Finder's alerts now paint their active buttons in blue, and TextEdit's Save button gets its color back the same way. Your server needed no change for it. In all four of these chapters, you saw the problem in a window, and the cause was somewhere else: in a question the app's frameworks asked, in a folder from the last run, in a missing driver, and in a missing compiler.
 
@@ -55,9 +55,9 @@ Time to look at what all of this has shown, and at what is still missing.
 
 - Debugged on December 27, 2026, under Darling, on TextEdit's Save button, which was missing its color for the same reason. The Finder alert (issue 144) was only checked at the end, in `final-dock-launch`.
 - In our trials both variables were set for all of TextEdit, and its Save button turned blue. Only then did we count who else reads them, and narrow it.
-- Missing XPC shared memory is Darling's gap. That `CVMServer` cannot run without it is what we read in the daemon. We did not try to run it.
-- The two environment variables are `__OSINSTALL_ENVIRONMENT` and `__FORCE_BASESYSTEM_MONO`, which make the client load `libCoreVMClient.mono.dylib` and compile with Apple's LLVM 3.2 (`libLLVMContainer.dylib`). About 50 frameworks contain the name `__OSINSTALL_ENVIRONMENT`, so our shim (`software_opencl.c`) exposes them only to the participating libraries.
-- Once OpenCL's CPU engine was present, `iconservicesagent` found it too and needed the same in-process compiler, or its document icons came out blank.
+- Missing XPC shared memory is Darling's gap. That `CVMServer` cannot run without it is what we read in the daemon. We did not try to run it then. Darling has had it since December 2026, and in January 2027 the daemon ran, once two more calls that Darling lacks were answered for it. It replaced the compiling in the app.
+- The two environment variables are `__OSINSTALL_ENVIRONMENT` and `__FORCE_BASESYSTEM_MONO`, which make the client load `libCoreVMClient.mono.dylib` and compile with Apple's LLVM 3.2 (`libLLVMContainer.dylib`). About 50 frameworks contain the name `__OSINSTALL_ENVIRONMENT`, so our library (`software_opencl.c`, since removed) exposed them only to the participating libraries.
+- Once OpenCL's CPU engine was present, `iconservicesagent` found it too and needed a compiler too, or its document icons came out blank.
 
 ## In the reference
 
